@@ -293,10 +293,12 @@ describe("Home and Live Toastmasters timing chimes & evaluation edge cases", () 
     const topicInput = screen.getByPlaceholderText(/Type your own/i);
     fireEvent.change(topicInput, { target: { value: "My timed speech" } });
     const startBtn = screen.getByRole("button", { name: /Start session/i }) as HTMLButtonElement;
-    await waitFor(() => expect(startBtn.disabled).toBe(false));
+    await waitFor(() =>
+      expect(screen.getByTestId("readiness-badge")).toHaveTextContent(/^Ready/),
+    );
     fireEvent.click(startBtn);
 
-    const liveChimes = screen.getByTestId("live-timing-chimes");
+    const liveChimes = await screen.findByTestId("live-timing-chimes");
     const liveInput = liveChimes.querySelector("input") as HTMLInputElement;
     expect(liveInput.checked).toBe(true);
     expect(liveInput.disabled).toBe(true);

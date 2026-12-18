@@ -145,11 +145,14 @@ describe("HomePage topic picker (select, suggest, randomise)", () => {
       ).toBeTruthy();
     });
     const startBtn = screen.getByRole("button", { name: "Start session" }) as HTMLButtonElement;
-    expect(startBtn.disabled).toBe(true);
+    expect(startBtn.disabled).toBe(false);
+    fireEvent.click(startBtn);
+    expect(topicInput).toHaveFocus();
+    expect(screen.getAllByText(/Pick a different one/)).toHaveLength(1);
 
     fireEvent.change(topicInput, { target: { value: "Design a brand new ledger" } });
     await waitFor(() => {
-      expect(startBtn.disabled).toBe(false);
+      expect(screen.queryByText(/Pick a different one/)).toBeNull();
     });
     expect(checkCalls.length).toBeGreaterThanOrEqual(2);
     expect(errorSpy).not.toHaveBeenCalled();

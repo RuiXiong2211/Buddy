@@ -367,7 +367,7 @@ describe("ScorecardPanel, DeliveryReportPanel, and WrittenEvaluationPanel", () =
     expect(screen.getByText("Great opening.")).toBeInTheDocument();
   });
 
-  it("shows truthful Home mode-card copy without unmeasured pauses", async () => {
+  it("shows the Home mode switch without unmeasured pause claims", async () => {
     const api = createMockApi({ delayMs: 0 });
     render(
       <ApiContext.Provider value={api}>
@@ -377,10 +377,9 @@ describe("ScorecardPanel, DeliveryReportPanel, and WrittenEvaluationPanel", () =
       </ApiContext.Provider>,
     );
     await waitFor(() => {
-      expect(screen.getByText("Scored on six points afterwards")).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "System design interview" })).toBeInTheDocument();
     });
-    expect(screen.getByText("Pace and filler words measured")).toBeInTheDocument();
-    expect(screen.getByText("Spoken evaluation when you finish")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Toastmasters speech" })).toBeInTheDocument();
     expect(screen.queryByText(/pauses measured/i)).toBeNull();
   });
 

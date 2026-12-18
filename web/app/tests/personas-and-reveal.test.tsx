@@ -187,7 +187,7 @@ describe("Persona selector, Live header, and Review label", () => {
     expect(strictBtn).toHaveAttribute("aria-pressed", "false");
     expect(encouragingBtn).toHaveAttribute("aria-pressed", "false");
 
-    await user.click(screen.getByRole("button", { name: "Preview Strict voice" }));
+    await user.click(screen.getByRole("button", { name: "Hear Strict voice" }));
     expect(previewSpy).toHaveBeenCalledWith("strict");
 
     await user.click(strictBtn);
@@ -214,7 +214,9 @@ describe("Persona selector, Live header, and Review label", () => {
 
     await user.type(screen.getByPlaceholderText(/Type your own/i), "Design a search engine");
     const startButton = screen.getByRole("button", { name: "Start session" });
-    await waitFor(() => expect(startButton).toBeEnabled());
+    await waitFor(() =>
+      expect(screen.getByTestId("readiness-badge")).toHaveTextContent(/^Ready/),
+    );
     await user.click(startButton);
 
     expect(await screen.findByTestId("live-persona")).toHaveTextContent("Interviewer: Strict");
@@ -229,6 +231,41 @@ describe("Persona selector, Live header, and Review label", () => {
     };
     expect(hello.type).toBe("session.hello");
     expect(hello.persona).toBe("strict");
+  });
+
+  it("hides the persona picker in Toastmasters and starts with the neutral persona", async () => {
+    const user = userEvent.setup();
+    window.localStorage.setItem(PERSONA_STORAGE_KEY, "strict");
+    render(
+      <ApiContext.Provider value={createMockApi({ delayMs: 0 })}>
+        <MemoryRouter initialEntries={["/"]}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/live/toastmasters" element={<LiveToastmastersPage />} />
+          </Routes>
+        </MemoryRouter>
+      </ApiContext.Provider>,
+    );
+
+    expect(screen.getByRole("button", { name: /^Strict\b/i })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Toastmasters speech/i }));
+    expect(screen.queryByRole("button", { name: /^Strict\b/i })).not.toBeInTheDocument();
+    expect(screen.queryByText("Interviewer style")).not.toBeInTheDocument();
+
+    await user.type(screen.getByPlaceholderText(/Type your own/i), "My speech");
+    const startButton = screen.getByRole("button", { name: "Start session" });
+    await waitFor(() =>
+      expect(screen.getByTestId("readiness-badge")).toHaveTextContent(/^Ready/),
+    );
+    await user.click(startButton);
+
+    await screen.findByTestId("live-persona");
+    await act(async () => {
+      await Promise.resolve();
+    });
+    const hello = JSON.parse(String(FakeSocket.instances[0].sent[0])) as { persona?: string };
+    expect(hello.persona).toBe("neutral");
+    expect(window.localStorage.getItem(PERSONA_STORAGE_KEY)).toBe("strict");
   });
 
   it("shows persona in LiveToastmastersPage header and sends it in session.hello", async () => {
@@ -408,20 +445,22 @@ describe("Persona selector, Live header, and Review label", () => {
         </ApiContext.Provider>,
       );
 
-      await user.click(await screen.findByRole("button", { name: "Preview Neutral voice" }));
+      await user.click(await screen.findByRole("button", { name: "Hear Neutral voice" }));
       expect(audioInstances).toHaveLength(1);
       expect(createdUrls).toEqual(["blob:preview-1"]);
 
-      await user.click(screen.getByRole("button", { name: "Preview Strict voice" }));
+      await user.click(screen.getByRole("button", { name: "Hear Strict voice" }));
       expect(audioInstances).toHaveLength(2);
       expect(audioInstances[0].pause).toHaveBeenCalledTimes(1);
       expect(revokedUrls).toEqual(["blob:preview-1"]);
 
       await user.type(screen.getByLabelText("Topic"), "Design a cache");
       const startBtn = screen.getByRole("button", { name: "Start session" });
-      await waitFor(() => expect(startBtn).toBeEnabled());
+      await waitFor(() =>
+        expect(screen.getByTestId("readiness-badge")).toHaveTextContent(/^Ready/),
+      );
       await user.click(startBtn);
-      expect(audioInstances[1].pause).toHaveBeenCalledTimes(1);
+      await waitFor(() => expect(audioInstances[1].pause).toHaveBeenCalledTimes(1));
       expect(revokedUrls).toEqual(["blob:preview-1", "blob:preview-2"]);
       unmount();
 
@@ -432,7 +471,7 @@ describe("Persona selector, Live header, and Review label", () => {
           </MemoryRouter>
         </ApiContext.Provider>,
       );
-      await user.click(await screen.findByRole("button", { name: "Preview Neutral voice" }));
+      await user.click(await screen.findByRole("button", { name: "Hear Neutral voice" }));
       expect(audioInstances).toHaveLength(3);
       view2.unmount();
       expect(audioInstances[2].pause).toHaveBeenCalledTimes(1);

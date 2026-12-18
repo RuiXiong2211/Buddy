@@ -4,19 +4,9 @@ import { applyTheme, loadTheme, nextTheme, saveTheme, type ThemeMode } from "../
 import { ModelsChip } from "./ModelsChip";
 
 const NAV_ITEMS = [
-  { to: "/", label: "Start", match: (path: string) => path === "/" },
+  { to: "/", label: "Start", match: (path: string) => path === "/" || path.startsWith("/live") },
   {
-    to: "/live/system-design",
-    label: "System design",
-    match: (path: string) => path.startsWith("/live/system-design"),
-  },
-  {
-    to: "/live/toastmasters",
-    label: "Toastmasters",
-    match: (path: string) => path.startsWith("/live/toastmasters"),
-  },
-  {
-    to: "/review/system-design",
+    to: "/review",
     label: "Review",
     match: (path: string) =>
       path.startsWith("/review") || path === "/system-design" || path === "/toastmasters",
@@ -59,7 +49,7 @@ export function TopBar() {
         <button
           className="btn"
           type="button"
-          aria-label="Colour theme"
+          aria-label={`Theme: ${theme}, change colour theme`}
           onClick={handleCycleTheme}
         >
           Theme: {theme}

@@ -175,7 +175,13 @@ describe("Models residency UI", () => {
     const banner = await screen.findByTestId("models-banner");
     expect(banner).toHaveTextContent("Models are unloaded.");
     const startBtn = screen.getByRole("button", { name: "Start session" });
-    expect(startBtn).toBeDisabled();
+    fireEvent.change(screen.getByPlaceholderText("Type your own, or generate one"), {
+      target: { value: "Design a distributed lock" },
+    });
+    fireEvent.click(startBtn);
+    expect(
+      screen.getByText("Models are unloaded. Load models to start a session."),
+    ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Load models" }));
     await screen.findByText(/Available memory 12\.0 GB is below 24 GB/i);

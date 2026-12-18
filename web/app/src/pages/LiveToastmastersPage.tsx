@@ -18,6 +18,7 @@ import {
   useModelsLoadedRetry,
 } from "../components/InlineLoadModelsButton";
 import { PersonaAvatar } from "../components/PersonaAvatar";
+import { TimingLight, type TimingSignal } from "../components/TimingLight";
 import { useResumeRestore } from "../hooks/useResumeRestore";
 import { useSmoothReveal } from "../hooks/useSmoothReveal";
 import { WS_CLOSE_WARMING_UP, formatSessionError } from "../protocol/messages";
@@ -38,19 +39,11 @@ interface ToastmastersRouteState {
 
 const PRESETS = TOASTMASTERS_PRESETS;
 
-const SIGNAL_LABELS: Record<string, [string, string, string]> = {
-  none: ["Not yet", "Under time", "Keep going. The agent stays silent until you finish."],
-  green: ["Green", "Green: minimum reached", "You are inside the window."],
-  yellow: ["Yellow", "Yellow: wrap up soon", "The maximum is coming up."],
-  red: ["Red", "Red: time is up", "Finish your point."],
-  overtime: ["Over", "Overtime", "Past the grace period."],
-};
-
-function signalForElapsed(
+export function signalForElapsed(
   elapsedSeconds: number,
   preset: ToastmastersPreset,
   serverSignals: string[],
-): string {
+): TimingSignal {
   if (serverSignals.includes("overtime")) return "overtime";
   if (serverSignals.includes("red")) return "red";
   if (serverSignals.includes("yellow")) return "yellow";
@@ -334,7 +327,6 @@ export function LiveToastmastersPage() {
     [cfg.over, "Over"],
   ];
   const signal = signalForElapsed(elapsedSeconds, preset, sessionState.timerSignals);
-  const [lightWord, signalText, signalSub] = SIGNAL_LABELS[signal];
   const markerLeft = Math.min(100, (elapsedSeconds / cfg.end) * 100);
   const evalTurns = sessionState.transcript.filter((item) => item.speaker === "agent");
   const isAgentPartial = sessionState.partial?.speaker === "agent";
@@ -513,20 +505,7 @@ export function LiveToastmastersPage() {
 
       {showSpeechPhase && (
         <section className="card stack" aria-label="Timer">
-          <div className="timer">
-            <div className="light" data-signal={signal}>
-              <span>{lightWord}</span>
-            </div>
-            <div className="stack" style={{ gap: 8 }}>
-              <div className="readout" aria-label="Elapsed time">
-                {formatMmSs(elapsedSeconds)}
-              </div>
-              <div style={{ fontWeight: 500 }}>{signalText}</div>
-              <div className="dim" style={{ fontSize: "0.875rem" }}>
-                {signalSub}
-              </div>
-            </div>
-          </div>
+          <TimingLight signal={signal} elapsedSeconds={elapsedSeconds} cfg={cfg} />
 
           <div>
             <div className="track" aria-hidden="true">
@@ -550,7 +529,7 @@ export function LiveToastmastersPage() {
             </div>
           </div>
 
-          {metricsTiles}
+          {speechMetrics && metricsTiles}
 
           <div className="row">
             <button
@@ -561,7 +540,7 @@ export function LiveToastmastersPage() {
               Finish speech
             </button>
             <button className="btn" type="button" onClick={handleTogglePause}>
-              {paused ? "Start / Resume" : "Pause"}
+              {paused ? "Resume" : "Pause"}
             </button>
             <button
               className="btn danger"

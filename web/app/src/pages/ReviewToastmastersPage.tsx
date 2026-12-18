@@ -236,7 +236,7 @@ export function ReviewToastmastersPage() {
       <main className="wrap stack" style={{ gap: 12 }}>
         <Link
           to="/review/toastmasters"
-          className="dim"
+          className="dim back-link"
           style={{ fontSize: "0.875rem", textDecoration: "none" }}
         >
           ← All Toastmasters sessions
@@ -296,7 +296,7 @@ export function ReviewToastmastersPage() {
       <header className="stack" style={{ gap: 10 }}>
         <Link
           to="/review/toastmasters"
-          className="dim"
+          className="dim back-link"
           style={{ fontSize: "0.875rem", textDecoration: "none" }}
         >
           ← All Toastmasters sessions

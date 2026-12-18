@@ -1,3 +1,4 @@
+import "../styles/review.css";
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import type { AudioFormat, SessionAudio } from "../api";
 import { formatClock } from "../utils/format";

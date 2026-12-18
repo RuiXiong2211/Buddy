@@ -23,6 +23,7 @@ import { ImageReviewSection } from "../components/ImageReviewSection";
 import { ImageReviewTab } from "../components/ImageReviewTab";
 import { PersonaAvatar } from "../components/PersonaAvatar";
 import { SessionAudioPlayer, TurnSeekButton, hasPlayableAudio } from "../components/SessionAudioPlayer";
+import { ReviewOverview } from "../components/ReviewOverview";
 import { ReviewChatPanel } from "../components/ReviewChatPanel";
 import { ReviewWorkSection } from "../components/ReviewWorkSection";
 import { ScorecardPanel, useScorecardPolling } from "../components/ScorecardPanel";
@@ -31,7 +32,7 @@ import { turnMarkers, useAudioStatusPolling, useTranscriptAudio } from "../hooks
 import { defaultWorkspaceStore } from "../store/workspace-store";
 import { formatClock } from "../utils/format";
 
-type DetailTab = "transcript" | "chat" | "scorecard" | "work" | "image";
+type DetailTab = "overview" | "transcript" | "chat" | "scorecard" | "work" | "image";
 
 const MOCK_TABS: Array<{ id: DetailTab; label: string }> = [
   { id: "transcript", label: "Transcript" },
@@ -41,6 +42,7 @@ const MOCK_TABS: Array<{ id: DetailTab; label: string }> = [
 ];
 
 const REAL_TABS: Array<{ id: DetailTab; label: string }> = [
+  { id: "overview", label: "Overview" },
   { id: "transcript", label: "Transcript" },
   { id: "chat", label: "Chat" },
   { id: "scorecard", label: "Scorecard" },
@@ -83,6 +85,11 @@ export function ReviewSystemDesignPage() {
     [],
   );
   useAudioStatusPolling(api, id, detail?.audio, applyAudio);
+  const tabParam = searchParams.get("tab");
+  const { resetActive } = transcriptAudio;
+  useEffect(() => {
+    resetActive();
+  }, [tabParam, resetActive]);
 
   const loadSession = useCallback(() => {
     setDetail(null);
@@ -146,13 +153,13 @@ export function ReviewSystemDesignPage() {
 
   useEffect(() => {
     if (highlightedTurn === null) return;
-    if (rawTabParam && rawTabParam !== "transcript") return;
+    if (rawTabParam ? rawTabParam !== "transcript" : !detail?.isMock && !rawTurnParam) return;
     const node = turnRowRefs.current.get(highlightedTurn);
     node?.scrollIntoView?.({ behavior: "smooth", block: "center" });
   }, [highlightedTurn, rawTabParam, detail]);
 
   useEffect(() => {
-    const currentTab = rawTabParam ?? "transcript";
+    const currentTab = rawTabParam ?? "default";
     if (prevTabRef.current === null) {
       prevTabRef.current = currentTab;
       return;
@@ -170,7 +177,7 @@ export function ReviewSystemDesignPage() {
       <main className="wrap stack" style={{ gap: 12 }}>
         <Link
           to="/review/system-design"
-          className="dim"
+          className="dim back-link"
           style={{ fontSize: "0.875rem", textDecoration: "none" }}
         >
           ← All system design sessions
@@ -197,7 +204,11 @@ export function ReviewSystemDesignPage() {
   const tabs = isMock ? MOCK_TABS : REAL_TABS;
   const rawTab = searchParams.get("tab") as DetailTab | null;
   const activeTab: DetailTab =
-    rawTab && tabs.some((item) => item.id === rawTab) ? rawTab : "transcript";
+    rawTab && tabs.some((item) => item.id === rawTab)
+      ? rawTab
+      : isMock || rawTurnParam
+        ? "transcript"
+        : "overview";
   const totalSeconds = detail.session.durationSeconds;
   const trimmed = query.trim().toLowerCase();
   const indexedTurns = detail.turns.map((turn, idx) => ({ turn, turnNumber: idx + 1 }));
@@ -221,7 +232,7 @@ export function ReviewSystemDesignPage() {
       <header className="stack" style={{ gap: 10 }}>
         <Link
           to="/review/system-design"
-          className="dim"
+          className="dim back-link"
           style={{ fontSize: "0.875rem", textDecoration: "none" }}
         >
           ← All system design sessions
@@ -296,7 +307,7 @@ export function ReviewSystemDesignPage() {
           retrying={scorecardPolling.retrying}
           onRetry={scorecardPolling.handleRetry}
           targetTabLabel="Scorecard"
-          isTargetTabActive={activeTab === "scorecard"}
+          isTargetTabActive={activeTab === "scorecard" || activeTab === "overview"}
           onOpenTargetTab={() => setSearchParams({ tab: "scorecard" })}
         />
       )}
@@ -335,6 +346,35 @@ export function ReviewSystemDesignPage() {
           ))}
         </nav>
       </div>
+
+      {activeTab === "overview" && !isMock && (
+        <>
+          {hasPlayableAudio(detail.audio) && (
+            <SessionAudioPlayer
+              ref={transcriptAudio.playerRef}
+              audio={detail.audio}
+              markers={turnMarkers(detail.turns)}
+              onPosition={transcriptAudio.onPosition}
+            />
+          )}
+          <ReviewOverview
+            detail={detail}
+            canSeek={(n) => {
+              const turn = detail.turns[n - 1];
+              return Boolean(turn) && transcriptAudio.isSeekable(turn);
+            }}
+            onSeekTurn={(n) => transcriptAudio.playTurn(detail.turns[n - 1])}
+            onRetry={scorecardPolling.handleRetry}
+            retrying={scorecardPolling.retrying}
+            retryError={scorecardPolling.retryError}
+            onSelectTurn={(turnNumber) => {
+              setQuery("");
+              setHighlightedTurn(turnNumber);
+              setSearchParams({ tab: "transcript" });
+            }}
+          />
+        </>
+      )}
 
       {activeTab === "transcript" && (
         <>

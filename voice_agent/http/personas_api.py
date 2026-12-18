@@ -3,6 +3,7 @@ import io
 import logging
 import wave
 from collections.abc import Callable, Mapping
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse, Response
@@ -24,6 +25,11 @@ PREVIEW_TEXTS: Mapping[str, str] = {
     ),
 }
 DEFAULT_PREVIEW_TEXT = "Hello, let us start your practice session."
+DEFAULT_PREVIEW_DIR = Path(__file__).resolve().parents[1] / "assets" / "voice_previews"
+
+
+def preview_filename(persona: PersonaConfig) -> str:
+    return f"{persona.id}_{persona.voice}_{persona.speed}.wav"
 
 
 def pcm16_to_wav(pcm: bytes, *, sample_rate: int = PREVIEW_SAMPLE_RATE) -> bytes:
@@ -46,6 +52,7 @@ def register_personas_routes(
     coordinator: ChatCoordinator | None = None,
     get_ready_reason: Callable[[], str | None] = lambda: None,
     on_activity: Callable[[], None] | None = None,
+    preview_dir: Path | None = DEFAULT_PREVIEW_DIR,
 ) -> None:
     @app.post("/api/personas/{persona_id}/preview")
     async def preview_persona(persona_id: str) -> Response:
@@ -54,6 +61,10 @@ def register_personas_routes(
             return JSONResponse(
                 {"code": "unknown_persona", "detail": "unknown persona"}, status_code=404
             )
+        if preview_dir is not None:
+            preview_path = preview_dir / preview_filename(persona)
+            if preview_path.is_file():
+                return Response(content=preview_path.read_bytes(), media_type="audio/wav")
         tts = get_tts()
         if not is_ready() or tts is None:
             return JSONResponse(not_ready_payload(get_ready_reason()), status_code=503)

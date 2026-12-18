@@ -10,6 +10,7 @@ __pycache__/
 *.opus
 !bench/fixtures/fillers-synthetic.wav
 !bench/fixtures/fillers-synthetic-24k.wav
+!voice_agent/assets/voice_previews/*.wav
 bench/work/
 .DS_Store
 bench/fixtures/images/

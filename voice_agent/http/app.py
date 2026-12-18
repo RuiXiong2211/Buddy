@@ -23,7 +23,7 @@ from voice_agent.http.middleware import (
     LocalOriginHostMiddleware,
 )
 from voice_agent.http.models_api import RESIDENCY_NOT_READY_REASONS, register_models_routes
-from voice_agent.http.personas_api import register_personas_routes
+from voice_agent.http.personas_api import DEFAULT_PREVIEW_DIR, register_personas_routes
 from voice_agent.http.search_api import register_search_routes
 from voice_agent.http.sessions_api import register_sessions_routes
 from voice_agent.http.topics_api import register_topics_routes
@@ -192,6 +192,7 @@ def create_app(
     model_residency: ModelResidency | None = None,
     chat_keepalive_s: float = CHAT_KEEPALIVE_INTERVAL_S,
     chat_token_budget: int = CHAT_CONTEXT_TOKEN_BUDGET,
+    preview_dir: Path | None = DEFAULT_PREVIEW_DIR,
 ) -> FastAPI:
     token = session_token or secrets.token_urlsafe(32)
     app = FastAPI(title="Buddy", lifespan=lifespan)
@@ -356,6 +357,7 @@ def create_app(
             coordinator=coord,
             get_ready_reason=ready_reason_fn,
             on_activity=on_activity_fn,
+            preview_dir=preview_dir,
         )
 
     app.router.routes.append(_StaticDistRoute(web_dist_dir, token))

@@ -19,6 +19,7 @@ from voice_agent.config.modes import DEFAULT_MODES_PATH, load_modes, load_person
 from voice_agent.http.app import DEFAULT_WEB_DIST, create_app
 from voice_agent.http.chat_api import ChatCoordinator
 from voice_agent.http.middleware import DEFAULT_PORT
+from voice_agent.http.personas_api import DEFAULT_PREVIEW_DIR
 from voice_agent.http.ws import LOW_POWER_WARNING, WebSocketSessionManager
 from voice_agent.models.builders import (
     ALLOW_TEST_STALL_ENV,
@@ -114,6 +115,7 @@ def create_server_app(
     start_unloaded: bool | None = None,
     idle_unload_s: int | None = None,
     idle_check_interval_s: float = DEFAULT_IDLE_CHECK_INTERVAL_S,
+    preview_dir: Path | None = DEFAULT_PREVIEW_DIR,
 ) -> FastAPI:
     modes = load_modes(modes_path)
     personas = load_personas(modes_path)
@@ -271,6 +273,7 @@ def create_server_app(
         audio_compressor=audio_compressor,
         search_index=search_index,
         model_residency=residency,
+        preview_dir=preview_dir,
     )
     app_ref.append(app)
     return app

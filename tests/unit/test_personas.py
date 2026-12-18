@@ -12,6 +12,7 @@ from voice_agent.app_main import ModelBundle, create_server_app
 from voice_agent.config.modes import DEFAULT_MODES_PATH, load_modes, load_personas
 from voice_agent.gpu_worker import GpuWorker
 from voice_agent.http.chat_api import ChatCoordinator
+from voice_agent.http.personas_api import pcm16_to_wav, preview_filename
 from voice_agent.http.ws import CLOSE_PROTOCOL_ERROR
 from voice_agent.http.ws_session import mode_with_persona_and_topic, mode_with_topic
 from voice_agent.models.fakes import FakeFinalSTT, FakeLLM, FakeStreamingSTT, FakeTTS, FakeVAD
@@ -383,6 +384,7 @@ def test_persona_preview_endpoint_auth_status_codes_and_wav_header(tmp_path: Pat
         session_token=TOKEN,
         data_dir=tmp_path / "data",
         latency_log_path=tmp_path / "turns.jsonl",
+        preview_dir=None,
     )
 
     with TestClient(app) as client:
@@ -427,6 +429,7 @@ def test_persona_preview_endpoint_auth_status_codes_and_wav_header(tmp_path: Pat
         get_tts=lambda: bundle2.tts,
         ready=True,
         chat_coordinator=busy_coord,
+        preview_dir=None,
     )
     with TestClient(app2) as client2:
         busy_resp = client2.post("/api/personas/strict/preview", headers=AUTH_HEADERS)
@@ -434,6 +437,32 @@ def test_persona_preview_endpoint_auth_status_codes_and_wav_header(tmp_path: Pat
         assert busy_resp.json()["code"] == "chat_busy"
     busy_coord.release(held)
     bundle2.close()
+
+
+def test_persona_preview_returns_prerendered_wav_when_not_ready(tmp_path: Path) -> None:
+    from voice_agent.http.app import create_app
+
+    personas = load_personas(DEFAULT_MODES_PATH)
+    preview_dir = tmp_path / "previews"
+    preview_dir.mkdir()
+    expected_wav = pcm16_to_wav(b"\x01\x02" * 400)
+    (preview_dir / preview_filename(personas["neutral"])).write_bytes(expected_wav)
+
+    app = create_app(
+        session_token=TOKEN,
+        session_store=SessionStore(tmp_path / "data"),
+        get_tts=lambda: None,
+        ready=False,
+        preview_dir=preview_dir,
+    )
+    with TestClient(app) as client:
+        resp = client.post("/api/personas/neutral/preview", headers=AUTH_HEADERS)
+        assert resp.status_code == 200
+        assert resp.headers["content-type"].startswith("audio/wav")
+        assert resp.content == expected_wav
+
+        fallback = client.post("/api/personas/strict/preview", headers=AUTH_HEADERS)
+        assert fallback.status_code == 503
 
 
 def test_persona_voice_and_speed_reach_tts_on_opening_normal_and_after_barge_in() -> None:

@@ -53,9 +53,11 @@ export function useTranscriptAudio<T extends SeekableTurn>(turns: T[], enabled: 
     [],
   );
 
+  const resetActive = useCallback(() => setActiveIndex(-1), []);
+
   const isSeekable = (turn: T) => enabled && turn.audioStart !== undefined;
   const activeTurn = activeIndex >= 0 ? (turns[activeIndex] ?? null) : null;
-  return { playerRef, onPosition, playTurn, registerRow, isSeekable, activeTurn };
+  return { playerRef, onPosition, playTurn, registerRow, isSeekable, activeTurn, resetActive };
 }
 
 export const AUDIO_POLL_MS = 3000;

@@ -602,6 +602,7 @@ export function LiveSystemDesignPage() {
                 role="log"
                 aria-live="polite"
                 aria-label="Transcript"
+                tabIndex={0}
               >
                 {sessionState.transcript.length === 0 &&
                   !sessionState.partial &&

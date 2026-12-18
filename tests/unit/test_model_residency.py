@@ -379,6 +379,7 @@ def test_http_models_routes_auth_validation_and_readiness_refusals(tmp_path: Pat
         session_token="tok",
         start_unloaded=True,
         available_memory_gb_fn=lambda: avail[0],
+        preview_dir=None,
     )
     store: SessionStore = app.state.session_store
     sid = _save_ended_session(store, title="Cache design")

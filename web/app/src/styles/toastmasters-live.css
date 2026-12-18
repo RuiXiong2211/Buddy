@@ -1,0 +1,74 @@
+.timing-card {
+  --timing-ink: #0b0f16;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 28px 16px;
+  border-radius: var(--radius);
+  border: 3px solid var(--line);
+  background: var(--surface-2);
+  color: var(--fg);
+  text-align: center;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.timing-card:not([data-signal="none"]) {
+  color: var(--timing-ink);
+}
+
+.timing-card[data-signal="green"] {
+  background: var(--light-green);
+  border-color: var(--light-green);
+}
+
+.timing-card[data-signal="yellow"] {
+  background: var(--light-yellow);
+  border-color: var(--light-yellow);
+}
+
+.timing-card[data-signal="red"] {
+  background: var(--light-red);
+  border-color: var(--light-red);
+}
+
+.timing-card[data-signal="overtime"] {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--light-red) 0 18px,
+    #ff8a80 18px 36px
+  );
+  border-color: var(--timing-ink);
+  border-style: double;
+  border-width: 6px;
+}
+
+.timing-readout {
+  font-family: var(--font-mono);
+  font-size: clamp(4rem, 14vw, 7rem);
+  line-height: 1;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.timing-state {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.timing-next {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.timing-card[data-signal="none"] .timing-next {
+  color: var(--fg-dim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timing-card {
+    transition: none;
+  }
+}

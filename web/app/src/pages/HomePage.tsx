@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { ResumeSessionLink } from "../components/ResumeSessionLink";
+import { useNavigate } from "react-router-dom";
 import {
-  PERSONAS,
   loadStoredPersona,
   saveStoredPersona,
   useApi,
@@ -22,14 +20,13 @@ import {
   type MicPermissionState,
 } from "../audio/capture";
 import { CHIME_WARNING_TEXT } from "../audio/chimes";
-import { HighlightText } from "../components/HighlightText";
-import { ImportSessionButton } from "../components/ImportSessionButton";
-import { PersonaAvatar } from "../components/PersonaAvatar";
-import { SnippetHighlight } from "../components/SnippetHighlight";
+import { HomeSideCards } from "../components/home/HomeSideCards";
+import { PersonaChips } from "../components/home/PersonaChips";
+import { ReadinessPill } from "../components/home/ReadinessPill";
 import { useModels } from "../hooks/useModelsStatus";
-import { searchHitHref, useSessionSearch } from "../hooks/useSessionSearch";
 import type { SessionMode } from "../protocol/messages";
 import { copyText } from "../utils/format";
+import "../styles/home.css";
 
 export const HEALTH_POLL_NOT_READY_MS = 3000;
 export const HEALTH_POLL_READY_MS = 15000;
@@ -67,6 +64,9 @@ function readinessBadgeFor(
   return { cls: "pill warn", label: "Starting up" };
 }
 
+const CHECKING_TOPIC = "Checking the topic…";
+const REPEATED_TOPIC = "You already did this topic. Pick a different one.";
+
 export function HomePage() {
   const api = useApi();
   const navigate = useNavigate();
@@ -98,9 +98,7 @@ export function HomePage() {
     diskFree: "Local disk",
   });
   const [sessions, setSessions] = useState<SessionListItem[]>([]);
-  const [sessionsError, setSessionsError] = useState<string | null>(null);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [filterMode, setFilterMode] = useState<"all" | SessionMode>("all");
+  const [sessionsFailed, setSessionsFailed] = useState(false);
 
   const [mics, setMics] = useState<MicDeviceInfo[]>(DEFAULT_MICS);
   const [selectedMic, setSelectedMic] = useState("default");
@@ -109,6 +107,11 @@ export function HomePage() {
   const [micLevel, setMicLevel] = useState(0);
   const [checkingMic, setCheckingMic] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [readinessOpen, setReadinessOpen] = useState(false);
+  const [topicHint, setTopicHint] = useState(false);
+  const [startAttempted, setStartAttempted] = useState(false);
+  const [pendingStart, setPendingStart] = useState(false);
+  const topicInputRef = useRef<HTMLInputElement | null>(null);
 
   const checkSeqRef = useRef(0);
   const genSeqRef = useRef(0);
@@ -139,16 +142,17 @@ export function HomePage() {
   }
 
   const loadSessions = useCallback(() => {
-    setSessionsError(null);
     void api
       .listSessions(undefined, { signal: abortRef.current?.signal })
       .then((list) => {
         if (!mountedRef.current) return;
         setSessions(list);
+        setSessionsFailed(false);
       })
       .catch((err) => {
         if (!mountedRef.current || isAbortError(err)) return;
-        setSessionsError(err instanceof Error ? err.message : "Could not load past sessions.");
+        setSessions([]);
+        setSessionsFailed(true);
       });
   }, [api]);
 
@@ -491,14 +495,35 @@ export function HomePage() {
   }
 
   function handleStart() {
+    if (!topic.trim()) {
+      setTopicHint(true);
+      setStartAttempted(false);
+      topicInputRef.current?.focus();
+      return;
+    }
+    setStartAttempted(true);
+    if (startBlockedReason === CHECKING_TOPIC) {
+      setPendingStart(true);
+      return;
+    }
+    if (startBlockedReason === REPEATED_TOPIC) {
+      topicInputRef.current?.focus();
+      return;
+    }
+    if (startBlockedReason) return;
+    startSession();
+  }
+
+  function startSession() {
+    const trimmed = topic.trim();
     stopPreviewAudio();
     stopMicCheck();
     const target = mode === "toastmasters" ? "/live/toastmasters" : "/live/system-design";
     navigate(target, {
       state: {
-        topic: topic.trim(),
+        topic: trimmed,
         preset,
-        persona,
+        persona: mode === "toastmasters" ? "neutral" : persona,
         headphones,
         timingChimes: mode === "toastmasters" ? timingChimes : false,
         deviceId: selectedMic === "default" ? undefined : selectedMic,
@@ -509,13 +534,7 @@ export function HomePage() {
 
   const modeCount = sessions.filter((session) => session.mode === mode).length;
   const readinessBadge = readinessBadgeFor(ready, health, effectiveModelsState, analysisRunning);
-  const canStart =
-    Boolean(topic.trim()) &&
-    topicCheck.ok &&
-    !checkingTopic &&
-    health.databaseRunning &&
-    modelsReady;
-  const startDisabledReason = !health.databaseRunning
+  const startBlockedReason = !health.databaseRunning
     ? "Local server is not reachable"
     : analysisRunning
       ? "Image analysis is running. Models will reload automatically."
@@ -527,7 +546,46 @@ export function HomePage() {
             ? "Models are unloading."
             : !modelsReady
               ? "Models are not ready yet."
-              : undefined;
+              : micPermission === "denied"
+                ? "Microphone is blocked. Allow it in your browser settings."
+                : !topicCheck.ok
+                  ? REPEATED_TOPIC
+                  : checkingTopic
+                    ? CHECKING_TOPIC
+                    : null;
+  const micOk = micPermission !== "denied";
+  const readyLabel = ready
+    ? micPermission === "granted"
+      ? "Ready · models loaded · mic OK"
+      : micOk
+        ? "Ready · models loaded · mic not checked"
+        : "Mic blocked"
+    : readinessBadge.label;
+  const readyTone = !ready
+    ? readinessBadge.cls.includes("bad")
+      ? "bad"
+      : "warn"
+    : micOk
+      ? "ok"
+      : "bad";
+  const readinessProblem = !ready || !micOk;
+
+  useEffect(() => {
+    if (readinessProblem) setReadinessOpen(true);
+  }, [readinessProblem]);
+
+  useEffect(() => {
+    if (!pendingStart || startBlockedReason === CHECKING_TOPIC) return;
+    setPendingStart(false);
+    if (!startBlockedReason) startSession();
+  });
+
+  useEffect(() => {
+    if (!startBlockedReason) setStartAttempted(false);
+  }, [startBlockedReason]);
+
+  const startMessage =
+    startAttempted && startBlockedReason !== REPEATED_TOPIC ? startBlockedReason : null;
   const topicLabel =
     mode === "toastmasters" && preset === "tm_topics"
       ? "Table Topics prompt"
@@ -542,25 +600,6 @@ export function HomePage() {
       : fallbackReason === "warming_up"
         ? "Using the built-in list while models warm up"
         : null;
-
-  const trimmedQuery = searchQuery.trim().toLowerCase();
-  const searchState = useSessionSearch(
-    api,
-    searchQuery,
-    filterMode === "all" ? undefined : filterMode,
-  );
-  const filteredSessions = sessions.filter((session) => {
-    const modeMatches = filterMode === "all" || session.mode === filterMode;
-    const textMatches =
-      !trimmedQuery ||
-      `${session.title} ${session.snip}`.toLowerCase().includes(trimmedQuery);
-    return modeMatches && textMatches;
-  });
-  const searchHitSessionIds = new Set(searchState.hits.map((hit) => hit.session_id));
-  const titleOnlySessions =
-    trimmedQuery.length >= 2
-      ? filteredSessions.filter((session) => !searchHitSessionIds.has(session.id))
-      : filteredSessions;
 
   const checks: Array<[boolean, string, string]> = [
     [
@@ -585,15 +624,8 @@ export function HomePage() {
   });
 
   return (
-    <main className="wrap stack" style={{ gap: 22 }}>
-      <div>
-        <h1>Start a session</h1>
-        <p className="dim" style={{ marginTop: 6 }}>
-          Everything runs on this computer. Nothing is sent anywhere.
-        </p>
-      </div>
-
-      <div>
+    <main className="wrap stack home-page">
+      <div className="home-banners">
         {health.lowPowerMode && (
           <div className="banner bad" role="alert">
             <div className="grow">
@@ -689,41 +721,230 @@ export function HomePage() {
         )}
       </div>
 
-      <section className="stack" aria-labelledby="mode-h">
-        <h2 id="mode-h">What do you want to practise?</h2>
-        <div className="modes">
-          <button
-            type="button"
-            className="mode"
-            aria-pressed={mode === "system_design"}
-            onClick={() => handleModeSelect("system_design")}
-          >
-            <span className="eyebrow">Conversation</span>
-            <h3>System design interview</h3>
-            <ul>
-              <li>The agent asks, you answer out loud</li>
-              <li>Interrupt it any time</li>
-              <li>Scored on six points afterwards</li>
-            </ul>
-          </button>
-          <button
-            type="button"
-            className="mode"
-            aria-pressed={mode === "toastmasters"}
-            onClick={() => handleModeSelect("toastmasters")}
-          >
-            <span className="eyebrow">Speech</span>
-            <h3>Toastmasters speech</h3>
-            <ul>
-              <li>The agent stays silent and keeps time</li>
-              <li>Pace and filler words measured</li>
-              <li>Spoken evaluation when you finish</li>
-            </ul>
-          </button>
-        </div>
+      <div className="home-ready-row">
+        <ReadinessPill
+          open={readinessOpen}
+          tone={readyTone}
+          label={readyLabel}
+          onToggle={() => setReadinessOpen((open) => !open)}
+        />
+        <span className="faint home-local-note">Everything runs on this computer.</span>
+      </div>
 
-        <div className="card flat stack">
-          {mode === "toastmasters" && (
+      {readinessOpen && (
+        <section className="card home-ready-details" id="readiness-details" aria-label="Before you start">
+          <div className="home-ready-cols">
+            <div className="stack" style={{ gap: 10 }}>
+              <h2>Before you start</h2>
+              <ul className="checks">
+                {checks.map(([ok, label, value]) => (
+                  <li key={label} className={ok ? "" : "bad"}>
+                    <span className="ic" aria-hidden="true">
+                      {ok ? "✓" : "!"}
+                    </span>
+                    <span>{label}</span>
+                    <span className="val">{value}</span>
+                  </li>
+                ))}
+              </ul>
+              {models.status && (
+                <label className="idle-setting-row">
+                  <span>Unload after idle</span>
+                  <select
+                    aria-label="Unload after idle"
+                    value={models.status.idle_unload_s}
+                    disabled={models.busy}
+                    onChange={(event) => void models.updateIdleUnload(Number(event.target.value))}
+                  >
+                    {IDLE_UNLOAD_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              {models.status?.state === "loaded" && (
+                <button
+                  className="btn"
+                  type="button"
+                  style={{ alignSelf: "flex-start" }}
+                  disabled={models.busy || Boolean(models.status.busy_reason)}
+                  onClick={() => void models.unloadModels()}
+                >
+                  Unload models now
+                </button>
+              )}
+            </div>
+            <div className="stack" style={{ gap: 10 }}>
+              <div className="row">
+                <h3>Microphone</h3>
+                <span
+                  className={
+                    micPermission === "granted"
+                      ? "pill ok plain"
+                      : micPermission === "denied"
+                        ? "pill bad plain"
+                        : "pill plain"
+                  }
+                  style={{ marginLeft: "auto" }}
+                >
+                  {micPermission === "granted"
+                    ? "Allowed"
+                    : micPermission === "denied"
+                      ? "Blocked"
+                      : "Not checked"}
+                </span>
+              </div>
+              <select
+                aria-label="Microphone"
+                value={selectedMic}
+                onChange={(event) => setSelectedMic(event.target.value)}
+              >
+                {mics.map((device) => (
+                  <option key={device.deviceId} value={device.deviceId}>
+                    {device.label}
+                  </option>
+                ))}
+              </select>
+              <div className="row">
+                <div className="meter grow" aria-hidden="true">
+                  {meterBars.map((bar, index) => (
+                    <i
+                      key={index}
+                      className={bar.on ? "on" : ""}
+                      style={{ height: `${bar.heightPct}%` }}
+                    />
+                  ))}
+                </div>
+                <button className="btn" type="button" onClick={() => void handleCheckMic()}>
+                  {checkingMic ? "Stop check" : "Check mic"}
+                </button>
+              </div>
+              <span className="dim" style={{ fontSize: "0.8125rem" }}>
+                {micMessage}
+              </span>
+              <label className="switch">
+                <input
+                  type="checkbox"
+                  checked={headphones}
+                  onChange={(event) => setHeadphones(event.target.checked)}
+                />
+                I&apos;m wearing headphones
+              </label>
+            </div>
+          </div>
+        </section>
+      )}
+
+      <div className="home-grid">
+        <section className="card home-main stack" aria-labelledby="start-h">
+          <h1 id="start-h">What are we practising?</h1>
+
+          <div className="seg home-mode-seg" role="group" aria-label="Practice mode">
+            <button
+              type="button"
+              aria-pressed={mode === "system_design"}
+              onClick={() => handleModeSelect("system_design")}
+            >
+              System design interview
+            </button>
+            <button
+              type="button"
+              aria-pressed={mode === "toastmasters"}
+              onClick={() => handleModeSelect("toastmasters")}
+            >
+              Toastmasters speech
+            </button>
+          </div>
+
+          <div className="stack" style={{ gap: 6 }}>
+            <label className="dim home-field-label" htmlFor="topic-input">
+              {topicLabel}
+            </label>
+            <input
+              id="topic-input"
+              ref={topicInputRef}
+              type="text"
+              autoComplete="off"
+              placeholder="Type your own, or generate one"
+              aria-invalid={topicHint}
+              aria-describedby={topicHint ? "topic-hint" : undefined}
+              value={topic}
+              onChange={(event) => {
+                setTopic(event.target.value);
+                setGenError(null);
+                setTopicHint(false);
+              }}
+            />
+            {topicHint && (
+              <span className="home-inline-msg" id="topic-hint" role="alert">
+                Pick or type a topic
+              </span>
+            )}
+          </div>
+
+          <div className="topic-suggestions stack" style={{ gap: 8 }}>
+            <div className="row" style={{ gap: 10 }}>
+              <span className="dim home-field-label" id="pick-one-label">
+                Pick one
+              </span>
+              <button
+                className="btn topic-shuffle-btn"
+                type="button"
+                disabled={loadingSuggestions}
+                onClick={() => loadSuggestions(mode, preset)}
+              >
+                {loadingSuggestions ? "Shuffling…" : "Shuffle"}
+              </button>
+            </div>
+            {suggestions.length > 0 ? (
+              <div className="topic-chips" role="group" aria-labelledby="pick-one-label">
+                {suggestions.map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    className="topic-chip"
+                    aria-pressed={topic.trim() === item}
+                    onClick={() => {
+                      handlePickSuggestion(item);
+                      setTopicHint(false);
+                    }}
+                  >
+                    {item}
+                  </button>
+                ))}
+              </div>
+            ) : !loadingSuggestions ? (
+              <div className="faint" style={{ fontSize: "0.8125rem" }}>
+                No unused suggestions left in the built-in list. Type your own or generate one.
+              </div>
+            ) : null}
+          </div>
+
+          <div className="row">
+            <input
+              type="text"
+              className="grow"
+              autoComplete="off"
+              aria-label="Theme for the generated topic (optional)"
+              placeholder="Optional theme (e.g. caching)"
+              style={{ minWidth: 200 }}
+              value={theme}
+              onChange={(event) => setTheme(event.target.value)}
+            />
+            <button
+              className="btn topic-generate-btn"
+              type="button"
+              disabled={generating}
+              onClick={() => void handleGenerate()}
+            >
+              {generating && <span className="btn-spinner" aria-hidden="true" />}
+              {generating ? "Writing a topic…" : randomiseLabel}
+            </button>
+          </div>
+
+          {mode === "toastmasters" ? (
             <div className="stack" style={{ gap: 8 }}>
               <div
                 className="seg"
@@ -760,140 +981,25 @@ export function HomePage() {
                 </span>
               </div>
             </div>
+          ) : (
+            <PersonaChips
+              persona={persona}
+              previewing={previewingPersona}
+              canPreview={Boolean(api.previewPersona)}
+              onSelect={handlePersonaSelect}
+              onPreview={(id) => void handlePreviewPersona(id)}
+            />
           )}
 
-          <div className="stack" style={{ gap: 8 }}>
-            <span className="dim" id="persona-style-label" style={{ fontSize: "0.8125rem" }}>
-              {mode === "toastmasters" ? "Evaluator style" : "Interviewer style"}
-            </span>
-            <div
-              className="persona-grid"
-              role="group"
-              aria-label="Interviewer style"
-              aria-labelledby="persona-style-label"
-            >
-              {PERSONAS.map((item) => {
-                const selected = persona === item.id;
-                const isPreviewing = previewingPersona === item.id;
-                return (
-                  <div
-                    key={item.id}
-                    className={`persona-card${selected ? " selected" : ""}`}
-                    data-persona={item.id}
-                  >
-                    <button
-                      type="button"
-                      className="persona-select-btn"
-                      aria-label={`${item.label}: ${item.description}`}
-                      aria-pressed={selected}
-                      onClick={() => handlePersonaSelect(item.id)}
-                    >
-                      <PersonaAvatar
-                        persona={item.id}
-                        size={112}
-                        decorative
-                        className="persona-card-avatar"
-                      />
-                      <span className="persona-label">{item.label}</span>
-                      <span className="persona-desc">{item.description}</span>
-                    </button>
-                    {api.previewPersona && (
-                      <button
-                        type="button"
-                        className="btn persona-preview-btn"
-                        disabled={previewingPersona !== null}
-                        aria-label={`Preview ${item.label} voice`}
-                        onClick={() => void handlePreviewPersona(item.id)}
-                      >
-                        {isPreviewing ? "Previewing…" : "Preview voice"}
-                      </button>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          <label className="stack" style={{ gap: 6 }}>
-            <span className="dim" style={{ fontSize: "0.8125rem" }}>
-              {topicLabel}
-            </span>
-            <input
-              type="text"
-              autoComplete="off"
-              placeholder="Type your own, or generate one"
-              value={topic}
-              onChange={(event) => {
-                setTopic(event.target.value);
-                setGenError(null);
-              }}
-            />
-          </label>
-
-          <div className="topic-suggestions stack" style={{ gap: 8 }}>
-            <div className="row" style={{ gap: 10 }}>
-              <span className="dim" id="pick-one-label" style={{ fontSize: "0.8125rem" }}>
-                Pick one
-              </span>
-              <button
-                className="btn topic-shuffle-btn"
-                type="button"
-                disabled={loadingSuggestions}
-                onClick={() => loadSuggestions(mode, preset)}
-              >
-                {loadingSuggestions ? "Shuffling…" : "Shuffle"}
-              </button>
-            </div>
-            {suggestions.length > 0 ? (
-              <div className="topic-chips" role="group" aria-labelledby="pick-one-label">
-                {suggestions.map((item) => (
-                  <button
-                    key={item}
-                    type="button"
-                    className="topic-chip"
-                    aria-pressed={topic.trim() === item}
-                    onClick={() => handlePickSuggestion(item)}
-                  >
-                    {item}
-                  </button>
-                ))}
-              </div>
-            ) : !loadingSuggestions ? (
-              <div className="faint" style={{ fontSize: "0.8125rem" }}>
-                No unused suggestions left in the built-in list. Type your own or generate one.
-              </div>
-            ) : null}
-          </div>
-
-          <div className="row">
-            <input
-              type="text"
-              className="grow"
-              autoComplete="off"
-              aria-label="Theme for the generated topic (optional)"
-              placeholder="Optional theme (e.g. caching)"
-              style={{ minWidth: 220 }}
-              value={theme}
-              onChange={(event) => setTheme(event.target.value)}
-            />
-            <button
-              className="btn topic-generate-btn"
-              type="button"
-              disabled={generating}
-              onClick={() => void handleGenerate()}
-            >
-              {generating && <span className="btn-spinner" aria-hidden="true" />}
-              {generating ? "Writing a topic…" : randomiseLabel}
-            </button>
-            <button
-              className="btn primary big"
-              type="button"
-              disabled={!canStart}
-              title={startDisabledReason}
-              onClick={handleStart}
-            >
+          <div className="home-start-row">
+            <button className="btn primary big" type="button" onClick={handleStart}>
               Start session
             </button>
+            {startMessage && (
+              <span className="home-inline-msg" role="alert">
+                {startMessage}
+              </span>
+            )}
           </div>
 
           {fallbackNote && (
@@ -914,242 +1020,14 @@ export function HomePage() {
             </div>
           ) : (
             <div className="faint" style={{ fontSize: "0.8125rem" }} aria-live="polite">
-              Topics you have already done are never repeated, whether you type them or the model
-              writes them. {modeCount} done so far in this mode.
+              Topics you have already done are never repeated.
+              {!sessionsFailed && ` ${modeCount} done so far in this mode.`}
             </div>
-          )}
-        </div>
-      </section>
-
-      <div className="cols">
-        <section className="card stack" aria-labelledby="chk-h">
-          <div className="row">
-            <h2 id="chk-h">Before you start</h2>
-            <span className={readinessBadge.cls} data-testid="readiness-badge">
-              {readinessBadge.label}
-            </span>
-          </div>
-          <ul className="checks">
-            {checks.map(([ok, label, value]) => (
-              <li key={label} className={ok ? "" : "bad"}>
-                <span className="ic" aria-hidden="true">
-                  {ok ? "✓" : "!"}
-                </span>
-                <span>{label}</span>
-                <span className="val">{value}</span>
-              </li>
-            ))}
-          </ul>
-          {models.status && (
-            <label className="idle-setting-row">
-              <span>Unload after idle</span>
-              <select
-                aria-label="Unload after idle"
-                value={models.status.idle_unload_s}
-                disabled={models.busy}
-                onChange={(event) => void models.updateIdleUnload(Number(event.target.value))}
-              >
-                {IDLE_UNLOAD_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-            </label>
           )}
         </section>
 
-        <section className="card stack">
-          <div className="row">
-            <h3>Microphone</h3>
-            <span
-              className={
-                micPermission === "granted"
-                  ? "pill ok plain"
-                  : micPermission === "denied"
-                    ? "pill bad plain"
-                    : "pill plain"
-              }
-              style={{ marginLeft: "auto" }}
-            >
-              {micPermission === "granted"
-                ? "Allowed"
-                : micPermission === "denied"
-                  ? "Blocked"
-                  : "Not checked"}
-            </span>
-          </div>
-          <select
-            aria-label="Microphone"
-            value={selectedMic}
-            onChange={(event) => setSelectedMic(event.target.value)}
-          >
-            {mics.map((device) => (
-              <option key={device.deviceId} value={device.deviceId}>
-                {device.label}
-              </option>
-            ))}
-          </select>
-          <div className="stack" style={{ gap: 8 }}>
-            <div className="row">
-              <div className="meter grow" aria-hidden="true">
-                {meterBars.map((bar, index) => (
-                  <i
-                    key={index}
-                    className={bar.on ? "on" : ""}
-                    style={{ height: `${bar.heightPct}%` }}
-                  />
-                ))}
-              </div>
-              <button className="btn" type="button" onClick={() => void handleCheckMic()}>
-                {checkingMic ? "Stop check" : "Check mic"}
-              </button>
-            </div>
-            <span className="dim" style={{ fontSize: "0.8125rem" }}>
-              {micMessage}
-            </span>
-          </div>
-          <label className="switch">
-            <input
-              type="checkbox"
-              checked={headphones}
-              onChange={(event) => setHeadphones(event.target.checked)}
-            />
-            I&apos;m wearing headphones
-          </label>
-        </section>
+        <HomeSideCards sessions={sessions} />
       </div>
-
-      <section className="card stack" aria-labelledby="past-h">
-        <div className="row" style={{ gap: 10, flexWrap: "wrap" }}>
-          <h2 id="past-h">Past sessions</h2>
-          <span className="faint grow" style={{ fontSize: "0.8125rem" }}>
-            Search covers every word you and the agent said.
-          </span>
-          <ImportSessionButton onImported={() => loadSessions()} />
-        </div>
-        <div className="filters">
-          <input
-            type="search"
-            className="grow"
-            placeholder="Search past sessions"
-            aria-label="Search sessions"
-            style={{ minWidth: 220 }}
-            value={searchQuery}
-            onChange={(event) => setSearchQuery(event.target.value)}
-          />
-          <div className="seg" role="group" aria-label="Filter by mode">
-            <button
-              type="button"
-              aria-pressed={filterMode === "all"}
-              onClick={() => setFilterMode("all")}
-            >
-              All
-            </button>
-            <button
-              type="button"
-              aria-pressed={filterMode === "system_design"}
-              onClick={() => setFilterMode("system_design")}
-            >
-              System design
-            </button>
-            <button
-              type="button"
-              aria-pressed={filterMode === "toastmasters"}
-              onClick={() => setFilterMode("toastmasters")}
-            >
-              Toastmasters
-            </button>
-          </div>
-        </div>
-        <div>
-          {sessionsError ? (
-            <div className="banner bad" role="alert" style={{ marginBottom: 0 }}>
-              <div className="grow">{sessionsError}</div>
-              <button className="btn" type="button" onClick={loadSessions}>
-                Retry
-              </button>
-            </div>
-          ) : sessions.length === 0 ? (
-            <p className="dim" style={{ padding: "12px 0" }}>
-              No sessions yet. Finish one and it shows up here.
-            </p>
-          ) : searchState.hits.length === 0 && titleOnlySessions.length === 0 ? (
-            <p className="dim" style={{ padding: "12px 0" }}>
-              {searchState.searching ? "Searching…" : "Nothing matches. Try fewer words."}
-            </p>
-          ) : (
-            <>
-              {trimmedQuery.length >= 2 &&
-                searchState.hits.map((hit, idx) => {
-                  const label = hit.mode === "toastmasters" ? "Toastmasters" : "System design";
-                  const speakerLabel =
-                    hit.kind === "utterance"
-                      ? `${hit.speaker === "user" ? "You" : "Agent"} · Turn ${hit.turn}`
-                      : hit.kind.replace("_", " ");
-                  return (
-                    <div
-                      className="hit"
-                      key={`hit-${hit.session_id}-${hit.kind}-${hit.turn}-${idx}`}
-                      data-testid="search-hit"
-                    >
-                      <div className="row" style={{ gap: 10 }}>
-                        <span className="title">{hit.title}</span>
-                        <span className="tag">{label}</span>
-                        <span className="faint mono" style={{ fontSize: "0.75rem" }}>
-                          {speakerLabel}
-                        </span>
-                      </div>
-                      <div className="snip">
-                        <SnippetHighlight snippet={hit.snippet} matches={hit.matches} />
-                      </div>
-                      <div className="acts">
-                        <Link className="btn" to={searchHitHref(hit)}>
-                          Open match →
-                        </Link>
-                      </div>
-                    </div>
-                  );
-                })}
-              {titleOnlySessions.map((session) => {
-              const label = session.mode === "toastmasters" ? "Toastmasters" : "System design";
-              const reviewPath =
-                session.mode === "toastmasters"
-                  ? `/review/toastmasters/${session.id}`
-                  : `/review/system-design/${session.id}`;
-              return (
-                <div className="hit" key={session.id}>
-                  <div className="row" style={{ gap: 10 }}>
-                    <span className="title">{session.title}</span>
-                    <span className="tag">{label}</span>
-                    <span className={`pill ${session.pill[0]} plain`}>{session.pill[1]}</span>
-                  </div>
-                  <div className="snip">
-                    {session.snip ? (
-                      <HighlightText text={session.snip} query={searchQuery} />
-                    ) : (
-                      session.stat
-                    )}
-                  </div>
-                  <div
-                    className="faint mono"
-                    style={{ fontSize: "0.75rem", gridColumn: 1 }}
-                  >
-                    {session.when} · {session.dur}
-                  </div>
-                  <div className="acts">
-                    {session.resumable && <ResumeSessionLink session={session} />}
-                    <Link className="btn" to={reviewPath}>
-                      Review
-                    </Link>
-                  </div>
-                </div>
-              );
-            })}
-            </>
-          )}
-        </div>
-      </section>
 
       <p className="faint" style={{ fontSize: "0.8125rem" }}>
         Buddy is a personal experiment in building voice agents that run fully on this Mac: speech

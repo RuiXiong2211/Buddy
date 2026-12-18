@@ -150,7 +150,7 @@ describe("Persona avatars across Home, Live, and Review pages", () => {
     vi.restoreAllMocks();
   });
 
-  it("shows three 112 px avatars on Home cards and preserves keyboard selection", async () => {
+  it("shows three 32 px avatars on Home cards and preserves keyboard selection", async () => {
     const user = userEvent.setup();
     const api = createMockApi({ delayMs: 0 });
     const { container } = render(
@@ -169,8 +169,8 @@ describe("Persona avatars across Home, Live, and Review pages", () => {
       "encouraging",
     ]);
     for (const svg of cardAvatars) {
-      expect(svg).toHaveAttribute("width", "112");
-      expect(svg).toHaveAttribute("height", "112");
+      expect(svg).toHaveAttribute("width", "32");
+      expect(svg).toHaveAttribute("height", "32");
       expect(svg).toHaveAttribute("aria-hidden", "true");
     }
 
@@ -448,7 +448,7 @@ describe("Persona avatars across Home, Live, and Review pages", () => {
 
     const withRes = render(
       <ApiContext.Provider value={api}>
-        <MemoryRouter initialEntries={["/review/system-design/sd-with"]}>
+        <MemoryRouter initialEntries={["/review/system-design/sd-with?tab=transcript"]}>
           <Routes>
             <Route path="/review/system-design/:id" element={<ReviewSystemDesignPage />} />
           </Routes>

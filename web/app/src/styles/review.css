@@ -1,0 +1,135 @@
+.turn-seek {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 3px 4px;
+  margin: -3px -4px;
+}
+
+.ov {
+  margin-top: 16px;
+}
+
+.ov-note {
+  font-size: 0.8125rem;
+}
+
+.ov-scores {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.ov-score {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(100px, 2fr) 6.5em 7.5em;
+  align-items: center;
+  gap: 12px;
+}
+
+.ov-bar {
+  display: block;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.ov-bar i {
+  display: block;
+  height: 100%;
+  width: var(--pct);
+  background: var(--accent);
+}
+
+.ov-bar-empty {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--surface-2) 0 4px,
+    var(--line) 4px 6px
+  );
+}
+
+.ov-score-num {
+  font-weight: 600;
+}
+
+.ov-score-num.dim {
+  font-weight: 400;
+  font-size: 0.8125rem;
+}
+
+.ov-delta {
+  font-size: 0.8125rem;
+  color: var(--fg-dim);
+}
+
+.ov-drills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ov-drill {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.ov-drill h3,
+.ov-evidence h3 {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.ov-success {
+  font-size: 0.875rem;
+}
+
+.ov-evidence ul {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+
+.ov-quote {
+  appearance: none;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  min-height: 24px;
+  padding: 3px 4px;
+  margin: -3px -4px;
+  border-radius: 4px;
+}
+
+.ov-quote:hover {
+  background: var(--surface-2);
+}
+
+@media (max-width: 760px) {
+  .ov-drills {
+    grid-template-columns: 1fr;
+  }
+
+  .ov-score {
+    grid-template-columns: 1fr auto;
+  }
+
+  .ov-score .ov-bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

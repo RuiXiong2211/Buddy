@@ -1,5 +1,5 @@
 .work.split {
-  grid-template-columns: minmax(320px, var(--split-left, 0.45fr)) 14px minmax(0, var(--split-right, 0.55fr));
+  grid-template-columns: minmax(320px, var(--split-left, 0.45fr)) 24px minmax(0, var(--split-right, 0.55fr));
   gap: 0;
 }
 
@@ -15,7 +15,7 @@
 .split-handle::before {
   content: "";
   position: absolute;
-  inset: 0 5px;
+  inset: 0 10px;
   border-radius: 2px;
   background: var(--line);
 }
@@ -26,8 +26,8 @@
 }
 
 .height-handle {
-  height: 14px;
-  margin-top: 2px;
+  height: 24px;
+  margin-top: -3px;
   cursor: row-resize;
   touch-action: none;
   position: relative;
@@ -37,7 +37,7 @@
 .height-handle::before {
   content: "";
   position: absolute;
-  inset: 5px 0;
+  inset: 10px 0;
   border-radius: 2px;
   background: var(--line);
 }

@@ -125,7 +125,8 @@ describe("HomePage health polling", () => {
       await vi.advanceTimersByTimeAsync(250);
     });
     const startBtn = screen.getByRole("button", { name: "Start session" });
-    expect(startBtn).toBeDisabled();
+    fireEvent.click(startBtn);
+    expect(screen.getByText("Models are not ready yet.")).toBeInTheDocument();
 
     healthResp = {
       lowPowerMode: false,
@@ -140,8 +141,8 @@ describe("HomePage health polling", () => {
       await vi.advanceTimersByTimeAsync(HEALTH_POLL_NOT_READY_MS);
     });
 
-    expect(screen.getAllByText("Ready").length).toBeGreaterThanOrEqual(1);
-    expect(startBtn).not.toBeDisabled();
+    expect(screen.getByTestId("readiness-badge")).toHaveTextContent("Ready");
+    expect(screen.queryByText("Models are not ready yet.")).not.toBeInTheDocument();
 
     const callsAfterReady = getHealth.mock.calls.length;
     await act(async () => {
@@ -350,8 +351,6 @@ describe("Favicon, phone-width placeholders, and WPM label", () => {
     )) as HTMLInputElement;
     expect(themeInput.placeholder.length).toBeLessThanOrEqual(32);
 
-    const homeSearch = screen.getByLabelText("Search sessions") as HTMLInputElement;
-    expect(homeSearch.placeholder.length).toBeLessThanOrEqual(32);
     cleanup();
 
     render(

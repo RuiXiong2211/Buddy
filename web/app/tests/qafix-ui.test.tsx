@@ -148,7 +148,7 @@ describe("QA fix UI behaviors", () => {
     render(
       <ApiContext.Provider value={api}>
         <ModelsProvider>
-          <MemoryRouter initialEntries={["/review/system-design/sd-1"]}>
+          <MemoryRouter initialEntries={["/review/system-design/sd-1?tab=transcript"]}>
             <Routes>
               <Route path="/review/system-design/:id" element={<ReviewSystemDesignPage />} />
             </Routes>

@@ -32,13 +32,15 @@ describe("all pages render without console errors", () => {
     const user = userEvent.setup();
     renderRoute("/");
 
-    expect(await screen.findByRole("heading", { name: "Start a session" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "What are we practising?" })).toBeInTheDocument();
     const input = screen.getByPlaceholderText("Type your own, or generate one");
     await user.type(input, "Design a link shortener");
     expect(
       await screen.findByText("You already did this on Today, 09:15. Pick a different one."),
     ).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Start session" })).toBeDisabled();
+    await user.click(screen.getByRole("button", { name: "Start session" }));
+    expect(screen.getAllByText(/Pick a different one/)).toHaveLength(1);
+    expect(input).toHaveFocus();
   });
 
   it("renders LiveSystemDesignPage", () => {

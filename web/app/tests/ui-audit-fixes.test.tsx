@@ -47,18 +47,23 @@ describe("UI audit fixes (#7-#9, #11-#12, #16-#20, copy 4-10, WorkspacePanel)", 
     const input = await screen.findByLabelText("Topic");
     const startBtn = screen.getByRole("button", { name: "Start session" });
     await user.type(input, "Design a URL shortener");
-    expect(startBtn).toBeDisabled();
+    await user.click(startBtn);
+    expect(screen.getByText("Checking the topic…")).toBeInTheDocument();
 
     await act(async () => {
       await new Promise((r) => setTimeout(r, 210));
     });
-    expect(startBtn).toBeDisabled();
+    await user.click(startBtn);
+    expect(screen.getByText("Checking the topic…")).toBeInTheDocument();
 
     await act(async () => {
       resolveCheck({ ok: false, when: "10 Dec" });
     });
-    expect(startBtn).toBeDisabled();
     expect(await screen.findByText(/You already did this on 10 Dec/i)).toBeInTheDocument();
+    expect(screen.queryByText("Checking the topic…")).toBeNull();
+    expect(screen.getAllByText(/Pick a different one/)).toHaveLength(1);
+    await user.click(startBtn);
+    expect(screen.getByRole("button", { name: "Start session" })).toBeInTheDocument();
   });
 
   it("#9b: ignores stale topic generation response after switching mode", async () => {
@@ -93,7 +98,7 @@ describe("UI audit fixes (#7-#9, #11-#12, #16-#20, copy 4-10, WorkspacePanel)", 
     expect(screen.getByLabelText("Speech title")).toHaveValue("");
   });
 
-  it("#11 & copy 4 & copy 6: shows Starting up on /health 503, disables Start, and removes PostgreSQL text", async () => {
+  it("#11 & copy 4 & copy 6: shows Starting up on /health 503, refuses Start, and removes PostgreSQL text", async () => {
     const fetch503 = vi.fn(async (input: RequestInfo | URL) => {
       const url = String(input);
       if (url.endsWith("/health")) {
@@ -124,9 +129,13 @@ describe("UI audit fixes (#7-#9, #11-#12, #16-#20, copy 4-10, WorkspacePanel)", 
     );
 
     expect(await screen.findByText("Starting up")).toBeInTheDocument();
-    expect(screen.getByText("Search covers every word you and the agent said.")).toBeInTheDocument();
     expect(screen.queryByText(/Database/i)).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Start session" })).toBeDisabled();
+    fireEvent.change(screen.getByPlaceholderText(/Type your own/i), {
+      target: { value: "Design a cache" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Start session" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Models are not ready yet.");
+    expect(screen.getByRole("button", { name: "Start session" })).toBeInTheDocument();
     unmount();
 
     const fetchDown = vi.fn(async () => {
@@ -143,6 +152,12 @@ describe("UI audit fixes (#7-#9, #11-#12, #16-#20, copy 4-10, WorkspacePanel)", 
 
     expect(await screen.findByText(/The local server is not reachable/i)).toBeInTheDocument();
     expect(screen.queryByText(/postgresql/i)).not.toBeInTheDocument();
+    fireEvent.change(screen.getByPlaceholderText(/Type your own/i), {
+      target: { value: "Design a cache" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Start session" }));
+    expect(await screen.findByText("Local server is not reachable")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Start session" })).toBeInTheDocument();
   });
 
   it("#12: guards double-click starter chip with ref and preserves prompt on live_session error", async () => {

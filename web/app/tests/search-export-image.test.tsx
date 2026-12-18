@@ -9,7 +9,6 @@ import {
   type SystemDesignDetail,
   type VoiceAgentApi,
 } from "../src/api";
-import { HomePage } from "../src/pages/HomePage";
 import { ReviewListPage } from "../src/pages/ReviewListPage";
 import { ReviewSystemDesignPage } from "../src/pages/ReviewSystemDesignPage";
 import { ImageReviewTab } from "../src/components/ImageReviewTab";
@@ -102,7 +101,7 @@ describe("S3 search, export/import, and image review UI", () => {
       <ApiContext.Provider value={api}>
         <MemoryRouter initialEntries={["/"]}>
           <Routes>
-            <Route path="/" element={<HomePage />} />
+            <Route path="/" element={<ReviewListPage />} />
             <Route path="/review/system-design/:id" element={<ReviewSystemDesignPage />} />
           </Routes>
         </MemoryRouter>
@@ -112,8 +111,6 @@ describe("S3 search, export/import, and image review UI", () => {
     await act(async () => {
       await Promise.resolve();
     });
-
-    expect(screen.getByText("Search covers every word you and the agent said.")).toBeTruthy();
 
     const input = screen.getByLabelText("Search sessions");
     fireEvent.change(input, { target: { value: "tok" } });

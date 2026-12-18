@@ -356,10 +356,7 @@ describe("Real sessions UI: list, detail, delete, errors with retry, and End nav
         </MemoryRouter>
       </ApiContext.Provider>,
     );
-    expect(
-      await screen.findByText("No sessions yet. Finish one and it shows up here."),
-    ).toBeInTheDocument();
-    expect(screen.getByText(/0 done so far in this mode/i)).toBeInTheDocument();
+    expect(await screen.findByText(/0 done so far in this mode/i)).toBeInTheDocument();
   });
 
   it("renders populated ReviewListPage with status badges, allows deleting abandoned, and blocks in_progress", async () => {
@@ -465,7 +462,7 @@ describe("Real sessions UI: list, detail, delete, errors with retry, and End nav
 
     const { unmount } = render(
       <ApiContext.Provider value={api}>
-        <MemoryRouter initialEntries={[`/review/system-design/${REAL_SD_ID}`]}>
+        <MemoryRouter initialEntries={[`/review/system-design/${REAL_SD_ID}?tab=transcript`]}>
           <AppRoutes />
         </MemoryRouter>
       </ApiContext.Provider>,
@@ -530,8 +527,7 @@ describe("Real sessions UI: list, detail, delete, errors with retry, and End nav
     expect(await screen.findByText("Diagram analysis failed")).toBeInTheDocument();
   });
 
-  it("omits diagram analysis when status is none and recovers HomePage error on Retry", async () => {
-    const user = userEvent.setup();
+  it("omits diagram analysis when status is none and shows Home with no sessions when the list fails", async () => {
     let homeAttempts = 0;
     const stubFetch = (async (input: RequestInfo | URL) => {
       const url = String(input);
@@ -558,10 +554,11 @@ describe("Real sessions UI: list, detail, delete, errors with retry, and End nav
         </MemoryRouter>
       </ApiContext.Provider>,
     );
-    expect(await screen.findByRole("alert")).toHaveTextContent("sessions dir unreadable");
-    await user.click(screen.getByRole("button", { name: "Retry" }));
-    expect(await screen.findByText("Design a URL shortener")).toBeInTheDocument();
-    expect(screen.getByText(/1 done so far in this mode/i)).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "What are we practising?" })).toBeInTheDocument();
+    await waitFor(() => expect(homeAttempts).toBe(1));
+    expect(screen.getByText(/Topics you have already done are never repeated/)).toBeInTheDocument();
+    expect(screen.queryByText(/done so far in this mode/i)).not.toBeInTheDocument();
+    expect(screen.queryByText("Resume")).not.toBeInTheDocument();
     home.unmount();
 
     render(
