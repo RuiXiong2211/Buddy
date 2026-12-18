@@ -23,6 +23,7 @@ import { CHIME_WARNING_TEXT } from "../audio/chimes";
 import { HomeSideCards } from "../components/home/HomeSideCards";
 import { PersonaChips } from "../components/home/PersonaChips";
 import { ReadinessPill } from "../components/home/ReadinessPill";
+import { Select } from "../components/Select";
 import { useModels } from "../hooks/useModelsStatus";
 import type { SessionMode } from "../protocol/messages";
 import { copyText } from "../utils/format";
@@ -750,18 +751,16 @@ export function HomePage() {
               {models.status && (
                 <label className="idle-setting-row">
                   <span>Unload after idle</span>
-                  <select
-                    aria-label="Unload after idle"
-                    value={models.status.idle_unload_s}
+                  <Select
+                    label="Unload after idle"
+                    value={String(models.status.idle_unload_s)}
                     disabled={models.busy}
-                    onChange={(event) => void models.updateIdleUnload(Number(event.target.value))}
-                  >
-                    {IDLE_UNLOAD_OPTIONS.map((opt) => (
-                      <option key={opt.value} value={opt.value}>
-                        {opt.label}
-                      </option>
-                    ))}
-                  </select>
+                    options={IDLE_UNLOAD_OPTIONS.map((opt) => ({
+                      value: String(opt.value),
+                      label: opt.label,
+                    }))}
+                    onChange={(next) => void models.updateIdleUnload(Number(next))}
+                  />
                 </label>
               )}
               {models.status?.state === "loaded" && (
@@ -796,17 +795,12 @@ export function HomePage() {
                       : "Not checked"}
                 </span>
               </div>
-              <select
-                aria-label="Microphone"
+              <Select
+                label="Microphone"
                 value={selectedMic}
-                onChange={(event) => setSelectedMic(event.target.value)}
-              >
-                {mics.map((device) => (
-                  <option key={device.deviceId} value={device.deviceId}>
-                    {device.label}
-                  </option>
-                ))}
-              </select>
+                options={mics.map((device) => ({ value: device.deviceId, label: device.label }))}
+                onChange={setSelectedMic}
+              />
               <div className="row">
                 <div className="meter grow" aria-hidden="true">
                   {meterBars.map((bar, index) => (

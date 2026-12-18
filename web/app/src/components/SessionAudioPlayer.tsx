@@ -2,6 +2,7 @@ import "../styles/review.css";
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import type { AudioFormat, SessionAudio } from "../api";
 import { formatClock } from "../utils/format";
+import { Select } from "./Select";
 
 export const PLAYBACK_RATES = [0.75, 1, 1.25, 1.5];
 export const OPUS_MIME = 'audio/ogg; codecs="opus"';
@@ -184,8 +185,8 @@ export function SessionAudioPlayer({ audio, markers = [], onPosition, ref }: Ses
     event.preventDefault();
   }
 
-  function handleRate(event: React.ChangeEvent<HTMLSelectElement>) {
-    const next = Number(event.target.value);
+  function handleRate(value: string) {
+    const next = Number(value);
     setRate(next);
     if (mediaRef.current) mediaRef.current.playbackRate = next;
   }
@@ -249,18 +250,13 @@ export function SessionAudioPlayer({ audio, markers = [], onPosition, ref }: Ses
           ))}
         </div>
         <span className="mono dim session-audio-time">{formatClock(total)}</span>
-        <select
+        <Select
           className="session-audio-rate"
-          aria-label="Playback speed"
-          value={rate}
+          label="Playback speed"
+          value={String(rate)}
+          options={PLAYBACK_RATES.map((item) => ({ value: String(item), label: `${item}x` }))}
           onChange={handleRate}
-        >
-          {PLAYBACK_RATES.map((item) => (
-            <option key={item} value={item}>
-              {item}x
-            </option>
-          ))}
-        </select>
+        />
       </div>
       {compressing && (
         <p className="faint session-audio-note" role="status">

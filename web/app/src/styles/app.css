@@ -280,10 +280,13 @@ a {
   font-size: 0.875rem;
 }
 
-.idle-setting-row select {
-  width: auto;
+.idle-setting-row .select {
   min-width: 110px;
-  padding: 5px 32px 5px 10px;
+}
+
+.idle-setting-row .select-trigger {
+  padding-top: 5px;
+  padding-bottom: 5px;
   font-size: 0.8125rem;
 }
 
@@ -435,7 +438,6 @@ a {
 
 input[type="text"],
 input[type="search"],
-select,
 textarea {
   font: inherit;
   font-size: 0.875rem;
@@ -447,12 +449,22 @@ textarea {
   min-width: 0;
 }
 
-select {
-  max-width: 100%;
-  appearance: none;
-  -webkit-appearance: none;
+.select {
+  position: relative;
+  min-width: 0;
+}
+
+.select-trigger {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 24px;
+  font: inherit;
+  font-size: 0.875rem;
   line-height: 1.4;
-  padding-right: 32px;
+  color: var(--fg);
+  text-align: left;
+  background-color: var(--surface);
   background-image:
     linear-gradient(45deg, transparent 50%, var(--fg-dim) 50%),
     linear-gradient(135deg, var(--fg-dim) 50%, transparent 50%);
@@ -461,12 +473,63 @@ select {
     calc(100% - 12px) 50%;
   background-size: 5px 5px;
   background-repeat: no-repeat;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 8px 32px 8px 10px;
   cursor: pointer;
 }
 
-select:disabled {
+.select-trigger[aria-expanded="true"] {
+  border-color: var(--accent);
+}
+
+.select-trigger:disabled {
   cursor: default;
   opacity: 0.6;
+}
+
+.select-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.select-list {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 100%;
+  max-height: 240px;
+  overflow: auto;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+}
+
+.select-list li {
+  position: relative;
+  padding: 7px 12px 7px 28px;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.select-list li.active {
+  background: var(--accent-soft);
+}
+
+.select-list li[aria-selected="true"]::before {
+  content: "✓";
+  position: absolute;
+  left: 10px;
+  color: var(--accent);
+  font-weight: 600;
 }
 
 textarea {

@@ -173,11 +173,16 @@ describe("SessionAudioPlayer controls", () => {
     const user = userEvent.setup();
     render(<SessionAudioPlayer audio={makeAudio()} />);
     const select = screen.getByRole("combobox", { name: "Playback speed" });
-    expect(within(select).getAllByRole("option").map((o) => Number.parseFloat(o.textContent ?? "")))
+    expect(select).toHaveTextContent("1x");
+    await user.click(select);
+    const list = screen.getByRole("listbox", { name: "Playback speed" });
+    expect(within(list).getAllByRole("option").map((o) => Number.parseFloat(o.textContent ?? "")))
       .toEqual([0.75, 1, 1.25, 1.5]);
     expect(PLAYBACK_RATES).toEqual([0.75, 1, 1.25, 1.5]);
-    await user.selectOptions(select, "1.5");
+    await user.click(within(list).getByRole("option", { name: "1.5x" }));
     expect(mediaElement().playbackRate).toBe(1.5);
+    expect(select).toHaveTextContent("1.5x");
+    expect(screen.queryByRole("listbox")).toBeNull();
   });
 
   it("toggles on space unless focus is in an input", async () => {

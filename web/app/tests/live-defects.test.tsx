@@ -398,7 +398,8 @@ describe("Live page defects (#1-#6, #13-#15, #21-#22)", () => {
     });
 
     expect(screen.getByRole("checkbox", { name: /Headphones mode/i })).toBeDisabled();
-    await user.selectOptions(screen.getByLabelText("Microphone"), "mic-2");
+    await user.click(screen.getByRole("combobox", { name: "Microphone" }));
+    await user.click(screen.getByRole("option", { name: "USB Mic" }));
     await waitFor(() => expect(secondHandle.setPaused).toHaveBeenCalledWith(true));
   });
 

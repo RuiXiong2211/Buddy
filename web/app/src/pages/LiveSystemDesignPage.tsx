@@ -20,6 +20,7 @@ import {
 import { InterviewClock } from "../components/InterviewClock";
 import { MicMeter, createMicLevelBus } from "../components/MicMeter";
 import { PersonaAvatar } from "../components/PersonaAvatar";
+import { Select } from "../components/Select";
 import { SplitView } from "../components/resize";
 import { WorkspacePanel, type WorkspacePanelHandle } from "../components/WorkspacePanel";
 import { useResumeRestore } from "../hooks/useResumeRestore";
@@ -820,17 +821,12 @@ export function LiveSystemDesignPage() {
                 <span className="dim" style={{ fontSize: "0.8125rem" }}>
                   Microphone
                 </span>
-                <select
-                  aria-label="Microphone"
+                <Select
+                  label="Microphone"
                   value={selectedMic}
-                  onChange={(event) => handleMicChange(event.target.value)}
-                >
-                  {mics.map((device) => (
-                    <option key={device.deviceId} value={device.deviceId}>
-                      {device.label}
-                    </option>
-                  ))}
-                </select>
+                  options={mics.map((device) => ({ value: device.deviceId, label: device.label }))}
+                  onChange={handleMicChange}
+                />
               </label>
               <label className="switch">
                 <input

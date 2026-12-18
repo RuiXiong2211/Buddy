@@ -189,9 +189,10 @@ describe("Models residency UI", () => {
     fireEvent.click(forceBtn);
     await waitFor(() => expect(loadModels).toHaveBeenCalledWith({ force: true }));
 
-    const select = screen.getByLabelText("Unload after idle") as HTMLSelectElement;
-    expect(select.value).toBe("900");
-    fireEvent.change(select, { target: { value: "1800" } });
+    const select = screen.getByRole("combobox", { name: "Unload after idle" });
+    expect(select).toHaveTextContent("15 min");
+    fireEvent.click(select);
+    fireEvent.click(screen.getByRole("option", { name: "30 min" }));
     await waitFor(() => expect(api.updateModelsSettings).toHaveBeenCalledWith(1800));
   });
 
