@@ -1,0 +1,2129 @@
+{
+  "stamp": {
+    "timestamp": "20261210T094810+0800",
+    "macos": "ProductName: macOS ProductVersion: 27.0.1 BuildVersion: 26A434",
+    "machine": "arm64",
+    "python": "3.12.10",
+    "packages": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2",
+      "mlx-audio": "0.6.10",
+      "parakeet-mlx": "0.8.0",
+      "kokoro-onnx": "0.6.1",
+      "onnxruntime": "1.32.0",
+      "silero-vad": "5.1.2",
+      "huggingface-hub": "2.6.0",
+      "numpy": "2.5.5",
+      "psycopg": "3.3.10",
+      "soxr": "1.2.0"
+    },
+    "pmset_ps_source": "Now drawing from 'AC Power'",
+    "pmset_custom_ac_block": " Sleep On Power Button 1\n powermode            2\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         30\n womp                 0\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10"
+  },
+  "task": "filler",
+  "engine": "nemotron",
+  "model": "mlx-community/nemotron-3.5-asr-streaming-0.6b-8bit",
+  "delay_ms": 320,
+  "clip": "bench/fixtures/fillers-synthetic.wav",
+  "clip_seconds": 53.275,
+  "right_context_frames": 16,
+  "chunk_ms": 160,
+  "finalize_target_ms": [
+    50,
+    100
+  ],
+  "finalize": {
+    "count": 3,
+    "p50_ms": 12.369791977107525,
+    "p95_ms": 12.713929452002048,
+    "max_ms": 12.752166949212551
+  },
+  "streaming": {
+    "score": {
+      "um_uh": {
+        "reference": 10,
+        "recalled": 8,
+        "hypothesis": 8,
+        "correct": 8,
+        "recall": 0.8,
+        "precision": 1.0
+      },
+      "by_kind": {
+        "um": {
+          "reference": 5,
+          "recalled": 4,
+          "recall": 0.8
+        },
+        "so": {
+          "reference": 2,
+          "recalled": 2,
+          "recall": 1.0
+        },
+        "uh": {
+          "reference": 5,
+          "recalled": 4,
+          "recall": 0.8
+        },
+        "you know": {
+          "reference": 2,
+          "recalled": 2,
+          "recall": 1.0
+        },
+        "like": {
+          "reference": 2,
+          "recalled": 2,
+          "recall": 1.0
+        }
+      },
+      "gate_pass": true,
+      "words_matched": 153,
+      "reference_words": 163,
+      "hypothesis_words": 161
+    },
+    "timing_monotonic": true,
+    "timing_violations": [],
+    "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never changes uh finally I would add rate limiting and monitoring like alerts on cash hit ratio um so we notice problems before users do uh that is the overall shape",
+    "chunk_latency": {
+      "count": 167,
+      "p50_ms": 17.1748751308769,
+      "p95_ms": 19.73777483217418,
+      "max_ms": 129.421167075634
+    },
+    "partial_updates": 127,
+    "partials": [
+      {
+        "text": "So let me"
+      },
+      {
+        "text": "So let me start"
+      },
+      {
+        "text": "So let me start with the re"
+      },
+      {
+        "text": "So let me start with the requirement"
+      },
+      {
+        "text": "So let me start with the requirements"
+      },
+      {
+        "text": "So let me start with the requirements um"
+      },
+      {
+        "text": "So let me start with the requirements um we are"
+      },
+      {
+        "text": "So let me start with the requirements um we are building"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a lin"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shorten"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will out"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is se"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would gener"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of li"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extre"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Rid"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the data"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database it"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key valu"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade of"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consist"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus laten"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly sta"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale rea"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replica"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short li"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never changes"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never changes uh"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never changes uh finally"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never changes uh finally I would"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never changes uh finally I would add"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never changes uh finally I would add rate"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never changes uh finally I would add rate limiting"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never changes uh finally I would add rate limiting and"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never changes uh finally I would add rate limiting and monitoring"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never changes uh finally I would add rate limiting and monitoring like"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never changes uh finally I would add rate limiting and monitoring like alerts"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never changes uh finally I would add rate limiting and monitoring like alerts on"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never changes uh finally I would add rate limiting and monitoring like alerts on cash"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never changes uh finally I would add rate limiting and monitoring like alerts on cash hit ra"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never changes uh finally I would add rate limiting and monitoring like alerts on cash hit ratio"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never changes uh finally I would add rate limiting and monitoring like alerts on cash hit ratio um"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never changes uh finally I would add rate limiting and monitoring like alerts on cash hit ratio um so"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never changes uh finally I would add rate limiting and monitoring like alerts on cash hit ratio um so we noti"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never changes uh finally I would add rate limiting and monitoring like alerts on cash hit ratio um so we notice problem"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never changes uh finally I would add rate limiting and monitoring like alerts on cash hit ratio um so we notice problems"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never changes uh finally I would add rate limiting and monitoring like alerts on cash hit ratio um so we notice problems before"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never changes uh finally I would add rate limiting and monitoring like alerts on cash hit ratio um so we notice problems before users"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never changes uh finally I would add rate limiting and monitoring like alerts on cash hit ratio um so we notice problems before users do"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never changes uh finally I would add rate limiting and monitoring like alerts on cash hit ratio um so we notice problems before users do uh"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never changes uh finally I would add rate limiting and monitoring like alerts on cash hit ratio um so we notice problems before users do uh that is the"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never changes uh finally I would add rate limiting and monitoring like alerts on cash hit ratio um so we notice problems before users do uh that is the overall"
+      },
+      {
+        "text": "So let me start with the requirements um we are building a link shortener and reads will outnumber rights by a huge margin so the first thing I would do is separate the red path from the right path for rights uh I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key so the main trade off is consistency versus latency um I would accept slightly stale reads from replicas you know because a short link almost never changes uh finally I would add rate limiting and monitoring like alerts on cash hit ratio um so we notice problems before users do uh that is the overall shape"
+      }
+    ],
+    "words": [
+      {
+        "w": "so",
+        "s_ms": 640,
+        "e_ms": 720
+      },
+      {
+        "w": "let",
+        "s_ms": 800,
+        "e_ms": 880
+      },
+      {
+        "w": "me",
+        "s_ms": 880,
+        "e_ms": 960
+      },
+      {
+        "w": "start",
+        "s_ms": 1040,
+        "e_ms": 1120
+      },
+      {
+        "w": "with",
+        "s_ms": 1280,
+        "e_ms": 1360
+      },
+      {
+        "w": "the",
+        "s_ms": 1360,
+        "e_ms": 1440
+      },
+      {
+        "w": "requirements",
+        "s_ms": 1520,
+        "e_ms": 2000
+      },
+      {
+        "w": "um",
+        "s_ms": 3040,
+        "e_ms": 3120
+      },
+      {
+        "w": "we",
+        "s_ms": 3280,
+        "e_ms": 3360
+      },
+      {
+        "w": "are",
+        "s_ms": 3440,
+        "e_ms": 3520
+      },
+      {
+        "w": "building",
+        "s_ms": 3520,
+        "e_ms": 3680
+      },
+      {
+        "w": "a",
+        "s_ms": 3840,
+        "e_ms": 3920
+      },
+      {
+        "w": "link",
+        "s_ms": 3920,
+        "e_ms": 4240
+      },
+      {
+        "w": "shortener",
+        "s_ms": 4240,
+        "e_ms": 4640
+      },
+      {
+        "w": "and",
+        "s_ms": 4800,
+        "e_ms": 4880
+      },
+      {
+        "w": "reads",
+        "s_ms": 4880,
+        "e_ms": 5120
+      },
+      {
+        "w": "will",
+        "s_ms": 5120,
+        "e_ms": 5200
+      },
+      {
+        "w": "outnumber",
+        "s_ms": 5280,
+        "e_ms": 5680
+      },
+      {
+        "w": "rights",
+        "s_ms": 5760,
+        "e_ms": 5920
+      },
+      {
+        "w": "by",
+        "s_ms": 6000,
+        "e_ms": 6080
+      },
+      {
+        "w": "a",
+        "s_ms": 6160,
+        "e_ms": 6240
+      },
+      {
+        "w": "huge",
+        "s_ms": 6240,
+        "e_ms": 6400
+      },
+      {
+        "w": "margin",
+        "s_ms": 6400,
+        "e_ms": 6640
+      },
+      {
+        "w": "so",
+        "s_ms": 7440,
+        "e_ms": 7520
+      },
+      {
+        "w": "the",
+        "s_ms": 7680,
+        "e_ms": 7760
+      },
+      {
+        "w": "first",
+        "s_ms": 7840,
+        "e_ms": 7920
+      },
+      {
+        "w": "thing",
+        "s_ms": 8000,
+        "e_ms": 8080
+      },
+      {
+        "w": "i",
+        "s_ms": 8160,
+        "e_ms": 8240
+      },
+      {
+        "w": "would",
+        "s_ms": 8240,
+        "e_ms": 8320
+      },
+      {
+        "w": "do",
+        "s_ms": 8400,
+        "e_ms": 8480
+      },
+      {
+        "w": "is",
+        "s_ms": 8560,
+        "e_ms": 8640
+      },
+      {
+        "w": "separate",
+        "s_ms": 8880,
+        "e_ms": 9120
+      },
+      {
+        "w": "the",
+        "s_ms": 9280,
+        "e_ms": 9360
+      },
+      {
+        "w": "red",
+        "s_ms": 9360,
+        "e_ms": 9600
+      },
+      {
+        "w": "path",
+        "s_ms": 9680,
+        "e_ms": 9840
+      },
+      {
+        "w": "from",
+        "s_ms": 9920,
+        "e_ms": 10000
+      },
+      {
+        "w": "the",
+        "s_ms": 10000,
+        "e_ms": 10080
+      },
+      {
+        "w": "right",
+        "s_ms": 10240,
+        "e_ms": 10320
+      },
+      {
+        "w": "path",
+        "s_ms": 10400,
+        "e_ms": 10560
+      },
+      {
+        "w": "for",
+        "s_ms": 11280,
+        "e_ms": 11360
+      },
+      {
+        "w": "rights",
+        "s_ms": 11600,
+        "e_ms": 11840
+      },
+      {
+        "w": "uh",
+        "s_ms": 12240,
+        "e_ms": 12320
+      },
+      {
+        "w": "i",
+        "s_ms": 12480,
+        "e_ms": 12560
+      },
+      {
+        "w": "would",
+        "s_ms": 12560,
+        "e_ms": 12640
+      },
+      {
+        "w": "generate",
+        "s_ms": 12640,
+        "e_ms": 12880
+      },
+      {
+        "w": "a",
+        "s_ms": 13040,
+        "e_ms": 13120
+      },
+      {
+        "w": "short",
+        "s_ms": 13200,
+        "e_ms": 13360
+      },
+      {
+        "w": "unique",
+        "s_ms": 13440,
+        "e_ms": 13600
+      },
+      {
+        "w": "key",
+        "s_ms": 13760,
+        "e_ms": 14000
+      },
+      {
+        "w": "um",
+        "s_ms": 14720,
+        "e_ms": 14800
+      },
+      {
+        "w": "probably",
+        "s_ms": 15120,
+        "e_ms": 15280
+      },
+      {
+        "w": "from",
+        "s_ms": 15440,
+        "e_ms": 15520
+      },
+      {
+        "w": "an",
+        "s_ms": 15600,
+        "e_ms": 15680
+      },
+      {
+        "w": "increment",
+        "s_ms": 15760,
+        "e_ms": 15920
+      },
+      {
+        "w": "encounter",
+        "s_ms": 16320,
+        "e_ms": 16560
+      },
+      {
+        "w": "for",
+        "s_ms": 17280,
+        "e_ms": 17360
+      },
+      {
+        "w": "reads",
+        "s_ms": 17600,
+        "e_ms": 17840
+      },
+      {
+        "w": "you",
+        "s_ms": 17920,
+        "e_ms": 18000
+      },
+      {
+        "w": "know",
+        "s_ms": 18000,
+        "e_ms": 18080
+      },
+      {
+        "w": "a",
+        "s_ms": 18160,
+        "e_ms": 18240
+      },
+      {
+        "w": "small",
+        "s_ms": 18240,
+        "e_ms": 18400
+      },
+      {
+        "w": "set",
+        "s_ms": 18560,
+        "e_ms": 18640
+      },
+      {
+        "w": "of",
+        "s_ms": 18640,
+        "e_ms": 18720
+      },
+      {
+        "w": "links",
+        "s_ms": 18800,
+        "e_ms": 19040
+      },
+      {
+        "w": "is",
+        "s_ms": 19120,
+        "e_ms": 19200
+      },
+      {
+        "w": "extremely",
+        "s_ms": 19280,
+        "e_ms": 19600
+      },
+      {
+        "w": "popular",
+        "s_ms": 19840,
+        "e_ms": 20160
+      },
+      {
+        "w": "uh",
+        "s_ms": 20800,
+        "e_ms": 20880
+      },
+      {
+        "w": "so",
+        "s_ms": 21120,
+        "e_ms": 21200
+      },
+      {
+        "w": "i",
+        "s_ms": 21200,
+        "e_ms": 21280
+      },
+      {
+        "w": "would",
+        "s_ms": 21360,
+        "e_ms": 21440
+      },
+      {
+        "w": "put",
+        "s_ms": 21440,
+        "e_ms": 21520
+      },
+      {
+        "w": "a",
+        "s_ms": 21600,
+        "e_ms": 21680
+      },
+      {
+        "w": "cache",
+        "s_ms": 21840,
+        "e_ms": 22000
+      },
+      {
+        "w": "in",
+        "s_ms": 22080,
+        "e_ms": 22160
+      },
+      {
+        "w": "front",
+        "s_ms": 22240,
+        "e_ms": 22320
+      },
+      {
+        "w": "of",
+        "s_ms": 22320,
+        "e_ms": 22400
+      },
+      {
+        "w": "the",
+        "s_ms": 22480,
+        "e_ms": 22560
+      },
+      {
+        "w": "database",
+        "s_ms": 22720,
+        "e_ms": 23040
+      },
+      {
+        "w": "like",
+        "s_ms": 23280,
+        "e_ms": 23360
+      },
+      {
+        "w": "ridies",
+        "s_ms": 23920,
+        "e_ms": 24160
+      },
+      {
+        "w": "with",
+        "s_ms": 24400,
+        "e_ms": 24480
+      },
+      {
+        "w": "a",
+        "s_ms": 24480,
+        "e_ms": 24560
+      },
+      {
+        "w": "least",
+        "s_ms": 24640,
+        "e_ms": 24800
+      },
+      {
+        "w": "recently",
+        "s_ms": 24960,
+        "e_ms": 25200
+      },
+      {
+        "w": "used",
+        "s_ms": 25280,
+        "e_ms": 25440
+      },
+      {
+        "w": "eviction",
+        "s_ms": 25680,
+        "e_ms": 25920
+      },
+      {
+        "w": "policy",
+        "s_ms": 26240,
+        "e_ms": 26320
+      },
+      {
+        "w": "the",
+        "s_ms": 27920,
+        "e_ms": 28000
+      },
+      {
+        "w": "database",
+        "s_ms": 28000,
+        "e_ms": 28320
+      },
+      {
+        "w": "itself",
+        "s_ms": 28400,
+        "e_ms": 28640
+      },
+      {
+        "w": "can",
+        "s_ms": 28800,
+        "e_ms": 28880
+      },
+      {
+        "w": "be",
+        "s_ms": 28880,
+        "e_ms": 28960
+      },
+      {
+        "w": "a",
+        "s_ms": 29120,
+        "e_ms": 29200
+      },
+      {
+        "w": "simple",
+        "s_ms": 29200,
+        "e_ms": 29360
+      },
+      {
+        "w": "key",
+        "s_ms": 29520,
+        "e_ms": 29760
+      },
+      {
+        "w": "value",
+        "s_ms": 29840,
+        "e_ms": 30160
+      },
+      {
+        "w": "store",
+        "s_ms": 30240,
+        "e_ms": 30320
+      },
+      {
+        "w": "partitioned",
+        "s_ms": 31680,
+        "e_ms": 32000
+      },
+      {
+        "w": "by",
+        "s_ms": 32080,
+        "e_ms": 32160
+      },
+      {
+        "w": "a",
+        "s_ms": 32160,
+        "e_ms": 32240
+      },
+      {
+        "w": "hash",
+        "s_ms": 32320,
+        "e_ms": 32480
+      },
+      {
+        "w": "of",
+        "s_ms": 32560,
+        "e_ms": 32640
+      },
+      {
+        "w": "the",
+        "s_ms": 32640,
+        "e_ms": 32720
+      },
+      {
+        "w": "key",
+        "s_ms": 32720,
+        "e_ms": 32880
+      },
+      {
+        "w": "so",
+        "s_ms": 33680,
+        "e_ms": 33760
+      },
+      {
+        "w": "the",
+        "s_ms": 34000,
+        "e_ms": 34080
+      },
+      {
+        "w": "main",
+        "s_ms": 34240,
+        "e_ms": 34400
+      },
+      {
+        "w": "trade",
+        "s_ms": 34560,
+        "e_ms": 34720
+      },
+      {
+        "w": "off",
+        "s_ms": 34720,
+        "e_ms": 34960
+      },
+      {
+        "w": "is",
+        "s_ms": 34960,
+        "e_ms": 35040
+      },
+      {
+        "w": "consistency",
+        "s_ms": 35200,
+        "e_ms": 35680
+      },
+      {
+        "w": "versus",
+        "s_ms": 35840,
+        "e_ms": 36080
+      },
+      {
+        "w": "latency",
+        "s_ms": 36240,
+        "e_ms": 36560
+      },
+      {
+        "w": "um",
+        "s_ms": 37440,
+        "e_ms": 37520
+      },
+      {
+        "w": "i",
+        "s_ms": 37760,
+        "e_ms": 37840
+      },
+      {
+        "w": "would",
+        "s_ms": 37920,
+        "e_ms": 38000
+      },
+      {
+        "w": "accept",
+        "s_ms": 38080,
+        "e_ms": 38240
+      },
+      {
+        "w": "slightly",
+        "s_ms": 38400,
+        "e_ms": 38640
+      },
+      {
+        "w": "stale",
+        "s_ms": 38880,
+        "e_ms": 39200
+      },
+      {
+        "w": "reads",
+        "s_ms": 39280,
+        "e_ms": 39520
+      },
+      {
+        "w": "from",
+        "s_ms": 39520,
+        "e_ms": 39600
+      },
+      {
+        "w": "replicas",
+        "s_ms": 39680,
+        "e_ms": 40080
+      },
+      {
+        "w": "you",
+        "s_ms": 40320,
+        "e_ms": 40400
+      },
+      {
+        "w": "know",
+        "s_ms": 40400,
+        "e_ms": 40480
+      },
+      {
+        "w": "because",
+        "s_ms": 40560,
+        "e_ms": 40640
+      },
+      {
+        "w": "a",
+        "s_ms": 40960,
+        "e_ms": 41040
+      },
+      {
+        "w": "short",
+        "s_ms": 41040,
+        "e_ms": 41200
+      },
+      {
+        "w": "link",
+        "s_ms": 41200,
+        "e_ms": 41360
+      },
+      {
+        "w": "almost",
+        "s_ms": 41440,
+        "e_ms": 41600
+      },
+      {
+        "w": "never",
+        "s_ms": 41600,
+        "e_ms": 41760
+      },
+      {
+        "w": "changes",
+        "s_ms": 41920,
+        "e_ms": 42080
+      },
+      {
+        "w": "uh",
+        "s_ms": 43200,
+        "e_ms": 43280
+      },
+      {
+        "w": "finally",
+        "s_ms": 43600,
+        "e_ms": 43760
+      },
+      {
+        "w": "i",
+        "s_ms": 43920,
+        "e_ms": 44000
+      },
+      {
+        "w": "would",
+        "s_ms": 44000,
+        "e_ms": 44080
+      },
+      {
+        "w": "add",
+        "s_ms": 44160,
+        "e_ms": 44240
+      },
+      {
+        "w": "rate",
+        "s_ms": 44480,
+        "e_ms": 44720
+      },
+      {
+        "w": "limiting",
+        "s_ms": 44800,
+        "e_ms": 45040
+      },
+      {
+        "w": "and",
+        "s_ms": 45120,
+        "e_ms": 45200
+      },
+      {
+        "w": "monitoring",
+        "s_ms": 45440,
+        "e_ms": 45760
+      },
+      {
+        "w": "like",
+        "s_ms": 45840,
+        "e_ms": 45920
+      },
+      {
+        "w": "alerts",
+        "s_ms": 46480,
+        "e_ms": 46720
+      },
+      {
+        "w": "on",
+        "s_ms": 46800,
+        "e_ms": 46880
+      },
+      {
+        "w": "cash",
+        "s_ms": 47040,
+        "e_ms": 47200
+      },
+      {
+        "w": "hit",
+        "s_ms": 47360,
+        "e_ms": 47600
+      },
+      {
+        "w": "ratio",
+        "s_ms": 47600,
+        "e_ms": 47920
+      },
+      {
+        "w": "um",
+        "s_ms": 48400,
+        "e_ms": 48480
+      },
+      {
+        "w": "so",
+        "s_ms": 48800,
+        "e_ms": 48880
+      },
+      {
+        "w": "we",
+        "s_ms": 48960,
+        "e_ms": 49040
+      },
+      {
+        "w": "notice",
+        "s_ms": 49040,
+        "e_ms": 49360
+      },
+      {
+        "w": "problems",
+        "s_ms": 49440,
+        "e_ms": 49760
+      },
+      {
+        "w": "before",
+        "s_ms": 49920,
+        "e_ms": 50080
+      },
+      {
+        "w": "users",
+        "s_ms": 50240,
+        "e_ms": 50480
+      },
+      {
+        "w": "do",
+        "s_ms": 50560,
+        "e_ms": 50640
+      },
+      {
+        "w": "uh",
+        "s_ms": 51520,
+        "e_ms": 51600
+      },
+      {
+        "w": "that",
+        "s_ms": 51840,
+        "e_ms": 51920
+      },
+      {
+        "w": "is",
+        "s_ms": 51920,
+        "e_ms": 52000
+      },
+      {
+        "w": "the",
+        "s_ms": 52000,
+        "e_ms": 52080
+      },
+      {
+        "w": "overall",
+        "s_ms": 52160,
+        "e_ms": 52400
+      },
+      {
+        "w": "shape",
+        "s_ms": 52640,
+        "e_ms": 52800
+      }
+    ]
+  },
+  "offline": {
+    "score": {
+      "um_uh": {
+        "reference": 10,
+        "recalled": 6,
+        "hypothesis": 6,
+        "correct": 6,
+        "recall": 0.6,
+        "precision": 1.0
+      },
+      "by_kind": {
+        "um": {
+          "reference": 5,
+          "recalled": 3,
+          "recall": 0.6
+        },
+        "so": {
+          "reference": 2,
+          "recalled": 2,
+          "recall": 1.0
+        },
+        "uh": {
+          "reference": 5,
+          "recalled": 3,
+          "recall": 0.6
+        },
+        "you know": {
+          "reference": 2,
+          "recalled": 2,
+          "recall": 1.0
+        },
+        "like": {
+          "reference": 2,
+          "recalled": 2,
+          "recall": 1.0
+        }
+      },
+      "gate_pass": false,
+      "words_matched": 151,
+      "reference_words": 163,
+      "hypothesis_words": 159
+    },
+    "timing_monotonic": true,
+    "timing_violations": [],
+    "text": "So let me start with the requirements we are building a link shortener and reads will outnumber rights by a huge margin, so the first thing I would do is separate the red path from the right path.  For rights, I would generate a short unique key um probably from an increment encounter for reads you know a small set of links is extremely popular uh so I would put a cache in front of the database like Ridies with a least recently used eviction policy the database itself can be a simple key value store partitioned by a hash of the key.  So the main trade off is consistency versus latency.  Um, I would accept slightly stale reads from replicas, you know, because a short link almost never changes uh finally I would add rate limiting and monitoring like alerts on cash hit ratio um so we notice problems before users do uh that is the overall shape",
+    "decode_ms": 1240.7199160661548,
+    "words": [
+      {
+        "w": "so",
+        "s_ms": 160,
+        "e_ms": 240
+      },
+      {
+        "w": "let",
+        "s_ms": 560,
+        "e_ms": 640
+      },
+      {
+        "w": "me",
+        "s_ms": 640,
+        "e_ms": 720
+      },
+      {
+        "w": "start",
+        "s_ms": 960,
+        "e_ms": 1040
+      },
+      {
+        "w": "with",
+        "s_ms": 1200,
+        "e_ms": 1280
+      },
+      {
+        "w": "the",
+        "s_ms": 1360,
+        "e_ms": 1440
+      },
+      {
+        "w": "requirements",
+        "s_ms": 1440,
+        "e_ms": 1760
+      },
+      {
+        "w": "we",
+        "s_ms": 3200,
+        "e_ms": 3280
+      },
+      {
+        "w": "are",
+        "s_ms": 3360,
+        "e_ms": 3440
+      },
+      {
+        "w": "building",
+        "s_ms": 3440,
+        "e_ms": 3600
+      },
+      {
+        "w": "a",
+        "s_ms": 3600,
+        "e_ms": 3680
+      },
+      {
+        "w": "link",
+        "s_ms": 3840,
+        "e_ms": 4000
+      },
+      {
+        "w": "shortener",
+        "s_ms": 4160,
+        "e_ms": 4560
+      },
+      {
+        "w": "and",
+        "s_ms": 4640,
+        "e_ms": 4720
+      },
+      {
+        "w": "reads",
+        "s_ms": 4720,
+        "e_ms": 4960
+      },
+      {
+        "w": "will",
+        "s_ms": 5040,
+        "e_ms": 5120
+      },
+      {
+        "w": "outnumber",
+        "s_ms": 5200,
+        "e_ms": 5600
+      },
+      {
+        "w": "rights",
+        "s_ms": 5680,
+        "e_ms": 5920
+      },
+      {
+        "w": "by",
+        "s_ms": 5920,
+        "e_ms": 6000
+      },
+      {
+        "w": "a",
+        "s_ms": 6000,
+        "e_ms": 6080
+      },
+      {
+        "w": "huge",
+        "s_ms": 6080,
+        "e_ms": 6240
+      },
+      {
+        "w": "margin",
+        "s_ms": 6320,
+        "e_ms": 7360
+      },
+      {
+        "w": "so",
+        "s_ms": 7280,
+        "e_ms": 7360
+      },
+      {
+        "w": "the",
+        "s_ms": 7600,
+        "e_ms": 7680
+      },
+      {
+        "w": "first",
+        "s_ms": 7840,
+        "e_ms": 7920
+      },
+      {
+        "w": "thing",
+        "s_ms": 8000,
+        "e_ms": 8080
+      },
+      {
+        "w": "i",
+        "s_ms": 8080,
+        "e_ms": 8160
+      },
+      {
+        "w": "would",
+        "s_ms": 8240,
+        "e_ms": 8320
+      },
+      {
+        "w": "do",
+        "s_ms": 8320,
+        "e_ms": 8400
+      },
+      {
+        "w": "is",
+        "s_ms": 8560,
+        "e_ms": 8640
+      },
+      {
+        "w": "separate",
+        "s_ms": 8800,
+        "e_ms": 9120
+      },
+      {
+        "w": "the",
+        "s_ms": 9120,
+        "e_ms": 9200
+      },
+      {
+        "w": "red",
+        "s_ms": 9280,
+        "e_ms": 9440
+      },
+      {
+        "w": "path",
+        "s_ms": 9520,
+        "e_ms": 9680
+      },
+      {
+        "w": "from",
+        "s_ms": 9840,
+        "e_ms": 9920
+      },
+      {
+        "w": "the",
+        "s_ms": 9920,
+        "e_ms": 10000
+      },
+      {
+        "w": "right",
+        "s_ms": 10080,
+        "e_ms": 10160
+      },
+      {
+        "w": "path",
+        "s_ms": 10320,
+        "e_ms": 11280
+      },
+      {
+        "w": "for",
+        "s_ms": 11280,
+        "e_ms": 11360
+      },
+      {
+        "w": "rights",
+        "s_ms": 11440,
+        "e_ms": 12400
+      },
+      {
+        "w": "i",
+        "s_ms": 12320,
+        "e_ms": 12400
+      },
+      {
+        "w": "would",
+        "s_ms": 12480,
+        "e_ms": 12560
+      },
+      {
+        "w": "generate",
+        "s_ms": 12560,
+        "e_ms": 12720
+      },
+      {
+        "w": "a",
+        "s_ms": 12960,
+        "e_ms": 13040
+      },
+      {
+        "w": "short",
+        "s_ms": 13040,
+        "e_ms": 13200
+      },
+      {
+        "w": "unique",
+        "s_ms": 13440,
+        "e_ms": 13600
+      },
+      {
+        "w": "key",
+        "s_ms": 13760,
+        "e_ms": 14000
+      },
+      {
+        "w": "um",
+        "s_ms": 14720,
+        "e_ms": 14800
+      },
+      {
+        "w": "probably",
+        "s_ms": 15040,
+        "e_ms": 15200
+      },
+      {
+        "w": "from",
+        "s_ms": 15280,
+        "e_ms": 15360
+      },
+      {
+        "w": "an",
+        "s_ms": 15520,
+        "e_ms": 15600
+      },
+      {
+        "w": "increment",
+        "s_ms": 15680,
+        "e_ms": 15840
+      },
+      {
+        "w": "encounter",
+        "s_ms": 16160,
+        "e_ms": 16400
+      },
+      {
+        "w": "for",
+        "s_ms": 17040,
+        "e_ms": 17120
+      },
+      {
+        "w": "reads",
+        "s_ms": 17280,
+        "e_ms": 17600
+      },
+      {
+        "w": "you",
+        "s_ms": 17840,
+        "e_ms": 17920
+      },
+      {
+        "w": "know",
+        "s_ms": 17920,
+        "e_ms": 18000
+      },
+      {
+        "w": "a",
+        "s_ms": 18080,
+        "e_ms": 18160
+      },
+      {
+        "w": "small",
+        "s_ms": 18160,
+        "e_ms": 18320
+      },
+      {
+        "w": "set",
+        "s_ms": 18320,
+        "e_ms": 18400
+      },
+      {
+        "w": "of",
+        "s_ms": 18480,
+        "e_ms": 18560
+      },
+      {
+        "w": "links",
+        "s_ms": 18720,
+        "e_ms": 18880
+      },
+      {
+        "w": "is",
+        "s_ms": 19040,
+        "e_ms": 19120
+      },
+      {
+        "w": "extremely",
+        "s_ms": 19120,
+        "e_ms": 19440
+      },
+      {
+        "w": "popular",
+        "s_ms": 19680,
+        "e_ms": 20240
+      },
+      {
+        "w": "uh",
+        "s_ms": 20800,
+        "e_ms": 20880
+      },
+      {
+        "w": "so",
+        "s_ms": 21040,
+        "e_ms": 21120
+      },
+      {
+        "w": "i",
+        "s_ms": 21200,
+        "e_ms": 21280
+      },
+      {
+        "w": "would",
+        "s_ms": 21360,
+        "e_ms": 21440
+      },
+      {
+        "w": "put",
+        "s_ms": 21440,
+        "e_ms": 21520
+      },
+      {
+        "w": "a",
+        "s_ms": 21520,
+        "e_ms": 21600
+      },
+      {
+        "w": "cache",
+        "s_ms": 21680,
+        "e_ms": 21840
+      },
+      {
+        "w": "in",
+        "s_ms": 22000,
+        "e_ms": 22080
+      },
+      {
+        "w": "front",
+        "s_ms": 22160,
+        "e_ms": 22240
+      },
+      {
+        "w": "of",
+        "s_ms": 22240,
+        "e_ms": 22320
+      },
+      {
+        "w": "the",
+        "s_ms": 22400,
+        "e_ms": 22480
+      },
+      {
+        "w": "database",
+        "s_ms": 22560,
+        "e_ms": 22960
+      },
+      {
+        "w": "like",
+        "s_ms": 23200,
+        "e_ms": 23280
+      },
+      {
+        "w": "ridies",
+        "s_ms": 23760,
+        "e_ms": 24080
+      },
+      {
+        "w": "with",
+        "s_ms": 24320,
+        "e_ms": 24400
+      },
+      {
+        "w": "a",
+        "s_ms": 24400,
+        "e_ms": 24480
+      },
+      {
+        "w": "least",
+        "s_ms": 24640,
+        "e_ms": 24800
+      },
+      {
+        "w": "recently",
+        "s_ms": 24880,
+        "e_ms": 25120
+      },
+      {
+        "w": "used",
+        "s_ms": 25200,
+        "e_ms": 25360
+      },
+      {
+        "w": "eviction",
+        "s_ms": 25680,
+        "e_ms": 26000
+      },
+      {
+        "w": "policy",
+        "s_ms": 26000,
+        "e_ms": 26080
+      },
+      {
+        "w": "the",
+        "s_ms": 27760,
+        "e_ms": 27840
+      },
+      {
+        "w": "database",
+        "s_ms": 27920,
+        "e_ms": 28320
+      },
+      {
+        "w": "itself",
+        "s_ms": 28320,
+        "e_ms": 28480
+      },
+      {
+        "w": "can",
+        "s_ms": 28720,
+        "e_ms": 28800
+      },
+      {
+        "w": "be",
+        "s_ms": 28800,
+        "e_ms": 28880
+      },
+      {
+        "w": "a",
+        "s_ms": 29120,
+        "e_ms": 29200
+      },
+      {
+        "w": "simple",
+        "s_ms": 29200,
+        "e_ms": 29360
+      },
+      {
+        "w": "key",
+        "s_ms": 29440,
+        "e_ms": 29600
+      },
+      {
+        "w": "value",
+        "s_ms": 29680,
+        "e_ms": 29920
+      },
+      {
+        "w": "store",
+        "s_ms": 30240,
+        "e_ms": 30320
+      },
+      {
+        "w": "partitioned",
+        "s_ms": 31520,
+        "e_ms": 31840
+      },
+      {
+        "w": "by",
+        "s_ms": 31920,
+        "e_ms": 32000
+      },
+      {
+        "w": "a",
+        "s_ms": 32080,
+        "e_ms": 32160
+      },
+      {
+        "w": "hash",
+        "s_ms": 32160,
+        "e_ms": 32480
+      },
+      {
+        "w": "of",
+        "s_ms": 32480,
+        "e_ms": 32560
+      },
+      {
+        "w": "the",
+        "s_ms": 32560,
+        "e_ms": 32640
+      },
+      {
+        "w": "key",
+        "s_ms": 32720,
+        "e_ms": 33680
+      },
+      {
+        "w": "so",
+        "s_ms": 33680,
+        "e_ms": 33760
+      },
+      {
+        "w": "the",
+        "s_ms": 33840,
+        "e_ms": 33920
+      },
+      {
+        "w": "main",
+        "s_ms": 34000,
+        "e_ms": 34160
+      },
+      {
+        "w": "trade",
+        "s_ms": 34320,
+        "e_ms": 34560
+      },
+      {
+        "w": "off",
+        "s_ms": 34720,
+        "e_ms": 34880
+      },
+      {
+        "w": "is",
+        "s_ms": 34880,
+        "e_ms": 34960
+      },
+      {
+        "w": "consistency",
+        "s_ms": 35040,
+        "e_ms": 35600
+      },
+      {
+        "w": "versus",
+        "s_ms": 35840,
+        "e_ms": 36000
+      },
+      {
+        "w": "latency",
+        "s_ms": 36160,
+        "e_ms": 37120
+      },
+      {
+        "w": "um",
+        "s_ms": 37360,
+        "e_ms": 37600
+      },
+      {
+        "w": "i",
+        "s_ms": 37680,
+        "e_ms": 37760
+      },
+      {
+        "w": "would",
+        "s_ms": 37760,
+        "e_ms": 37840
+      },
+      {
+        "w": "accept",
+        "s_ms": 38080,
+        "e_ms": 38240
+      },
+      {
+        "w": "slightly",
+        "s_ms": 38400,
+        "e_ms": 38560
+      },
+      {
+        "w": "stale",
+        "s_ms": 38720,
+        "e_ms": 39040
+      },
+      {
+        "w": "reads",
+        "s_ms": 39200,
+        "e_ms": 39440
+      },
+      {
+        "w": "from",
+        "s_ms": 39440,
+        "e_ms": 39520
+      },
+      {
+        "w": "replicas",
+        "s_ms": 39600,
+        "e_ms": 40400
+      },
+      {
+        "w": "you",
+        "s_ms": 40320,
+        "e_ms": 40400
+      },
+      {
+        "w": "know",
+        "s_ms": 40400,
+        "e_ms": 40480
+      },
+      {
+        "w": "because",
+        "s_ms": 40480,
+        "e_ms": 40560
+      },
+      {
+        "w": "a",
+        "s_ms": 40640,
+        "e_ms": 40720
+      },
+      {
+        "w": "short",
+        "s_ms": 40800,
+        "e_ms": 40960
+      },
+      {
+        "w": "link",
+        "s_ms": 41040,
+        "e_ms": 41280
+      },
+      {
+        "w": "almost",
+        "s_ms": 41360,
+        "e_ms": 41520
+      },
+      {
+        "w": "never",
+        "s_ms": 41520,
+        "e_ms": 41680
+      },
+      {
+        "w": "changes",
+        "s_ms": 41760,
+        "e_ms": 41920
+      },
+      {
+        "w": "uh",
+        "s_ms": 43120,
+        "e_ms": 43200
+      },
+      {
+        "w": "finally",
+        "s_ms": 43520,
+        "e_ms": 43840
+      },
+      {
+        "w": "i",
+        "s_ms": 43920,
+        "e_ms": 44000
+      },
+      {
+        "w": "would",
+        "s_ms": 44000,
+        "e_ms": 44080
+      },
+      {
+        "w": "add",
+        "s_ms": 44080,
+        "e_ms": 44160
+      },
+      {
+        "w": "rate",
+        "s_ms": 44400,
+        "e_ms": 44640
+      },
+      {
+        "w": "limiting",
+        "s_ms": 44720,
+        "e_ms": 45040
+      },
+      {
+        "w": "and",
+        "s_ms": 45040,
+        "e_ms": 45120
+      },
+      {
+        "w": "monitoring",
+        "s_ms": 45200,
+        "e_ms": 45600
+      },
+      {
+        "w": "like",
+        "s_ms": 45920,
+        "e_ms": 46000
+      },
+      {
+        "w": "alerts",
+        "s_ms": 46320,
+        "e_ms": 46640
+      },
+      {
+        "w": "on",
+        "s_ms": 46720,
+        "e_ms": 46800
+      },
+      {
+        "w": "cash",
+        "s_ms": 47040,
+        "e_ms": 47200
+      },
+      {
+        "w": "hit",
+        "s_ms": 47280,
+        "e_ms": 47520
+      },
+      {
+        "w": "ratio",
+        "s_ms": 47520,
+        "e_ms": 47760
+      },
+      {
+        "w": "um",
+        "s_ms": 48320,
+        "e_ms": 48400
+      },
+      {
+        "w": "so",
+        "s_ms": 48640,
+        "e_ms": 48800
+      },
+      {
+        "w": "we",
+        "s_ms": 48800,
+        "e_ms": 48880
+      },
+      {
+        "w": "notice",
+        "s_ms": 48960,
+        "e_ms": 49280
+      },
+      {
+        "w": "problems",
+        "s_ms": 49360,
+        "e_ms": 49520
+      },
+      {
+        "w": "before",
+        "s_ms": 49760,
+        "e_ms": 49920
+      },
+      {
+        "w": "users",
+        "s_ms": 50080,
+        "e_ms": 50480
+      },
+      {
+        "w": "do",
+        "s_ms": 50480,
+        "e_ms": 50560
+      },
+      {
+        "w": "uh",
+        "s_ms": 51520,
+        "e_ms": 51600
+      },
+      {
+        "w": "that",
+        "s_ms": 51760,
+        "e_ms": 51840
+      },
+      {
+        "w": "is",
+        "s_ms": 51840,
+        "e_ms": 51920
+      },
+      {
+        "w": "the",
+        "s_ms": 51920,
+        "e_ms": 52000
+      },
+      {
+        "w": "overall",
+        "s_ms": 52080,
+        "e_ms": 52320
+      },
+      {
+        "w": "shape",
+        "s_ms": 52640,
+        "e_ms": 52800
+      }
+    ]
+  },
+  "gate_pass": true
+}

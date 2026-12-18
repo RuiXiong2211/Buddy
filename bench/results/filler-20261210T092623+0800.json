@@ -1,0 +1,1947 @@
+{
+  "stamp": {
+    "timestamp": "20261210T092623+0800",
+    "macos": "ProductName: macOS ProductVersion: 27.0.1 BuildVersion: 26A434",
+    "machine": "arm64",
+    "python": "3.12.10",
+    "packages": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2",
+      "mlx-audio": "0.6.10",
+      "parakeet-mlx": "0.8.0",
+      "kokoro-onnx": "0.6.1",
+      "onnxruntime": "1.32.0",
+      "silero-vad": "5.1.2",
+      "huggingface-hub": "2.6.0",
+      "numpy": "2.5.5",
+      "psycopg": "3.3.10",
+      "soxr": "1.2.0"
+    },
+    "pmset_ps_source": "Now drawing from 'AC Power'",
+    "pmset_custom_ac_block": " Sleep On Power Button 1\n powermode            2\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         30\n womp                 0\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10"
+  },
+  "task": "filler",
+  "model": "mlx-community/parakeet-tdt-0.6b-v2",
+  "clip": "bench/fixtures/fillers-synthetic.wav",
+  "clip_seconds": 53.275,
+  "right_context_frames": 16,
+  "chunk_ms": 1000,
+  "finalize_target_ms": [
+    50,
+    100
+  ],
+  "finalize": {
+    "count": 1,
+    "p50_ms": 95.55733297020197,
+    "p95_ms": 95.55733297020197,
+    "max_ms": 95.55733297020197
+  },
+  "streaming": {
+    "score": {
+      "um_uh": {
+        "reference": 10,
+        "recalled": 6,
+        "hypothesis": 6,
+        "correct": 6,
+        "recall": 0.6,
+        "precision": 1.0
+      },
+      "by_kind": {
+        "um": {
+          "reference": 5,
+          "recalled": 4,
+          "recall": 0.8
+        },
+        "so": {
+          "reference": 2,
+          "recalled": 2,
+          "recall": 1.0
+        },
+        "uh": {
+          "reference": 5,
+          "recalled": 2,
+          "recall": 0.4
+        },
+        "you know": {
+          "reference": 2,
+          "recalled": 2,
+          "recall": 1.0
+        },
+        "like": {
+          "reference": 2,
+          "recalled": 1,
+          "recall": 0.5
+        }
+      },
+      "gate_pass": false,
+      "words_matched": 120,
+      "reference_words": 163,
+      "hypothesis_words": 138
+    },
+    "timing_monotonic": false,
+    "timing_violations": [
+      "word 2 'me': start before previous start",
+      "word 2 'me': end before previous end",
+      "word 7 'um': end before start",
+      "word 7 'um': end before previous end",
+      "word 8 'we': start before previous start",
+      "word 12 'link': end before start",
+      "word 12 'link': end before previous end",
+      "word 13 'shortener': start before previous start",
+      "word 15 'reads': end before start",
+      "word 15 'reads': end before previous end",
+      "word 16 'will': start before previous start",
+      "word 19 'a': start before previous start",
+      "word 19 'a': end before previous end",
+      "word 21 'margin': end before start",
+      "word 21 'margin': end before previous end",
+      "word 22 'so': start before previous start",
+      "word 25 'thing': start before previous start",
+      "word 25 'thing': end before previous end",
+      "word 30 'seat': end before start",
+      "word 30 'seat': end before previous end",
+      "word 31 'the': start before previous start",
+      "word 34 'from': start before previous start",
+      "word 34 'from': end before previous end",
+      "word 38 'for': start before previous start",
+      "word 38 'for': end before previous end",
+      "word 40 'uh': start before previous start",
+      "word 40 'uh': end before previous end",
+      "word 44 'a': start before previous start",
+      "word 44 'a': end before previous end",
+      "word 47 'key': end before start",
+      "word 47 'key': end before previous end",
+      "word 48 'um': start before previous start",
+      "word 49 'probably': start before previous start",
+      "word 49 'probably': end before previous end",
+      "word 52 'increment': end before start",
+      "word 52 'increment': end before previous end",
+      "word 53 'in': start before previous start",
+      "word 56 'know': start before previous start",
+      "word 56 'know': end before previous end",
+      "word 61 'links': end before start",
+      "word 61 'links': end before previous end",
+      "word 62 'is': start before previous start",
+      "word 64 'popular': start before previous start",
+      "word 64 'popular': end before previous end",
+      "word 65 'so': end before previous end",
+      "word 70 'cash': end before start",
+      "word 70 'cash': end before previous end",
+      "word 71 'in': start before previous start",
+      "word 75 'database': end before start",
+      "word 75 'database': end before previous end",
+      "word 76 'like': start before previous start",
+      "word 77 'rides': end before start",
+      "word 77 'rides': end before previous end",
+      "word 78 'with': start before previous start",
+      "word 81 'recently': end before start",
+      "word 81 'recently': end before previous end",
+      "word 82 'used': start before previous start",
+      "word 83 'eviction': end before start",
+      "word 83 'eviction': end before previous end",
+      "word 84 'policy': start before previous start",
+      "word 87 'data': end before start",
+      "word 87 'data': end before previous end",
+      "word 88 'base': start before previous start",
+      "word 91 'be': start before previous start",
+      "word 91 'be': end before previous end",
+      "word 95 'value': end before start",
+      "word 95 'value': end before previous end",
+      "word 96 'store': start before previous start",
+      "word 97 'um': end before start",
+      "word 97 'um': end before previous end",
+      "word 98 'partitioned': end before start",
+      "word 98 'partitioned': start before previous start",
+      "word 98 'partitioned': end before previous end",
+      "word 99 'by': start before previous start",
+      "word 104 'key': end before start",
+      "word 104 'key': end before previous end",
+      "word 105 'so': start before previous start",
+      "word 106 'the': start before previous start",
+      "word 106 'the': end before previous end",
+      "word 109 'cislatency': start before previous start",
+      "word 111 \"i'd\": end before start",
+      "word 111 \"i'd\": end before previous end",
+      "word 112 'accept': start before previous start",
+      "word 114 'stale': end before start",
+      "word 114 'stale': end before previous end",
+      "word 115 'reads': start before previous start",
+      "word 117 'replas': end before start",
+      "word 117 'replas': end before previous end",
+      "word 118 'you': start before previous start",
+      "word 122 'short': end before start",
+      "word 122 'short': end before previous end",
+      "word 123 'link': start before previous start",
+      "word 126 'changes': start before previous start",
+      "word 127 'alerts': end before previous end",
+      "word 129 'cash': end before start",
+      "word 129 'cash': end before previous end",
+      "word 130 'hit': start before previous start",
+      "word 132 'before': start before previous start",
+      "word 132 'before': end before previous end",
+      "word 136 'overall': start before previous start",
+      "word 136 'overall': end before previous end"
+    ],
+    "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like rides, with a least recently used eviction policy, uh, the data base itself can be a simple key value store, um, partitioned by a hash of the key. So, the main trade-off cislatency um, I'd accept slightly stale reads from replas, you know, because of short link almost never changes. Alerts on cash hit ratio before users do that overall shape.",
+    "chunk_latency": {
+      "count": 54,
+      "p50_ms": 97.9391256114468,
+      "p95_ms": 105.73446637718007,
+      "max_ms": 543.7075418885797
+    },
+    "partial_updates": 51,
+    "partials": [
+      {
+        "audio_ms": 1000,
+        "text": "So let me"
+      },
+      {
+        "audio_ms": 2000,
+        "text": "So let me start with the requirements."
+      },
+      {
+        "audio_ms": 3000,
+        "text": "So let me start with the requirements. Um."
+      },
+      {
+        "audio_ms": 4000,
+        "text": "So let me start with the requirements. Um, we are building a linkship."
+      },
+      {
+        "audio_ms": 5000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener and reads will"
+      },
+      {
+        "audio_ms": 6000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber reads by."
+      },
+      {
+        "audio_ms": 7000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber rights by a huge margin."
+      },
+      {
+        "audio_ms": 8000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing."
+      },
+      {
+        "audio_ms": 9000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is separate."
+      },
+      {
+        "audio_ms": 10000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is separate the red path from the red."
+      },
+      {
+        "audio_ms": 11000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path."
+      },
+      {
+        "audio_ms": 12000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, from rights, uh."
+      },
+      {
+        "audio_ms": 13000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a"
+      },
+      {
+        "audio_ms": 14000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short unique key."
+      },
+      {
+        "audio_ms": 15000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key, um, probably."
+      },
+      {
+        "audio_ms": 16000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an incrementing."
+      },
+      {
+        "audio_ms": 17000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counter."
+      },
+      {
+        "audio_ms": 18000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counter for reads, you know."
+      },
+      {
+        "audio_ms": 19000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links."
+      },
+      {
+        "audio_ms": 20000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular."
+      },
+      {
+        "audio_ms": 21000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular. Uh, since"
+      },
+      {
+        "audio_ms": 22000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash."
+      },
+      {
+        "audio_ms": 23000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cache in front of the database."
+      },
+      {
+        "audio_ms": 24000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like, riddies."
+      },
+      {
+        "audio_ms": 25000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like ridies, with a least recent."
+      },
+      {
+        "audio_ms": 26000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like rides, with a least recently used eviction poly."
+      },
+      {
+        "audio_ms": 27000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like rides, with a least recently used eviction policy."
+      },
+      {
+        "audio_ms": 28000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like rides, with a least recently used eviction policy"
+      },
+      {
+        "audio_ms": 29000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like rides, with a least recently used eviction policy, uh, the database itself can be a"
+      },
+      {
+        "audio_ms": 30000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like rides, with a least recently used eviction policy, uh, the data base itself can be a simple key value."
+      },
+      {
+        "audio_ms": 31000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like rides, with a least recently used eviction policy, uh, the data base itself can be a simple key value store, um,"
+      },
+      {
+        "audio_ms": 32000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like rides, with a least recently used eviction policy, uh, the data base itself can be a simple key value store, um, partitioned by"
+      },
+      {
+        "audio_ms": 33000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like rides, with a least recently used eviction policy, uh, the data base itself can be a simple key value store, um, partitioned by a hash of the key."
+      },
+      {
+        "audio_ms": 34000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like rides, with a least recently used eviction policy, uh, the data base itself can be a simple key value store, um, partitioned by a hash of the key, so the"
+      },
+      {
+        "audio_ms": 35000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like rides, with a least recently used eviction policy, uh, the data base itself can be a simple key value store, um, partitioned by a hash of the key. So, the main trade-off is"
+      },
+      {
+        "audio_ms": 36000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like rides, with a least recently used eviction policy, uh, the data base itself can be a simple key value store, um, partitioned by a hash of the key. So, the main trade-off is consistency versus."
+      },
+      {
+        "audio_ms": 37000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like rides, with a least recently used eviction policy, uh, the data base itself can be a simple key value store, um, partitioned by a hash of the key. So, the main trade-off."
+      },
+      {
+        "audio_ms": 38000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like rides, with a least recently used eviction policy, uh, the data base itself can be a simple key value store, um, partitioned by a hash of the key. So, the main trade-off cislatency. Um, I would expect."
+      },
+      {
+        "audio_ms": 39000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like rides, with a least recently used eviction policy, uh, the data base itself can be a simple key value store, um, partitioned by a hash of the key. So, the main trade-off cislatency um, I would accept slightly stale."
+      },
+      {
+        "audio_ms": 40000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like rides, with a least recently used eviction policy, uh, the data base itself can be a simple key value store, um, partitioned by a hash of the key. So, the main trade-off cislatency um, I'd accept slightly stale reads from replicas."
+      },
+      {
+        "audio_ms": 41000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like rides, with a least recently used eviction policy, uh, the data base itself can be a simple key value store, um, partitioned by a hash of the key. So, the main trade-off cislatency um, I'd accept slightly stale reads from replicas, you know, because of short layers."
+      },
+      {
+        "audio_ms": 42000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like rides, with a least recently used eviction policy, uh, the data base itself can be a simple key value store, um, partitioned by a hash of the key. So, the main trade-off cislatency um, I'd accept slightly stale reads from replas, you know, because of short link almost never changes."
+      },
+      {
+        "audio_ms": 44000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like rides, with a least recently used eviction policy, uh, the data base itself can be a simple key value store, um, partitioned by a hash of the key. So, the main trade-off cislatency um, I'd accept slightly stale reads from replas, you know, because of short link almost never changes. Uh, finally, I would."
+      },
+      {
+        "audio_ms": 45000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like rides, with a least recently used eviction policy, uh, the data base itself can be a simple key value store, um, partitioned by a hash of the key. So, the main trade-off cislatency um, I'd accept slightly stale reads from replas, you know, because of short link almost never changes."
+      },
+      {
+        "audio_ms": 48000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like rides, with a least recently used eviction policy, uh, the data base itself can be a simple key value store, um, partitioned by a hash of the key. So, the main trade-off cislatency um, I'd accept slightly stale reads from replas, you know, because of short link almost never changes. Alerts on cache, hit ratio."
+      },
+      {
+        "audio_ms": 49000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like rides, with a least recently used eviction policy, uh, the data base itself can be a simple key value store, um, partitioned by a hash of the key. So, the main trade-off cislatency um, I'd accept slightly stale reads from replas, you know, because of short link almost never changes. Alerts on cash hit ratio, um, so we know."
+      },
+      {
+        "audio_ms": 50000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like rides, with a least recently used eviction policy, uh, the data base itself can be a simple key value store, um, partitioned by a hash of the key. So, the main trade-off cislatency um, I'd accept slightly stale reads from replas, you know, because of short link almost never changes. Alerts on cash hit ratio."
+      },
+      {
+        "audio_ms": 51000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like rides, with a least recently used eviction policy, uh, the data base itself can be a simple key value store, um, partitioned by a hash of the key. So, the main trade-off cislatency um, I'd accept slightly stale reads from replas, you know, because of short link almost never changes. Alerts on cash hit ratio before users do."
+      },
+      {
+        "audio_ms": 52000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like rides, with a least recently used eviction policy, uh, the data base itself can be a simple key value store, um, partitioned by a hash of the key. So, the main trade-off cislatency um, I'd accept slightly stale reads from replas, you know, because of short link almost never changes. Alerts on cash hit ratio before users do, uh, that is the"
+      },
+      {
+        "audio_ms": 53000,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like rides, with a least recently used eviction policy, uh, the data base itself can be a simple key value store, um, partitioned by a hash of the key. So, the main trade-off cislatency um, I'd accept slightly stale reads from replas, you know, because of short link almost never changes. Alerts on cash hit ratio before users do that is the overall shape."
+      },
+      {
+        "audio_ms": 53275,
+        "text": "So let me start with the requirements. Um, we are building a link shortener, and reads will outnumber right a huge margin. So, the first thing I would do is seat the red path from the right path, for rights, uh, I would generate a short, unique key. Um, probably from an increment in counters, you know, a small set of links is extremely popular, so I would put a cash in front of the database, like rides, with a least recently used eviction policy, uh, the data base itself can be a simple key value store, um, partitioned by a hash of the key. So, the main trade-off cislatency um, I'd accept slightly stale reads from replas, you know, because of short link almost never changes. Alerts on cash hit ratio before users do that."
+      }
+    ],
+    "words": [
+      {
+        "w": "so",
+        "s_ms": 320,
+        "e_ms": 480
+      },
+      {
+        "w": "let",
+        "s_ms": 480,
+        "e_ms": 720
+      },
+      {
+        "w": "me",
+        "s_ms": 0,
+        "e_ms": 80
+      },
+      {
+        "w": "start",
+        "s_ms": 160,
+        "e_ms": 240
+      },
+      {
+        "w": "with",
+        "s_ms": 400,
+        "e_ms": 560
+      },
+      {
+        "w": "the",
+        "s_ms": 560,
+        "e_ms": 640
+      },
+      {
+        "w": "requirements",
+        "s_ms": 640,
+        "e_ms": 800
+      },
+      {
+        "w": "um",
+        "s_ms": 800,
+        "e_ms": 400
+      },
+      {
+        "w": "we",
+        "s_ms": 400,
+        "e_ms": 480
+      },
+      {
+        "w": "are",
+        "s_ms": 480,
+        "e_ms": 640
+      },
+      {
+        "w": "building",
+        "s_ms": 640,
+        "e_ms": 880
+      },
+      {
+        "w": "a",
+        "s_ms": 880,
+        "e_ms": 960
+      },
+      {
+        "w": "link",
+        "s_ms": 960,
+        "e_ms": 80
+      },
+      {
+        "w": "shortener",
+        "s_ms": 240,
+        "e_ms": 720
+      },
+      {
+        "w": "and",
+        "s_ms": 720,
+        "e_ms": 800
+      },
+      {
+        "w": "reads",
+        "s_ms": 800,
+        "e_ms": 160
+      },
+      {
+        "w": "will",
+        "s_ms": 240,
+        "e_ms": 320
+      },
+      {
+        "w": "outnumber",
+        "s_ms": 400,
+        "e_ms": 720
+      },
+      {
+        "w": "right",
+        "s_ms": 800,
+        "e_ms": 880
+      },
+      {
+        "w": "a",
+        "s_ms": 240,
+        "e_ms": 320
+      },
+      {
+        "w": "huge",
+        "s_ms": 320,
+        "e_ms": 560
+      },
+      {
+        "w": "margin",
+        "s_ms": 560,
+        "e_ms": 480
+      },
+      {
+        "w": "so",
+        "s_ms": 480,
+        "e_ms": 720
+      },
+      {
+        "w": "the",
+        "s_ms": 720,
+        "e_ms": 880
+      },
+      {
+        "w": "first",
+        "s_ms": 880,
+        "e_ms": 1120
+      },
+      {
+        "w": "thing",
+        "s_ms": 160,
+        "e_ms": 320
+      },
+      {
+        "w": "i",
+        "s_ms": 400,
+        "e_ms": 480
+      },
+      {
+        "w": "would",
+        "s_ms": 480,
+        "e_ms": 560
+      },
+      {
+        "w": "do",
+        "s_ms": 560,
+        "e_ms": 640
+      },
+      {
+        "w": "is",
+        "s_ms": 720,
+        "e_ms": 960
+      },
+      {
+        "w": "seat",
+        "s_ms": 960,
+        "e_ms": 320
+      },
+      {
+        "w": "the",
+        "s_ms": 320,
+        "e_ms": 400
+      },
+      {
+        "w": "red",
+        "s_ms": 400,
+        "e_ms": 560
+      },
+      {
+        "w": "path",
+        "s_ms": 640,
+        "e_ms": 1040
+      },
+      {
+        "w": "from",
+        "s_ms": 80,
+        "e_ms": 240
+      },
+      {
+        "w": "the",
+        "s_ms": 240,
+        "e_ms": 320
+      },
+      {
+        "w": "right",
+        "s_ms": 320,
+        "e_ms": 400
+      },
+      {
+        "w": "path",
+        "s_ms": 560,
+        "e_ms": 1280
+      },
+      {
+        "w": "for",
+        "s_ms": 320,
+        "e_ms": 400
+      },
+      {
+        "w": "rights",
+        "s_ms": 560,
+        "e_ms": 1040
+      },
+      {
+        "w": "uh",
+        "s_ms": 80,
+        "e_ms": 400
+      },
+      {
+        "w": "i",
+        "s_ms": 400,
+        "e_ms": 560
+      },
+      {
+        "w": "would",
+        "s_ms": 560,
+        "e_ms": 720
+      },
+      {
+        "w": "generate",
+        "s_ms": 720,
+        "e_ms": 1040
+      },
+      {
+        "w": "a",
+        "s_ms": 160,
+        "e_ms": 320
+      },
+      {
+        "w": "short",
+        "s_ms": 320,
+        "e_ms": 560
+      },
+      {
+        "w": "unique",
+        "s_ms": 560,
+        "e_ms": 960
+      },
+      {
+        "w": "key",
+        "s_ms": 960,
+        "e_ms": 480
+      },
+      {
+        "w": "um",
+        "s_ms": 480,
+        "e_ms": 1120
+      },
+      {
+        "w": "probably",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "from",
+        "s_ms": 480,
+        "e_ms": 640
+      },
+      {
+        "w": "an",
+        "s_ms": 640,
+        "e_ms": 720
+      },
+      {
+        "w": "increment",
+        "s_ms": 720,
+        "e_ms": 80
+      },
+      {
+        "w": "in",
+        "s_ms": 320,
+        "e_ms": 400
+      },
+      {
+        "w": "counters",
+        "s_ms": 400,
+        "e_ms": 880
+      },
+      {
+        "w": "you",
+        "s_ms": 880,
+        "e_ms": 960
+      },
+      {
+        "w": "know",
+        "s_ms": 0,
+        "e_ms": 240
+      },
+      {
+        "w": "a",
+        "s_ms": 240,
+        "e_ms": 400
+      },
+      {
+        "w": "small",
+        "s_ms": 400,
+        "e_ms": 640
+      },
+      {
+        "w": "set",
+        "s_ms": 640,
+        "e_ms": 800
+      },
+      {
+        "w": "of",
+        "s_ms": 800,
+        "e_ms": 960
+      },
+      {
+        "w": "links",
+        "s_ms": 960,
+        "e_ms": 160
+      },
+      {
+        "w": "is",
+        "s_ms": 240,
+        "e_ms": 320
+      },
+      {
+        "w": "extremely",
+        "s_ms": 480,
+        "e_ms": 1040
+      },
+      {
+        "w": "popular",
+        "s_ms": 80,
+        "e_ms": 800
+      },
+      {
+        "w": "so",
+        "s_ms": 320,
+        "e_ms": 400
+      },
+      {
+        "w": "i",
+        "s_ms": 480,
+        "e_ms": 560
+      },
+      {
+        "w": "would",
+        "s_ms": 560,
+        "e_ms": 720
+      },
+      {
+        "w": "put",
+        "s_ms": 720,
+        "e_ms": 880
+      },
+      {
+        "w": "a",
+        "s_ms": 880,
+        "e_ms": 960
+      },
+      {
+        "w": "cash",
+        "s_ms": 960,
+        "e_ms": 240
+      },
+      {
+        "w": "in",
+        "s_ms": 240,
+        "e_ms": 320
+      },
+      {
+        "w": "front",
+        "s_ms": 400,
+        "e_ms": 560
+      },
+      {
+        "w": "of",
+        "s_ms": 640,
+        "e_ms": 720
+      },
+      {
+        "w": "the",
+        "s_ms": 720,
+        "e_ms": 800
+      },
+      {
+        "w": "database",
+        "s_ms": 800,
+        "e_ms": 320
+      },
+      {
+        "w": "like",
+        "s_ms": 320,
+        "e_ms": 480
+      },
+      {
+        "w": "rides",
+        "s_ms": 640,
+        "e_ms": 320
+      },
+      {
+        "w": "with",
+        "s_ms": 320,
+        "e_ms": 480
+      },
+      {
+        "w": "a",
+        "s_ms": 480,
+        "e_ms": 640
+      },
+      {
+        "w": "least",
+        "s_ms": 640,
+        "e_ms": 880
+      },
+      {
+        "w": "recently",
+        "s_ms": 960,
+        "e_ms": 320
+      },
+      {
+        "w": "used",
+        "s_ms": 400,
+        "e_ms": 480
+      },
+      {
+        "w": "eviction",
+        "s_ms": 640,
+        "e_ms": 80
+      },
+      {
+        "w": "policy",
+        "s_ms": 240,
+        "e_ms": 480
+      },
+      {
+        "w": "uh",
+        "s_ms": 480,
+        "e_ms": 800
+      },
+      {
+        "w": "the",
+        "s_ms": 800,
+        "e_ms": 960
+      },
+      {
+        "w": "data",
+        "s_ms": 960,
+        "e_ms": 80
+      },
+      {
+        "w": "base",
+        "s_ms": 240,
+        "e_ms": 400
+      },
+      {
+        "w": "itself",
+        "s_ms": 480,
+        "e_ms": 640
+      },
+      {
+        "w": "can",
+        "s_ms": 880,
+        "e_ms": 960
+      },
+      {
+        "w": "be",
+        "s_ms": 0,
+        "e_ms": 80
+      },
+      {
+        "w": "a",
+        "s_ms": 240,
+        "e_ms": 320
+      },
+      {
+        "w": "simple",
+        "s_ms": 320,
+        "e_ms": 640
+      },
+      {
+        "w": "key",
+        "s_ms": 640,
+        "e_ms": 880
+      },
+      {
+        "w": "value",
+        "s_ms": 960,
+        "e_ms": 240
+      },
+      {
+        "w": "store",
+        "s_ms": 320,
+        "e_ms": 880
+      },
+      {
+        "w": "um",
+        "s_ms": 880,
+        "e_ms": 480
+      },
+      {
+        "w": "partitioned",
+        "s_ms": 480,
+        "e_ms": 160
+      },
+      {
+        "w": "by",
+        "s_ms": 160,
+        "e_ms": 240
+      },
+      {
+        "w": "a",
+        "s_ms": 320,
+        "e_ms": 400
+      },
+      {
+        "w": "hash",
+        "s_ms": 400,
+        "e_ms": 640
+      },
+      {
+        "w": "of",
+        "s_ms": 640,
+        "e_ms": 800
+      },
+      {
+        "w": "the",
+        "s_ms": 800,
+        "e_ms": 880
+      },
+      {
+        "w": "key",
+        "s_ms": 880,
+        "e_ms": 720
+      },
+      {
+        "w": "so",
+        "s_ms": 720,
+        "e_ms": 1040
+      },
+      {
+        "w": "the",
+        "s_ms": 240,
+        "e_ms": 320
+      },
+      {
+        "w": "main",
+        "s_ms": 320,
+        "e_ms": 560
+      },
+      {
+        "w": "trade off",
+        "s_ms": 560,
+        "e_ms": 960
+      },
+      {
+        "w": "cislatency",
+        "s_ms": 80,
+        "e_ms": 960
+      },
+      {
+        "w": "um",
+        "s_ms": 400,
+        "e_ms": 960
+      },
+      {
+        "w": "i'd",
+        "s_ms": 960,
+        "e_ms": 160
+      },
+      {
+        "w": "accept",
+        "s_ms": 160,
+        "e_ms": 400
+      },
+      {
+        "w": "slightly",
+        "s_ms": 480,
+        "e_ms": 960
+      },
+      {
+        "w": "stale",
+        "s_ms": 960,
+        "e_ms": 240
+      },
+      {
+        "w": "reads",
+        "s_ms": 320,
+        "e_ms": 560
+      },
+      {
+        "w": "from",
+        "s_ms": 560,
+        "e_ms": 720
+      },
+      {
+        "w": "replas",
+        "s_ms": 720,
+        "e_ms": 320
+      },
+      {
+        "w": "you",
+        "s_ms": 320,
+        "e_ms": 400
+      },
+      {
+        "w": "know",
+        "s_ms": 400,
+        "e_ms": 640
+      },
+      {
+        "w": "because",
+        "s_ms": 640,
+        "e_ms": 720
+      },
+      {
+        "w": "of",
+        "s_ms": 800,
+        "e_ms": 880
+      },
+      {
+        "w": "short",
+        "s_ms": 960,
+        "e_ms": 80
+      },
+      {
+        "w": "link",
+        "s_ms": 160,
+        "e_ms": 400
+      },
+      {
+        "w": "almost",
+        "s_ms": 480,
+        "e_ms": 800
+      },
+      {
+        "w": "never",
+        "s_ms": 800,
+        "e_ms": 880
+      },
+      {
+        "w": "changes",
+        "s_ms": 80,
+        "e_ms": 1120
+      },
+      {
+        "w": "alerts",
+        "s_ms": 400,
+        "e_ms": 800
+      },
+      {
+        "w": "on",
+        "s_ms": 800,
+        "e_ms": 960
+      },
+      {
+        "w": "cash",
+        "s_ms": 960,
+        "e_ms": 240
+      },
+      {
+        "w": "hit",
+        "s_ms": 320,
+        "e_ms": 480
+      },
+      {
+        "w": "ratio",
+        "s_ms": 560,
+        "e_ms": 960
+      },
+      {
+        "w": "before",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "users",
+        "s_ms": 400,
+        "e_ms": 800
+      },
+      {
+        "w": "do",
+        "s_ms": 800,
+        "e_ms": 1040
+      },
+      {
+        "w": "that",
+        "s_ms": 800,
+        "e_ms": 1040
+      },
+      {
+        "w": "overall",
+        "s_ms": 80,
+        "e_ms": 560
+      },
+      {
+        "w": "shape",
+        "s_ms": 560,
+        "e_ms": 1120
+      }
+    ]
+  },
+  "offline": {
+    "score": {
+      "um_uh": {
+        "reference": 10,
+        "recalled": 10,
+        "hypothesis": 10,
+        "correct": 10,
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "by_kind": {
+        "um": {
+          "reference": 5,
+          "recalled": 5,
+          "recall": 1.0
+        },
+        "so": {
+          "reference": 2,
+          "recalled": 2,
+          "recall": 1.0
+        },
+        "uh": {
+          "reference": 5,
+          "recalled": 5,
+          "recall": 1.0
+        },
+        "you know": {
+          "reference": 2,
+          "recalled": 2,
+          "recall": 1.0
+        },
+        "like": {
+          "reference": 2,
+          "recalled": 2,
+          "recall": 1.0
+        }
+      },
+      "gate_pass": true,
+      "words_matched": 157,
+      "reference_words": 163,
+      "hypothesis_words": 161
+    },
+    "timing_monotonic": true,
+    "timing_violations": [],
+    "text": "So let me start with the requirements. Um, we are building a link shortener and reads will outnumber writes by a huge margin. So the first thing I would do is separate the red path from the write path. For writes, uh, I would generate a short unique key, um, probably from an incrementing counter. For reads, you know, a small set of links is extremely popular. Uh, so I would put a cache in front of the database, like, readies, with a least recently used eviction policy. Uh, the database itself can be a simple key value store, um, partitioned by a hash of the key. So, the main trade-off is consistency versus latency. Um, I would accept slightly stale reads from replicas, you know, because a short link almost never changes. Uh, finally, I would add rate limiting and monitoring, like, alerts on cache-hit ratio, um, so we notice problems before users do. Uh, that is the overall shape.",
+    "decode_ms": 871.2285000365227,
+    "words": [
+      {
+        "w": "so",
+        "s_ms": 160,
+        "e_ms": 400
+      },
+      {
+        "w": "let",
+        "s_ms": 480,
+        "e_ms": 720
+      },
+      {
+        "w": "me",
+        "s_ms": 720,
+        "e_ms": 880
+      },
+      {
+        "w": "start",
+        "s_ms": 880,
+        "e_ms": 1040
+      },
+      {
+        "w": "with",
+        "s_ms": 1040,
+        "e_ms": 1200
+      },
+      {
+        "w": "the",
+        "s_ms": 1200,
+        "e_ms": 1360
+      },
+      {
+        "w": "requirements",
+        "s_ms": 1360,
+        "e_ms": 2480
+      },
+      {
+        "w": "um",
+        "s_ms": 2480,
+        "e_ms": 3040
+      },
+      {
+        "w": "we",
+        "s_ms": 3040,
+        "e_ms": 3120
+      },
+      {
+        "w": "are",
+        "s_ms": 3120,
+        "e_ms": 3280
+      },
+      {
+        "w": "building",
+        "s_ms": 3280,
+        "e_ms": 3520
+      },
+      {
+        "w": "a",
+        "s_ms": 3520,
+        "e_ms": 3600
+      },
+      {
+        "w": "link",
+        "s_ms": 3600,
+        "e_ms": 3920
+      },
+      {
+        "w": "shortener",
+        "s_ms": 3920,
+        "e_ms": 4320
+      },
+      {
+        "w": "and",
+        "s_ms": 4400,
+        "e_ms": 4560
+      },
+      {
+        "w": "reads",
+        "s_ms": 4560,
+        "e_ms": 4880
+      },
+      {
+        "w": "will",
+        "s_ms": 4880,
+        "e_ms": 4960
+      },
+      {
+        "w": "outnumber",
+        "s_ms": 4960,
+        "e_ms": 5440
+      },
+      {
+        "w": "writes",
+        "s_ms": 5440,
+        "e_ms": 5760
+      },
+      {
+        "w": "by",
+        "s_ms": 5760,
+        "e_ms": 5920
+      },
+      {
+        "w": "a",
+        "s_ms": 5920,
+        "e_ms": 6000
+      },
+      {
+        "w": "huge",
+        "s_ms": 6000,
+        "e_ms": 6320
+      },
+      {
+        "w": "margin",
+        "s_ms": 6320,
+        "e_ms": 7120
+      },
+      {
+        "w": "so",
+        "s_ms": 7120,
+        "e_ms": 7280
+      },
+      {
+        "w": "the",
+        "s_ms": 7440,
+        "e_ms": 7600
+      },
+      {
+        "w": "first",
+        "s_ms": 7600,
+        "e_ms": 7840
+      },
+      {
+        "w": "thing",
+        "s_ms": 7840,
+        "e_ms": 8000
+      },
+      {
+        "w": "i",
+        "s_ms": 8000,
+        "e_ms": 8080
+      },
+      {
+        "w": "would",
+        "s_ms": 8080,
+        "e_ms": 8240
+      },
+      {
+        "w": "do",
+        "s_ms": 8240,
+        "e_ms": 8400
+      },
+      {
+        "w": "is",
+        "s_ms": 8400,
+        "e_ms": 8560
+      },
+      {
+        "w": "separate",
+        "s_ms": 8560,
+        "e_ms": 8960
+      },
+      {
+        "w": "the",
+        "s_ms": 8960,
+        "e_ms": 9120
+      },
+      {
+        "w": "red",
+        "s_ms": 9120,
+        "e_ms": 9440
+      },
+      {
+        "w": "path",
+        "s_ms": 9440,
+        "e_ms": 9680
+      },
+      {
+        "w": "from",
+        "s_ms": 9680,
+        "e_ms": 9840
+      },
+      {
+        "w": "the",
+        "s_ms": 9840,
+        "e_ms": 10000
+      },
+      {
+        "w": "write",
+        "s_ms": 10000,
+        "e_ms": 10240
+      },
+      {
+        "w": "path",
+        "s_ms": 10240,
+        "e_ms": 10880
+      },
+      {
+        "w": "for",
+        "s_ms": 10880,
+        "e_ms": 11120
+      },
+      {
+        "w": "writes",
+        "s_ms": 11120,
+        "e_ms": 11760
+      },
+      {
+        "w": "uh",
+        "s_ms": 11760,
+        "e_ms": 12160
+      },
+      {
+        "w": "i",
+        "s_ms": 12160,
+        "e_ms": 12240
+      },
+      {
+        "w": "would",
+        "s_ms": 12240,
+        "e_ms": 12400
+      },
+      {
+        "w": "generate",
+        "s_ms": 12400,
+        "e_ms": 12720
+      },
+      {
+        "w": "a",
+        "s_ms": 12720,
+        "e_ms": 12880
+      },
+      {
+        "w": "short",
+        "s_ms": 12880,
+        "e_ms": 13280
+      },
+      {
+        "w": "unique",
+        "s_ms": 13280,
+        "e_ms": 13600
+      },
+      {
+        "w": "key",
+        "s_ms": 13600,
+        "e_ms": 14160
+      },
+      {
+        "w": "um",
+        "s_ms": 14160,
+        "e_ms": 14880
+      },
+      {
+        "w": "probably",
+        "s_ms": 14880,
+        "e_ms": 15120
+      },
+      {
+        "w": "from",
+        "s_ms": 15120,
+        "e_ms": 15280
+      },
+      {
+        "w": "an",
+        "s_ms": 15280,
+        "e_ms": 15440
+      },
+      {
+        "w": "incrementing",
+        "s_ms": 15440,
+        "e_ms": 16080
+      },
+      {
+        "w": "counter",
+        "s_ms": 16080,
+        "e_ms": 16880
+      },
+      {
+        "w": "for",
+        "s_ms": 16880,
+        "e_ms": 17120
+      },
+      {
+        "w": "reads",
+        "s_ms": 17120,
+        "e_ms": 17600
+      },
+      {
+        "w": "you",
+        "s_ms": 17600,
+        "e_ms": 17680
+      },
+      {
+        "w": "know",
+        "s_ms": 17680,
+        "e_ms": 17920
+      },
+      {
+        "w": "a",
+        "s_ms": 17920,
+        "e_ms": 18000
+      },
+      {
+        "w": "small",
+        "s_ms": 18000,
+        "e_ms": 18240
+      },
+      {
+        "w": "set",
+        "s_ms": 18240,
+        "e_ms": 18400
+      },
+      {
+        "w": "of",
+        "s_ms": 18400,
+        "e_ms": 18560
+      },
+      {
+        "w": "links",
+        "s_ms": 18560,
+        "e_ms": 18960
+      },
+      {
+        "w": "is",
+        "s_ms": 18960,
+        "e_ms": 19120
+      },
+      {
+        "w": "extremely",
+        "s_ms": 19120,
+        "e_ms": 19680
+      },
+      {
+        "w": "popular",
+        "s_ms": 19680,
+        "e_ms": 20560
+      },
+      {
+        "w": "uh",
+        "s_ms": 20560,
+        "e_ms": 20960
+      },
+      {
+        "w": "so",
+        "s_ms": 20960,
+        "e_ms": 21120
+      },
+      {
+        "w": "i",
+        "s_ms": 21120,
+        "e_ms": 21200
+      },
+      {
+        "w": "would",
+        "s_ms": 21200,
+        "e_ms": 21360
+      },
+      {
+        "w": "put",
+        "s_ms": 21360,
+        "e_ms": 21440
+      },
+      {
+        "w": "a",
+        "s_ms": 21440,
+        "e_ms": 21600
+      },
+      {
+        "w": "cache",
+        "s_ms": 21600,
+        "e_ms": 22000
+      },
+      {
+        "w": "in",
+        "s_ms": 22000,
+        "e_ms": 22080
+      },
+      {
+        "w": "front",
+        "s_ms": 22080,
+        "e_ms": 22240
+      },
+      {
+        "w": "of",
+        "s_ms": 22240,
+        "e_ms": 22320
+      },
+      {
+        "w": "the",
+        "s_ms": 22320,
+        "e_ms": 22400
+      },
+      {
+        "w": "database",
+        "s_ms": 22400,
+        "e_ms": 23040
+      },
+      {
+        "w": "like",
+        "s_ms": 23040,
+        "e_ms": 23360
+      },
+      {
+        "w": "readies",
+        "s_ms": 23360,
+        "e_ms": 24080
+      },
+      {
+        "w": "with",
+        "s_ms": 24080,
+        "e_ms": 24240
+      },
+      {
+        "w": "a",
+        "s_ms": 24240,
+        "e_ms": 24320
+      },
+      {
+        "w": "least",
+        "s_ms": 24320,
+        "e_ms": 24640
+      },
+      {
+        "w": "recently",
+        "s_ms": 24640,
+        "e_ms": 25120
+      },
+      {
+        "w": "used",
+        "s_ms": 25120,
+        "e_ms": 25360
+      },
+      {
+        "w": "eviction",
+        "s_ms": 25360,
+        "e_ms": 25920
+      },
+      {
+        "w": "policy",
+        "s_ms": 25920,
+        "e_ms": 27040
+      },
+      {
+        "w": "uh",
+        "s_ms": 27040,
+        "e_ms": 27360
+      },
+      {
+        "w": "the",
+        "s_ms": 27520,
+        "e_ms": 27680
+      },
+      {
+        "w": "database",
+        "s_ms": 27680,
+        "e_ms": 28160
+      },
+      {
+        "w": "itself",
+        "s_ms": 28160,
+        "e_ms": 28560
+      },
+      {
+        "w": "can",
+        "s_ms": 28560,
+        "e_ms": 28720
+      },
+      {
+        "w": "be",
+        "s_ms": 28720,
+        "e_ms": 28800
+      },
+      {
+        "w": "a",
+        "s_ms": 28800,
+        "e_ms": 28880
+      },
+      {
+        "w": "simple",
+        "s_ms": 28880,
+        "e_ms": 29280
+      },
+      {
+        "w": "key",
+        "s_ms": 29280,
+        "e_ms": 29600
+      },
+      {
+        "w": "value",
+        "s_ms": 29600,
+        "e_ms": 30000
+      },
+      {
+        "w": "store",
+        "s_ms": 30000,
+        "e_ms": 30560
+      },
+      {
+        "w": "um",
+        "s_ms": 30560,
+        "e_ms": 31200
+      },
+      {
+        "w": "partitioned",
+        "s_ms": 31200,
+        "e_ms": 31840
+      },
+      {
+        "w": "by",
+        "s_ms": 31840,
+        "e_ms": 31920
+      },
+      {
+        "w": "a",
+        "s_ms": 31920,
+        "e_ms": 32080
+      },
+      {
+        "w": "hash",
+        "s_ms": 32080,
+        "e_ms": 32320
+      },
+      {
+        "w": "of",
+        "s_ms": 32320,
+        "e_ms": 32480
+      },
+      {
+        "w": "the",
+        "s_ms": 32480,
+        "e_ms": 32640
+      },
+      {
+        "w": "key",
+        "s_ms": 32640,
+        "e_ms": 33360
+      },
+      {
+        "w": "so",
+        "s_ms": 33360,
+        "e_ms": 33680
+      },
+      {
+        "w": "the",
+        "s_ms": 33680,
+        "e_ms": 33840
+      },
+      {
+        "w": "main",
+        "s_ms": 33840,
+        "e_ms": 34160
+      },
+      {
+        "w": "trade off",
+        "s_ms": 34160,
+        "e_ms": 34720
+      },
+      {
+        "w": "is",
+        "s_ms": 34720,
+        "e_ms": 34880
+      },
+      {
+        "w": "consistency",
+        "s_ms": 34880,
+        "e_ms": 35520
+      },
+      {
+        "w": "versus",
+        "s_ms": 35520,
+        "e_ms": 35920
+      },
+      {
+        "w": "latency",
+        "s_ms": 35920,
+        "e_ms": 36960
+      },
+      {
+        "w": "um",
+        "s_ms": 36960,
+        "e_ms": 37600
+      },
+      {
+        "w": "i",
+        "s_ms": 37600,
+        "e_ms": 37680
+      },
+      {
+        "w": "would",
+        "s_ms": 37680,
+        "e_ms": 37840
+      },
+      {
+        "w": "accept",
+        "s_ms": 37840,
+        "e_ms": 38160
+      },
+      {
+        "w": "slightly",
+        "s_ms": 38160,
+        "e_ms": 38560
+      },
+      {
+        "w": "stale",
+        "s_ms": 38560,
+        "e_ms": 38960
+      },
+      {
+        "w": "reads",
+        "s_ms": 38960,
+        "e_ms": 39280
+      },
+      {
+        "w": "from",
+        "s_ms": 39280,
+        "e_ms": 39440
+      },
+      {
+        "w": "replicas",
+        "s_ms": 39440,
+        "e_ms": 40000
+      },
+      {
+        "w": "you",
+        "s_ms": 40000,
+        "e_ms": 40080
+      },
+      {
+        "w": "know",
+        "s_ms": 40080,
+        "e_ms": 40320
+      },
+      {
+        "w": "because",
+        "s_ms": 40320,
+        "e_ms": 40480
+      },
+      {
+        "w": "a",
+        "s_ms": 40480,
+        "e_ms": 40560
+      },
+      {
+        "w": "short",
+        "s_ms": 40560,
+        "e_ms": 40880
+      },
+      {
+        "w": "link",
+        "s_ms": 40880,
+        "e_ms": 41200
+      },
+      {
+        "w": "almost",
+        "s_ms": 41200,
+        "e_ms": 41440
+      },
+      {
+        "w": "never",
+        "s_ms": 41440,
+        "e_ms": 41680
+      },
+      {
+        "w": "changes",
+        "s_ms": 41680,
+        "e_ms": 42720
+      },
+      {
+        "w": "uh",
+        "s_ms": 42720,
+        "e_ms": 43280
+      },
+      {
+        "w": "finally",
+        "s_ms": 43280,
+        "e_ms": 43680
+      },
+      {
+        "w": "i",
+        "s_ms": 43680,
+        "e_ms": 43760
+      },
+      {
+        "w": "would",
+        "s_ms": 43760,
+        "e_ms": 43920
+      },
+      {
+        "w": "add",
+        "s_ms": 43920,
+        "e_ms": 44080
+      },
+      {
+        "w": "rate",
+        "s_ms": 44080,
+        "e_ms": 44480
+      },
+      {
+        "w": "limiting",
+        "s_ms": 44480,
+        "e_ms": 44880
+      },
+      {
+        "w": "and",
+        "s_ms": 44880,
+        "e_ms": 44960
+      },
+      {
+        "w": "monitoring",
+        "s_ms": 44960,
+        "e_ms": 45680
+      },
+      {
+        "w": "like",
+        "s_ms": 45680,
+        "e_ms": 46000
+      },
+      {
+        "w": "alerts",
+        "s_ms": 46000,
+        "e_ms": 46480
+      },
+      {
+        "w": "on",
+        "s_ms": 46480,
+        "e_ms": 46640
+      },
+      {
+        "w": "cache hit",
+        "s_ms": 46640,
+        "e_ms": 47280
+      },
+      {
+        "w": "ratio",
+        "s_ms": 47280,
+        "e_ms": 48000
+      },
+      {
+        "w": "um",
+        "s_ms": 48000,
+        "e_ms": 48560
+      },
+      {
+        "w": "so",
+        "s_ms": 48560,
+        "e_ms": 48720
+      },
+      {
+        "w": "we",
+        "s_ms": 48720,
+        "e_ms": 48880
+      },
+      {
+        "w": "notice",
+        "s_ms": 48880,
+        "e_ms": 49280
+      },
+      {
+        "w": "problems",
+        "s_ms": 49280,
+        "e_ms": 49760
+      },
+      {
+        "w": "before",
+        "s_ms": 49760,
+        "e_ms": 50000
+      },
+      {
+        "w": "users",
+        "s_ms": 50000,
+        "e_ms": 50480
+      },
+      {
+        "w": "do",
+        "s_ms": 50480,
+        "e_ms": 51040
+      },
+      {
+        "w": "uh",
+        "s_ms": 51040,
+        "e_ms": 51520
+      },
+      {
+        "w": "that",
+        "s_ms": 51520,
+        "e_ms": 51680
+      },
+      {
+        "w": "is",
+        "s_ms": 51680,
+        "e_ms": 51840
+      },
+      {
+        "w": "the",
+        "s_ms": 51840,
+        "e_ms": 52000
+      },
+      {
+        "w": "overall",
+        "s_ms": 52000,
+        "e_ms": 52480
+      },
+      {
+        "w": "shape",
+        "s_ms": 52480,
+        "e_ms": 53040
+      }
+    ]
+  },
+  "gate_pass": false
+}

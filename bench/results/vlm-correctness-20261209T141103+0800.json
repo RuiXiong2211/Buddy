@@ -1,0 +1,247 @@
+{
+  "stamp": {
+    "timestamp": "20261209T141103+0800",
+    "macos": "ProductName: macOS ProductVersion: 27.0.1 BuildVersion: 26A434",
+    "machine": "arm64",
+    "python": "3.12.10",
+    "packages": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2",
+      "mlx-audio": "0.6.10",
+      "parakeet-mlx": "0.8.0",
+      "kokoro-onnx": "0.6.1",
+      "onnxruntime": "1.32.0",
+      "silero-vad": "5.1.2",
+      "huggingface-hub": "2.6.0",
+      "numpy": "2.5.5",
+      "psycopg": "3.3.10",
+      "soxr": "1.2.0"
+    },
+    "pmset_ps_source": "Now drawing from 'AC Power'",
+    "pmset_custom_ac_block": " Sleep On Power Button 1\n powermode            2\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         30\n womp                 0\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10"
+  },
+  "rows": [
+    {
+      "fixture": "text",
+      "size": [
+        1280,
+        800
+      ],
+      "question": "What is the invoice number?",
+      "expected": [
+        [
+          "48213"
+        ]
+      ],
+      "passed": true,
+      "image_tokens": 1000,
+      "ttft_ms": 4017.012083902955,
+      "tokens": 12,
+      "stopped_by_eos": true,
+      "decode": {
+        "mean_tok_s": 92.09455482807202,
+        "p95_latency_ms": 12.355562532320619,
+        "tok_s_at_p95_latency": 80.93520609718287,
+        "min_tok_s": 73.04624296076314
+      },
+      "text": "The invoice number is 48213."
+    },
+    {
+      "fixture": "text",
+      "size": [
+        1280,
+        800
+      ],
+      "question": "What are the last four digits of the account and what is the payment reference?",
+      "expected": [
+        [
+          "7094"
+        ],
+        [
+          "zk-5521"
+        ]
+      ],
+      "passed": true,
+      "image_tokens": 1000,
+      "ttft_ms": 836.8742079474032,
+      "tokens": 28,
+      "stopped_by_eos": true,
+      "decode": {
+        "mean_tok_s": 89.33549277913544,
+        "p95_latency_ms": 12.99981263000518,
+        "tok_s_at_p95_latency": 76.9241856372511,
+        "min_tok_s": 74.79221833893733
+      },
+      "text": "The last four digits of the account are 7094, and the payment reference is ZK-5521."
+    },
+    {
+      "fixture": "diagram",
+      "size": [
+        1024,
+        576
+      ],
+      "question": "How many boxes are in this diagram?",
+      "expected": [
+        [
+          "5",
+          "five"
+        ]
+      ],
+      "passed": true,
+      "image_tokens": 576,
+      "ttft_ms": 1035.8725001569837,
+      "tokens": 10,
+      "stopped_by_eos": true,
+      "decode": {
+        "mean_tok_s": 94.80982086527194,
+        "p95_latency_ms": 10.9633416403085,
+        "tok_s_at_p95_latency": 91.21306557877739,
+        "min_tok_s": 91.0936961261257
+      },
+      "text": "There are 5 boxes in this diagram."
+    },
+    {
+      "fixture": "diagram",
+      "size": [
+        1024,
+        576
+      ],
+      "question": "Which two boxes does the API Server send requests to?",
+      "expected": [
+        [
+          "cache"
+        ],
+        [
+          "database"
+        ]
+      ],
+      "passed": true,
+      "image_tokens": 576,
+      "ttft_ms": 550.050875172019,
+      "tokens": 4,
+      "stopped_by_eos": true,
+      "decode": {
+        "mean_tok_s": 94.87616286036705,
+        "p95_latency_ms": 10.826820391230285,
+        "tok_s_at_p95_latency": 92.36322058228647,
+        "min_tok_s": 91.93430142852009
+      },
+      "text": "Cache and Database"
+    },
+    {
+      "fixture": "chart",
+      "size": [
+        1200,
+        800
+      ],
+      "question": "Which month has the tallest bar?",
+      "expected": [
+        [
+          "apr",
+          "april"
+        ]
+      ],
+      "passed": true,
+      "image_tokens": 950,
+      "ttft_ms": 867.9944172035903,
+      "tokens": 2,
+      "stopped_by_eos": true,
+      "decode": {
+        "mean_tok_s": 87.67219518743141,
+        "p95_latency_ms": 11.406124802306294,
+        "tok_s_at_p95_latency": 87.67219518743141,
+        "min_tok_s": 87.67219518743141
+      },
+      "text": "Apr"
+    },
+    {
+      "fixture": "chart",
+      "size": [
+        1200,
+        800
+      ],
+      "question": "What value is printed above the Mar bar?",
+      "expected": [
+        [
+          "21"
+        ]
+      ],
+      "passed": true,
+      "image_tokens": 950,
+      "ttft_ms": 783.9187500067055,
+      "tokens": 3,
+      "stopped_by_eos": true,
+      "decode": {
+        "mean_tok_s": 96.3083796720501,
+        "p95_latency_ms": 10.394919419195503,
+        "tok_s_at_p95_latency": 96.2008419375889,
+        "min_tok_s": 96.18890812283554
+      },
+      "text": "21"
+    },
+    {
+      "fixture": "handwritten",
+      "size": [
+        1100,
+        700
+      ],
+      "question": "Who should be called?",
+      "expected": [
+        [
+          "tan"
+        ]
+      ],
+      "passed": true,
+      "image_tokens": 748,
+      "ttft_ms": 634.726082906127,
+      "tokens": 4,
+      "stopped_by_eos": true,
+      "decode": {
+        "mean_tok_s": 91.52189402567589,
+        "p95_latency_ms": 11.086354427970946,
+        "tok_s_at_p95_latency": 90.200976930432,
+        "min_tok_s": 89.99448559043212
+      },
+      "text": "Dr. Tan"
+    },
+    {
+      "fixture": "handwritten",
+      "size": [
+        1100,
+        700
+      ],
+      "question": "On which day and at what time?",
+      "expected": [
+        [
+          "thursday"
+        ],
+        [
+          "3"
+        ]
+      ],
+      "passed": true,
+      "image_tokens": 748,
+      "ttft_ms": 636.7140410002321,
+      "tokens": 7,
+      "stopped_by_eos": true,
+      "decode": {
+        "mean_tok_s": 93.57327083457874,
+        "p95_latency_ms": 10.874906845856458,
+        "tok_s_at_p95_latency": 91.95481066405812,
+        "min_tok_s": 91.94063051801844
+      },
+      "text": "Thursday at 3 pm."
+    }
+  ],
+  "passed": 8,
+  "total": 8,
+  "task_s": 10.768312125001103,
+  "watchdog": {
+    "swapouts_delta_pages": 0,
+    "swapouts_delta_gb": 0.0,
+    "swapout_abort_pages": 65536,
+    "page_size": 16384,
+    "available_min_gb": 8.658255872,
+    "mx_peak_gb": 21.487250876
+  }
+}

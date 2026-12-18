@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start a session</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="mock.css">
+<style>
+  .modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .mode { text-align: left; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; }
+  .mode:hover:not([disabled]) { border-color: var(--accent); }
+  .mode[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--accent-soft); }
+  .mode[disabled] { opacity: 0.55; cursor: not-allowed; }
+  .mode h3 { font-size: 1.0625rem; }
+  .mode ul { margin: 0; padding-left: 18px; color: var(--fg-dim); font-size: 0.875rem; }
+  .checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .checks li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 0.875rem; }
+  .checks li:last-child { border-bottom: 0; }
+  .checks .ic { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; color: #fff; background: var(--ok); }
+  .checks li.bad .ic { background: var(--bad); }
+  .checks .val { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--fg-dim); text-align: right; }
+  .hit { padding: 12px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; }
+  .hit:last-child { border-bottom: 0; }
+  .hit .title { font-weight: 500; }
+  .hit .snip { grid-column: 1; color: var(--fg-dim); font-size: 0.875rem; overflow-wrap: anywhere; }
+  .hit .acts { grid-row: 1 / span 2; grid-column: 2; display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; justify-content: flex-end; }
+  .filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+</style>
+</head>
+<body data-page="home.html">
+<div id="topbar"></div>
+<main class="wrap stack" style="gap:22px">
+
+  <div class="mockbar">
+    <span class="eyebrow">Mockup controls, not part of the app</span>
+    <label class="switch"><input type="checkbox" id="lpm"> Low Power Mode on</label>
+    <label class="switch"><input type="checkbox" id="nodb"> Database not running</label>
+  </div>
+
+  <div>
+    <h1>Start a session</h1>
+    <p class="dim" style="margin-top:6px">Everything runs on this computer. Nothing is sent anywhere.</p>
+  </div>
+
+  <div id="alerts">
+    <div class="banner bad" id="lpm-banner" hidden role="alert">
+      <div class="grow"><b>Low Power Mode is on.</b> Replies will be too slow for a conversation. Turn it off while plugged in: <code>sudo pmset -c lowpowermode 0</code></div>
+      <button class="btn" type="button" id="copy">Copy command</button>
+    </div>
+    <div class="banner bad" id="db-banner" hidden role="alert">
+      <div class="grow"><b>The database did not start.</b> Sessions cannot be saved, so none can begin. Check <code>/opt/homebrew/var/postgresql@17/server.log</code>, then press Retry.</div>
+      <button class="btn" type="button" id="retry">Retry</button>
+    </div>
+  </div>
+
+  <section class="stack" aria-labelledby="mode-h">
+    <h2 id="mode-h">What do you want to practise?</h2>
+    <div class="modes" id="modes">
+      <button type="button" class="mode" data-mode="system_design" aria-pressed="true">
+        <span class="eyebrow">Conversation</span>
+        <h3>System design interview</h3>
+        <ul><li>The agent asks, you answer out loud</li><li>Interrupt it any time</li><li>Scored on six points afterwards</li></ul>
+      </button>
+      <button type="button" class="mode" data-mode="toastmasters" aria-pressed="false">
+        <span class="eyebrow">Speech</span>
+        <h3>Toastmasters speech</h3>
+        <ul><li>The agent stays silent and keeps time</li><li>Pace, filler words and pauses measured</li><li>Spoken evaluation when you finish</li></ul>
+      </button>
+      <button type="button" class="mode" data-mode="government_qa" disabled>
+        <span class="eyebrow">Not in this version</span>
+        <h3>Government Q&amp;A</h3>
+        <ul><li>Answers from your own documents</li><li>Needs the document index, which is not built yet</li></ul>
+      </button>
+    </div>
+    <div class="card flat stack" id="options">
+      <div class="seg" id="preset" role="group" aria-label="Speech length" style="align-self:flex-start" hidden>
+        <button type="button" data-p="tm_standard" aria-pressed="true">Standard 5 to 7 min</button>
+        <button type="button" data-p="tm_topics" aria-pressed="false">Table Topics 1 to 2 min</button>
+      </div>
+      <label class="stack" style="gap:6px"><span class="dim" id="topic-label" style="font-size:0.8125rem">Topic</span>
+        <input type="text" id="topic" autocomplete="off" placeholder="Type your own, or generate one">
+      </label>
+      <div class="row">
+        <input type="text" id="theme" class="grow" autocomplete="off" aria-label="Theme for the generated topic (optional)" placeholder="Theme for a generated topic, optional (for example caching)" style="min-width:220px">
+        <button class="btn" type="button" id="gen">Generate with the local model</button>
+        <button class="btn primary big" type="button" id="start">Start session</button>
+      </div>
+      <div class="faint" id="topic-note" style="font-size:0.8125rem" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <div class="cols">
+    <section class="card stack" aria-labelledby="chk-h">
+      <div class="row"><h2 id="chk-h">Before you start</h2><span class="pill ok" id="chk-pill">Ready</span></div>
+      <ul class="checks" id="checks"></ul>
+    </section>
+    <section class="card stack">
+      <h3>Microphone</h3>
+      <select id="mic" aria-label="Microphone"><option>MacBook Pro Microphone</option><option>AirPods Pro</option></select>
+      <div class="row"><div class="meter" id="meter" aria-hidden="true"></div><span class="dim" style="font-size:0.8125rem">Say something to check the level.</span></div>
+      <label class="switch"><input type="checkbox" id="hp"> I'm wearing headphones</label>
+    </section>
+  </div>
+
+  <section class="card stack" aria-labelledby="past-h">
+    <div class="row"><h2 id="past-h">Past sessions</h2><span class="faint" style="font-size:0.8125rem">Search covers every word you and the agent said.</span></div>
+    <div class="filters">
+      <input type="search" id="q" class="grow" placeholder="Search, for example “cache eviction”" aria-label="Search sessions" style="min-width:220px">
+      <div class="seg" id="filter" role="group" aria-label="Filter by mode">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="system_design" aria-pressed="false">System design</button>
+        <button type="button" data-f="toastmasters" aria-pressed="false">Toastmasters</button>
+      </div>
+    </div>
+    <div id="hits"></div>
+  </section>
+</main>
+<script src="mock.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var mode = "system_design", preset = "tm_standard";
+  var SESSIONS = VA.SESSIONS;
+  var filter = "all";
+
+  function checks() {
+    var lpm = $("lpm").checked, nodb = $("nodb").checked;
+    var items = [
+      [!lpm, "Power", lpm ? "Low Power Mode on" : "AC power, Low Power Mode off"],
+      [!nodb, "Database", nodb ? "Not running" : "Running, starts with the app"],
+      [true, "Speech models", "Loaded, 4 of 4"],
+      [true, "Memory", "9.4 GB free"],
+      [true, "Disk", "312 GB free"],
+    ];
+    $("checks").innerHTML = items.map(function (i) {
+      return '<li class="' + (i[0] ? "" : "bad") + '"><span class="ic" aria-hidden="true">' + (i[0] ? "✓" : "!") + "</span><span>" + i[1] + '</span><span class="val">' + i[2] + "</span></li>";
+    }).join("");
+    var ready = !lpm && !nodb;
+    $("chk-pill").className = "pill " + (ready ? "ok" : "bad");
+    $("chk-pill").textContent = ready ? "Ready" : "Needs attention";
+    validate();
+    $("lpm-banner").hidden = !lpm;
+    $("db-banner").hidden = !nodb;
+  }
+
+  function hits() {
+    var q = $("q").value.trim().toLowerCase();
+    var list = SESSIONS.filter(function (s) {
+      var okMode = filter === "all" || s.mode === filter;
+      var okQ = !q || (s.title + " " + s.snip).toLowerCase().indexOf(q) >= 0;
+      return okMode && okQ;
+    });
+    $("hits").innerHTML = list.map(function (s) {
+      var snip = esc(s.snip);
+      if (q) snip = snip.replace(new RegExp("(" + esc(q).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"), "<mark>$1</mark>");
+      var label = s.mode === "toastmasters" ? "Toastmasters" : "System design";
+      var page = s.mode === "toastmasters" ? "review-toastmasters.html" : "review-system-design.html";
+      var act = s.status === "paused"
+        ? '<a class="btn primary" href="live-system-design.html">Resume</a><a class="btn" href="' + page + '">Review</a>'
+        : '<a class="btn" href="' + page + '">Review</a>';
+      return '<div class="hit"><div class="row" style="gap:10px"><span class="title">' + esc(s.title) + '</span><span class="tag">' + label + '</span><span class="pill ' + s.pill[0] + ' plain">' + s.pill[1] + '</span></div><div class="snip">' + snip + '</div><div class="faint mono" style="font-size:0.75rem;grid-column:1">' + s.when + " · " + s.dur + '</div><div class="acts">' + act + "</div></div>";
+    }).join("") || '<p class="dim" style="padding:12px 0">Nothing matches. Try fewer words.</p>';
+  }
+
+  var CANNED = {
+    system_design: function (t) { return "Design a " + t + " service"; },
+    tm_standard: function (t) { return "Why " + t + " matters more than you think"; },
+    tm_topics: function (t) { return "Tell us about " + t; },
+  };
+  function kind() { return mode === "toastmasters" ? preset : "system_design"; }
+  function labelFor() { return mode === "toastmasters" && preset === "tm_topics" ? "Table Topics prompt" : mode === "toastmasters" ? "Speech title" : "Topic"; }
+  function validate() {
+    var t = $("topic").value.trim(), hit = VA.done(t, mode), note = $("topic-note");
+    $("topic-label").textContent = labelFor();
+    $("start").disabled = !t || !!hit || $("nodb").checked;
+    if (hit) { note.className = "banner warn"; note.innerHTML = "<div class=\"grow\">You already did this on " + esc(hit.when) + ". Pick a different one.</div>"; return; }
+    var count = SESSIONS.filter(function (s) { return s.mode === mode; }).length;
+    note.className = "faint";
+    note.textContent = "Topics you have already done are never repeated, whether you type them or the model writes them. " + count + " done so far in this mode.";
+  }
+  function generate() {
+    var theme = $("theme").value.trim(), btn = $("gen");
+    btn.disabled = true; btn.textContent = "Writing a topic…";
+    setTimeout(function () {
+      var pool = VA.unused(kind(), mode);
+      var t = theme ? CANNED[kind()](theme) : pool[Math.floor(Math.random() * pool.length)];
+      $("topic").value = t;
+      btn.disabled = false; btn.textContent = "Generate with the local model";
+      validate();
+    }, VA.reduceMotion ? 100 : 700);
+  }
+  function setMode(m) {
+    mode = m;
+    document.querySelectorAll(".mode").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.mode === m)); });
+    $("preset").hidden = m !== "toastmasters";
+    $("topic").value = "";
+    validate();
+  }
+
+  $("modes").addEventListener("click", function (e) { var b = e.target.closest(".mode"); if (b && !b.disabled) setMode(b.dataset.mode); });
+  $("preset").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    document.querySelectorAll("#preset button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    preset = b.dataset.p;
+    $("topic").value = "";
+    validate();
+  });
+  $("gen").addEventListener("click", generate);
+  $("topic").addEventListener("input", validate);
+  $("filter").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    filter = b.dataset.f;
+    document.querySelectorAll("#filter button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    hits();
+  });
+  $("start").addEventListener("click", function () { location.href = mode === "toastmasters" ? "live-toastmasters.html" : "live-system-design.html"; });
+  $("q").addEventListener("input", hits);
+  $("lpm").addEventListener("change", checks);
+  $("nodb").addEventListener("change", checks);
+  $("copy").addEventListener("click", function () { VA.copy("sudo pmset -c lowpowermode 0"); });
+  $("retry").addEventListener("click", function () { VA.toast("Retrying… (mockup)"); });
+
+  var meter = $("meter");
+  for (var i = 0; i < 14; i++) meter.appendChild(document.createElement("i"));
+  setInterval(function () {
+    meter.querySelectorAll("i").forEach(function (bar, k) {
+      var h = VA.reduceMotion ? 20 : 12 + Math.random() * 60 * (1 - Math.abs(k - 7) / 10);
+      bar.style.height = h + "%";
+      bar.className = h > 40 ? "on" : "";
+    });
+  }, 110);
+
+  checks(); hits(); generate();
+})();
+</script>
+</body>
+</html>

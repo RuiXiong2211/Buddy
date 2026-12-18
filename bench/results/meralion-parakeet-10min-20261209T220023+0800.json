@@ -1,0 +1,47 @@
+{
+  "stamp": {
+    "timestamp": "20261209T220023+0800",
+    "macos": "ProductName: macOS ProductVersion: 27.0.1 BuildVersion: 26A434",
+    "machine": "arm64",
+    "python": "3.12.10",
+    "packages": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2",
+      "mlx-audio": "0.6.10",
+      "parakeet-mlx": "0.8.0",
+      "kokoro-onnx": "0.6.1",
+      "onnxruntime": "1.32.0",
+      "silero-vad": "5.1.2",
+      "huggingface-hub": "2.6.0",
+      "numpy": "2.5.5",
+      "psycopg": "3.3.10",
+      "soxr": "1.2.0"
+    },
+    "pmset_ps_source": "Now drawing from 'AC Power'",
+    "pmset_custom_ac_block": " Sleep On Power Button 1\n powermode            2\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         30\n womp                 0\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10"
+  },
+  "task": "parakeet",
+  "audio": "10min",
+  "engine": "parakeet-tdt-0.6b-v2",
+  "model": "mlx-community/parakeet-tdt-0.6b-v2",
+  "fed_as": "model.transcribe(wav_path, chunk_duration=120.0, overlap_duration=15.0); offline, greedy, bfloat16 default",
+  "audio_s": 600.0,
+  "wall_s": 5.523141165962443,
+  "x_real_time": 108.63383389467398,
+  "load": {
+    "load_s": 0.07460425002500415,
+    "mx_active_gb": 0.041107656,
+    "rss_gb": 0.202326016
+  },
+  "mx_peak_gb": 3.241317156,
+  "rss_gb": 0.999817216,
+  "watchdog": {
+    "swapouts_delta_pages": 0,
+    "swapouts_delta_gb": 0.0,
+    "swapout_abort_pages": 65536,
+    "page_size": 16384,
+    "available_min_gb": 20.992917504,
+    "available_abort_gb": 4.0
+  },
+  "word_count": 1768
+}

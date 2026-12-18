@@ -1,0 +1,136 @@
+{
+  "stamp": {
+    "timestamp": "20261208T235726+0800",
+    "macos": "ProductName: macOS ProductVersion: 27.0.1 BuildVersion: 26A434",
+    "machine": "arm64",
+    "python": "3.12.10",
+    "packages": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2",
+      "mlx-audio": "0.6.10",
+      "parakeet-mlx": "0.8.0",
+      "kokoro-onnx": "0.6.1",
+      "onnxruntime": "1.32.0",
+      "silero-vad": "5.1.2",
+      "huggingface-hub": "2.6.0",
+      "numpy": "2.5.5",
+      "psycopg": "3.3.10",
+      "soxr": "1.2.0"
+    },
+    "pmset_ps_source": "Now drawing from 'AC Power'",
+    "pmset_custom_ac_block": " Sleep On Power Button 1\n powermode            2\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         30\n womp                 0\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10"
+  },
+  "connection": {
+    "host": "127.0.0.1",
+    "port": 5432,
+    "user": "voice_agent_app",
+    "dbname": "voice_agent"
+  },
+  "server_version": "17.11 (Homebrew)",
+  "settings": {
+    "fsync": "on",
+    "synchronous_commit": "on",
+    "full_page_writes": "on",
+    "wal_sync_method": "fsync_writethrough"
+  },
+  "pg_trgm_version": "1.6",
+  "extensions": [
+    "pg_trgm",
+    "plpgsql"
+  ],
+  "pg_hba_file_rules": {
+    "rules": [
+      {
+        "line": 2,
+        "type": "local",
+        "database": [
+          "all"
+        ],
+        "user": [
+          "ruixionglim"
+        ],
+        "address": null,
+        "auth_method": "peer",
+        "error": null
+      },
+      {
+        "line": 3,
+        "type": "local",
+        "database": [
+          "all"
+        ],
+        "user": [
+          "all"
+        ],
+        "address": null,
+        "auth_method": "scram-sha-256",
+        "error": null
+      },
+      {
+        "line": 4,
+        "type": "host",
+        "database": [
+          "all"
+        ],
+        "user": [
+          "all"
+        ],
+        "address": "127.0.0.1",
+        "auth_method": "scram-sha-256",
+        "error": null
+      },
+      {
+        "line": 5,
+        "type": "host",
+        "database": [
+          "all"
+        ],
+        "user": [
+          "all"
+        ],
+        "address": "::1",
+        "auth_method": "scram-sha-256",
+        "error": null
+      },
+      {
+        "line": 6,
+        "type": "local",
+        "database": [
+          "replication"
+        ],
+        "user": [
+          "all"
+        ],
+        "address": null,
+        "auth_method": "scram-sha-256",
+        "error": null
+      },
+      {
+        "line": 7,
+        "type": "host",
+        "database": [
+          "replication"
+        ],
+        "user": [
+          "all"
+        ],
+        "address": "127.0.0.1",
+        "auth_method": "scram-sha-256",
+        "error": null
+      },
+      {
+        "line": 8,
+        "type": "host",
+        "database": [
+          "replication"
+        ],
+        "user": [
+          "all"
+        ],
+        "address": "::1",
+        "auth_method": "scram-sha-256",
+        "error": null
+      }
+    ]
+  }
+}

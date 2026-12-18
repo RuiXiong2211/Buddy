@@ -1,0 +1,61 @@
+{
+  "stamp": {
+    "timestamp": "20261209T140930+0800",
+    "macos": "ProductName: macOS ProductVersion: 27.0.1 BuildVersion: 26A434",
+    "machine": "arm64",
+    "python": "3.12.10",
+    "packages": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2",
+      "mlx-audio": "0.6.10",
+      "parakeet-mlx": "0.8.0",
+      "kokoro-onnx": "0.6.1",
+      "onnxruntime": "1.32.0",
+      "silero-vad": "5.1.2",
+      "huggingface-hub": "2.6.0",
+      "numpy": "2.5.5",
+      "psycopg": "3.3.10",
+      "soxr": "1.2.0"
+    },
+    "pmset_ps_source": "Now drawing from 'AC Power'",
+    "pmset_custom_ac_block": " Sleep On Power Button 1\n powermode            2\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         30\n womp                 0\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10"
+  },
+  "abort": "swapouts counter increased",
+  "stage": "correctness",
+  "swapouts_delta_at_trip": 32152,
+  "available_gb_at_trip": 9.019850752,
+  "available_min_gb": 8.900345856,
+  "mx_active_gb_at_trip": 20.463135098,
+  "mx_peak_gb_at_trip": 21.378673232,
+  "rss_gb_at_trip": 1.13795072,
+  "state": {
+    "stage": "correctness",
+    "load": {
+      "model": "mlx-community/Qwen3.6-35B-A3B-4bit",
+      "load_s": 5.868542541982606,
+      "mx_active_before_gb": 1.032e-06,
+      "mx_active_after_gb": 20.402597096,
+      "mx_peak_during_load_gb": 20.402597096,
+      "vision_tower_gb": 0.893142496,
+      "rss_gb": 2.299691008,
+      "vm_delta": {
+        "pageouts": 100,
+        "pageins": 1229009,
+        "swapins": 108,
+        "swapouts": 0
+      },
+      "model_class": "Model",
+      "language_model_class": "LanguageModel",
+      "cache_kinds": {
+        "ArraysCache": 30,
+        "KVCache": 10
+      },
+      "image_token_index": 248056,
+      "max_recommended_working_set_gb": 40.200896512,
+      "watchdog": {
+        "swapouts_delta": 0,
+        "available_min_gb": 9.836888064
+      }
+    }
+  }
+}

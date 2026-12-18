@@ -1,0 +1,80 @@
+{
+  "stamp": {
+    "timestamp": "20261209T002105+0800",
+    "macos": "ProductName: macOS ProductVersion: 27.0.1 BuildVersion: 26A434",
+    "machine": "arm64",
+    "python": "3.12.10",
+    "packages": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2",
+      "mlx-audio": "0.6.10",
+      "parakeet-mlx": "0.8.0",
+      "kokoro-onnx": "0.6.1",
+      "onnxruntime": "1.32.0",
+      "silero-vad": "5.1.2",
+      "huggingface-hub": "2.6.0",
+      "numpy": "2.5.5",
+      "psycopg": "3.3.10",
+      "soxr": "1.2.0"
+    },
+    "pmset_ps_source": "Now drawing from 'AC Power'",
+    "pmset_custom_ac_block": " Sleep On Power Button 1\n powermode            2\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         30\n womp                 0\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10"
+  },
+  "models": {
+    "parakeet": {
+      "repo_id": "mlx-community/parakeet-tdt-0.6b-v2",
+      "revision": "8ae155301e23d820d82aa60d24817c900e69e487",
+      "size_gb": 2.472,
+      "loaded": "ParakeetTDT",
+      "ok": true,
+      "load_s": 0.1
+    },
+    "kokoro-mlx": {
+      "repo_id": "mlx-community/Kokoro-82M-bf16",
+      "revision": "a71e4d38b236d968966a2002c4c895dbd12b1c3c",
+      "size_gb": 0.389,
+      "loaded": "synth 36600 samples",
+      "ok": true,
+      "load_s": 2.12
+    },
+    "kokoro-onnx": {
+      "repo_id": "fastrtc/kokoro-onnx",
+      "revision": "8d07950c9b6c87ce6809e9bba7bd494336217c2a",
+      "size_gb": 0.354,
+      "loaded": "synth 22528 samples @ 24000 Hz",
+      "ok": true,
+      "load_s": 0.61
+    },
+    "silero": {
+      "repo_id": "pip:silero-vad",
+      "loaded": "silero_vad.onnx (bundled in pip package)",
+      "ok": true,
+      "load_s": 0.05
+    },
+    "qwen36": {
+      "repo_id": "mlx-community/Qwen3.6-35B-A3B-4bit",
+      "revision": "38740b847e4cb78f352aba30aa41c76e08e6eb46",
+      "size_gb": 20.429,
+      "loaded": "Model; generated 4 tokens",
+      "ok": true,
+      "load_s": 5.89
+    },
+    "gpt-oss": {
+      "repo_id": "mlx-community/gpt-oss-20b-MXFP4-Q4",
+      "revision": "f356f2747216d7e98fee755df25987459fc19089",
+      "size_gb": 11.207,
+      "loaded": "Model; generated 4 tokens",
+      "ok": true,
+      "load_s": 12.53
+    },
+    "qwen4": {
+      "repo_id": "mlx-community/Qwen4-35B-A3B-4bit-text",
+      "revision": "a273992c21ffb7ce7fdfd67c360a6497d5bb364f",
+      "size_gb": 31.286,
+      "ok": false,
+      "error": "ValueError: Model type qwen4_moe not supported.",
+      "load_s": 0.01
+    }
+  },
+  "disk_free_gb": 295.8
+}

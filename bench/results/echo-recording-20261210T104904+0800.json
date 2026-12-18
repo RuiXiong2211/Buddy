@@ -1,0 +1,20 @@
+{
+  "sample_rate": 48000,
+  "playback_offset_ms": 521.3333333333334,
+  "playback_duration_ms": 651800,
+  "recorded_seconds": 654.2506666666667,
+  "output_latency_s": 0.038,
+  "base_latency_s": 0.005333333333333333,
+  "constraints": {
+    "echoCancellation": true,
+    "noiseSuppression": true,
+    "autoGainControl": true,
+    "channelCount": 1
+  },
+  "track_settings": {
+    "echoCancellation": true,
+    "noiseSuppression": true,
+    "autoGainControl": true
+  },
+  "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+}

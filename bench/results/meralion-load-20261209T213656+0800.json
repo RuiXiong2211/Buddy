@@ -1,0 +1,76 @@
+{
+  "stamp": {
+    "timestamp": "20261209T213656+0800",
+    "macos": "ProductName: macOS ProductVersion: 27.0.1 BuildVersion: 26A434",
+    "machine": "arm64",
+    "python": "3.12.10",
+    "packages": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2",
+      "mlx-audio": "0.6.10",
+      "parakeet-mlx": "0.8.0",
+      "kokoro-onnx": "0.6.1",
+      "onnxruntime": "1.32.0",
+      "silero-vad": "5.1.2",
+      "huggingface-hub": "2.6.0",
+      "numpy": "2.5.5",
+      "psycopg": "3.3.10",
+      "soxr": "1.2.0"
+    },
+    "pmset_ps_source": "Now drawing from 'AC Power'",
+    "pmset_custom_ac_block": " Sleep On Power Button 1\n powermode            2\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         30\n womp                 0\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10"
+  },
+  "task": "load",
+  "engine": "MERaLiON-3-3B-ASR",
+  "revision": "9f226d738dee62c60a2f43b0ab7b9a2585a132c3",
+  "device": "mps",
+  "dtype": "bfloat16",
+  "load": {
+    "load_s": 2.244119375012815,
+    "rss_peak_gb_after_load": 3.984572416,
+    "mps_driver_allocated_gb": 6.658916352,
+    "mps_current_allocated_gb": 6.614055936
+  },
+  "peak_mps_driver_gb_3min_run": 7.896154112,
+  "peak_rss_gb_3min_run": 3.984572416,
+  "venv": {
+    "path": "/Users/ruixionglim/Desktop/Projects/voice-agent/bench/envs/meralion",
+    "disk_kb_du": 536880,
+    "packages": {
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "filelock": "4.4.1",
+      "fsspec": "2026.9.0",
+      "hf-xet": "1.8.2",
+      "huggingface-hub": "0.36.2",
+      "idna": "3.21",
+      "jinja2": "3.1.6",
+      "markupsafe": "3.0.4",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pyyaml": "6.0.4",
+      "regex": "2026.12.8",
+      "requests": "2.34.2",
+      "safetensors": "0.8.0",
+      "setuptools": "84.2.1",
+      "sympy": "1.14.0",
+      "tokenizers": "0.21.4",
+      "torch": "2.7.1",
+      "tqdm": "4.70.1",
+      "transformers": "4.50.1",
+      "typing-extensions": "4.16.0",
+      "urllib3": "2.8.0"
+    }
+  },
+  "venv_note": "du -sk of the venv directory; uv installs may hardlink or clone from its cache, so physical extra disk can differ from this apparent size",
+  "watchdog": {
+    "swapouts_delta_pages": 0,
+    "swapouts_delta_gb": 0.0,
+    "swapout_abort_pages": 65536,
+    "page_size": 16384,
+    "available_min_gb": 17.06336256,
+    "available_abort_gb": 4.0
+  }
+}

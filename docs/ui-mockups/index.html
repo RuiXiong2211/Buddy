@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buddy UI mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="mock.css">
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  a.screen { text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 8px; }
+  a.screen:hover { border-color: var(--accent); }
+  a.screen h3 { color: var(--accent); }
+  .states { display: flex; gap: 6px; flex-wrap: wrap; }
+  ul.plain { margin: 0; padding-left: 20px; color: var(--fg-dim); }
+  ul.plain li { margin-bottom: 4px; }
+</style>
+</head>
+<body data-page="index.html">
+<div id="topbar"></div>
+<main class="wrap stack" style="gap:24px">
+  <div>
+    <h1>Buddy UI mockups</h1>
+    <p class="dim" style="margin-top:8px;max-width:62ch">Four screens for the browser client, built from the behaviour in the design doc. They use made-up sample data and no backend, so nothing here talks to a model or records audio. Use the dashed bar at the top of each screen to switch states.</p>
+  </div>
+
+  <section class="grid" aria-label="Screens">
+    <a class="card screen" href="home.html">
+      <span class="eyebrow">1</span><h3>Start</h3>
+      <p class="dim">Pick a mode and a topic (type your own or have the local model write one, never one you have done), run the startup checks, choose the microphone, then search or resume past sessions.</p>
+      <div class="states"><span class="tag">Ready</span><span class="tag">Low Power Mode</span><span class="tag">Database down</span><span class="tag">Topic</span><span class="tag">Generate</span><span class="tag">Repeat blocked</span><span class="tag">Search</span></div>
+    </a>
+    <a class="card screen" href="live-system-design.html">
+      <span class="eyebrow">2</span><h3>Live session, system design</h3>
+      <p class="dim">Conversation with live partials, an interrupted reply, pause and resume, reconnecting, and the "open in another tab" stop.</p>
+      <div class="states"><span class="tag">Listening</span><span class="tag">Thinking</span><span class="tag">Speaking</span><span class="tag">Paused</span><span class="tag">Reconnecting</span><span class="tag">Other tab</span></div>
+    </a>
+    <a class="card screen" href="live-toastmasters.html">
+      <span class="eyebrow">3</span><h3>Live session, Toastmasters</h3>
+      <p class="dim">The timing light and bar for the 5 to 7 minute and Table Topics presets, then Finish speech, evaluating, and the spoken evaluation.</p>
+      <div class="states"><span class="tag">Under time</span><span class="tag">Green</span><span class="tag">Yellow</span><span class="tag">Red</span><span class="tag">Overtime</span><span class="tag">Evaluating</span></div>
+    </a>
+    <a class="card screen" href="review.html">
+      <span class="eyebrow">4</span><h3>Review</h3>
+      <p class="dim">Sessions listed separately for system design and Toastmasters. Click one to open its transcript with playback and search, then its scorecard or delivery report, notes and diagram, and image review.</p>
+      <div class="states"><span class="tag">Session list</span><span class="tag">Transcript</span><span class="tag">Scorecard</span><span class="tag">Delivery report</span><span class="tag">Diagram</span><span class="tag">Image</span></div>
+    </a>
+  </section>
+
+  <div class="cols">
+    <section class="card stack">
+      <h2>What the design decided for the screens</h2>
+      <ul class="plain">
+        <li>Live partials show in grey from the fast recognizer. The accurate final text replaces them without animation, and the two can differ.</li>
+        <li>An interrupted agent reply keeps only what you heard. Review playback of that turn stops where you stopped it.</li>
+        <li>Timing signals are visual by default. Chimes are opt-in because speakers would be recorded.</li>
+        <li>Toastmasters captions are hidden by default so the speaker does not watch their own words.</li>
+        <li>Banners, not dialogs, for Low Power Mode, a lost connection, and a dead database.</li>
+        <li>Image questions happen after the session, not during it, and Buddy is unavailable while the image is reviewed.</li>
+      </ul>
+    </section>
+    <section class="card stack">
+      <h2>Not designed yet</h2>
+      <ul class="plain">
+        <li>Resuming a long session. The agent needs about 4 to 8 seconds to catch up, so Resume needs a loading state.</li>
+        <li>The question-and-answer turn after the spoken evaluation.</li>
+        <li>Settings, microphone permission denied, and disk full.</li>
+        <li>Aligning live word timings with the final text, so a filler can be highlighted at its exact moment in the player.</li>
+        <li>Government Q&amp;A with citations. It is out of the first version.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="card flat stack">
+    <h3>What is real and what is sample</h3>
+    <p class="dim">Real: the state names, the timer thresholds (5:00, 6:00, 7:00, overtime at 7:30), the banner wording and the command, the 200 ms and 100 ms interrupt settings, and the image size limit. Sample: every transcript, number, file size and date, and the Table Topics times (the design only says 1 to 2 minutes). The reply latency is not shown anywhere because it has not been measured on the final speech recognizers.</p>
+  </section>
+</main>
+<script src="mock.js"></script>
+</body>
+</html>

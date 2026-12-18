@@ -1,0 +1,111 @@
+{
+  "stamp": {
+    "timestamp": "20261209T213529+0800",
+    "macos": "ProductName: macOS ProductVersion: 27.0.1 BuildVersion: 26A434",
+    "machine": "arm64",
+    "python": "3.12.10",
+    "packages": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2",
+      "mlx-audio": "0.6.10",
+      "parakeet-mlx": "0.8.0",
+      "kokoro-onnx": "0.6.1",
+      "onnxruntime": "1.32.0",
+      "silero-vad": "5.1.2",
+      "huggingface-hub": "2.6.0",
+      "numpy": "2.5.5",
+      "psycopg": "3.3.10",
+      "soxr": "1.2.0"
+    },
+    "pmset_ps_source": "Now drawing from 'AC Power'",
+    "pmset_custom_ac_block": " Sleep On Power Button 1\n powermode            2\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         30\n womp                 0\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10"
+  },
+  "task": "chunking",
+  "audio": "3min",
+  "audio_s": 180.0,
+  "vad_wall_s": 0.8224672079086304,
+  "vad_x_real_time": 218.85371023813096,
+  "rule": {
+    "max_chunk_s": 30.0,
+    "min_tail_s": 10.0,
+    "speech_threshold": 0.5,
+    "pause_tiers_s": [
+      0.3,
+      0.1
+    ],
+    "min_cut_from_start_s": 5.0,
+    "overlap": "none",
+    "tail_over_30s_rule": "re-split previous chunk plus tail at the pause nearest their midpoint, so no chunk exceeds 30 s"
+  },
+  "chunk_count": 8,
+  "cuts_by_kind": {
+    "quietest_window": 2,
+    "pause_0.1s": 4,
+    "pause_0.3s": 1
+  },
+  "length_s": {
+    "n": 8,
+    "mean": 22.5,
+    "p50": 22.863999999999997,
+    "p95": 28.7784,
+    "p99": 28.96208,
+    "max": 29.008,
+    "min": 14.22399999999999,
+    "histogram_5s": {
+      "10-15s": 1,
+      "15-20s": 2,
+      "20-25s": 2,
+      "25-30s": 3
+    }
+  },
+  "chunks": [
+    {
+      "idx": 0,
+      "start_s": 0.0,
+      "end_s": 29.008,
+      "voiced_s": 28.192
+    },
+    {
+      "idx": 1,
+      "start_s": 29.008,
+      "end_s": 48.432,
+      "voiced_s": 18.912
+    },
+    {
+      "idx": 2,
+      "start_s": 48.432,
+      "end_s": 76.784,
+      "voiced_s": 27.84
+    },
+    {
+      "idx": 3,
+      "start_s": 76.784,
+      "end_s": 98.88,
+      "voiced_s": 21.632
+    },
+    {
+      "idx": 4,
+      "start_s": 98.88,
+      "end_s": 122.512,
+      "voiced_s": 23.104
+    },
+    {
+      "idx": 5,
+      "start_s": 122.512,
+      "end_s": 148.864,
+      "voiced_s": 25.344
+    },
+    {
+      "idx": 6,
+      "start_s": 148.864,
+      "end_s": 163.088,
+      "voiced_s": 13.632
+    },
+    {
+      "idx": 7,
+      "start_s": 163.088,
+      "end_s": 180.0,
+      "voiced_s": 16.64
+    }
+  ]
+}

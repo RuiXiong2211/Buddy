@@ -1,0 +1,357 @@
+{
+  "stamp": {
+    "timestamp": "20261209T220403+0800",
+    "macos": "ProductName: macOS ProductVersion: 27.0.1 BuildVersion: 26A434",
+    "machine": "arm64",
+    "python": "3.12.10",
+    "packages": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2",
+      "mlx-audio": "0.6.10",
+      "parakeet-mlx": "0.8.0",
+      "kokoro-onnx": "0.6.1",
+      "onnxruntime": "1.32.0",
+      "silero-vad": "5.1.2",
+      "huggingface-hub": "2.6.0",
+      "numpy": "2.5.5",
+      "psycopg": "3.3.10",
+      "soxr": "1.2.0"
+    },
+    "pmset_ps_source": "Now drawing from 'AC Power'",
+    "pmset_custom_ac_block": " Sleep On Power Button 1\n powermode            2\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         30\n womp                 0\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10"
+  },
+  "note": "same chunk boundaries for both inputs; agreement, not accuracy",
+  "opus_settings": "libopus voip 24k vbr mono, compression_level 10, 20 ms frames",
+  "chunks": 26,
+  "chunks_with_identical_normalized_text": 8,
+  "opus_hyp_vs_lossless_ref": {
+    "wer": 0.038308457711442784,
+    "ref_words": 2010,
+    "hyp_words": 1997,
+    "substitutions": 40,
+    "deletions": 25,
+    "insertions": 12,
+    "top_differing_spans": [
+      {
+        "reference": "uh",
+        "hypothesis": "(none)",
+        "count": 4
+      },
+      {
+        "reference": "riviere",
+        "hypothesis": "rivera",
+        "count": 4
+      },
+      {
+        "reference": "uh",
+        "hypothesis": "err",
+        "count": 2
+      },
+      {
+        "reference": "i",
+        "hypothesis": "(none)",
+        "count": 2
+      },
+      {
+        "reference": "no futures loading",
+        "hypothesis": "the fluctuations they were unloading",
+        "count": 1
+      },
+      {
+        "reference": "(none)",
+        "hypothesis": "but",
+        "count": 1
+      },
+      {
+        "reference": "wow",
+        "hypothesis": "oh",
+        "count": 1
+      },
+      {
+        "reference": "they",
+        "hypothesis": "(none)",
+        "count": 1
+      },
+      {
+        "reference": "to it",
+        "hypothesis": "in singapore",
+        "count": 1
+      },
+      {
+        "reference": "say",
+        "hypothesis": "(none)",
+        "count": 1
+      },
+      {
+        "reference": "(none)",
+        "hypothesis": "its",
+        "count": 1
+      },
+      {
+        "reference": "eh ya",
+        "hypothesis": "area",
+        "count": 1
+      },
+      {
+        "reference": "like",
+        "hypothesis": "(none)",
+        "count": 1
+      },
+      {
+        "reference": "in",
+        "hypothesis": "(none)",
+        "count": 1
+      },
+      {
+        "reference": "so uh",
+        "hypothesis": "okay so",
+        "count": 1
+      },
+      {
+        "reference": "somewhere",
+        "hypothesis": "someone",
+        "count": 1
+      },
+      {
+        "reference": "(none)",
+        "hypothesis": "right",
+        "count": 1
+      },
+      {
+        "reference": "and",
+        "hypothesis": "(none)",
+        "count": 1
+      },
+      {
+        "reference": "sejarah",
+        "hypothesis": "sejara",
+        "count": 1
+      },
+      {
+        "reference": "is",
+        "hypothesis": "its",
+        "count": 1
+      },
+      {
+        "reference": "ya whats the",
+        "hypothesis": "ah ya",
+        "count": 1
+      },
+      {
+        "reference": "use",
+        "hypothesis": "used",
+        "count": 1
+      },
+      {
+        "reference": "thirties",
+        "hypothesis": "thirty s",
+        "count": 1
+      },
+      {
+        "reference": "um i",
+        "hypothesis": "i dont",
+        "count": 1
+      },
+      {
+        "reference": "a",
+        "hypothesis": "(none)",
+        "count": 1
+      },
+      {
+        "reference": "the",
+        "hypothesis": "(none)",
+        "count": 1
+      },
+      {
+        "reference": "i see i see i see i see so",
+        "hypothesis": "(none)",
+        "count": 1
+      },
+      {
+        "reference": "ya",
+        "hypothesis": "yeah",
+        "count": 1
+      },
+      {
+        "reference": "samfu",
+        "hypothesis": "sam fu",
+        "count": 1
+      },
+      {
+        "reference": "ya",
+        "hypothesis": "yes",
+        "count": 1
+      }
+    ],
+    "digit_vs_word_differences": {
+      "total": 0,
+      "pairs": []
+    }
+  },
+  "lossless_hyp_vs_opus_ref": {
+    "wer": 0.0385578367551327,
+    "ref_words": 1997,
+    "hyp_words": 2010,
+    "substitutions": 40,
+    "deletions": 12,
+    "insertions": 25,
+    "top_differing_spans": [
+      {
+        "reference": "(none)",
+        "hypothesis": "uh",
+        "count": 4
+      },
+      {
+        "reference": "rivera",
+        "hypothesis": "riviere",
+        "count": 4
+      },
+      {
+        "reference": "err",
+        "hypothesis": "uh",
+        "count": 2
+      },
+      {
+        "reference": "(none)",
+        "hypothesis": "i",
+        "count": 2
+      },
+      {
+        "reference": "the fluctuations they were unloading",
+        "hypothesis": "no futures loading",
+        "count": 1
+      },
+      {
+        "reference": "but",
+        "hypothesis": "(none)",
+        "count": 1
+      },
+      {
+        "reference": "oh",
+        "hypothesis": "wow",
+        "count": 1
+      },
+      {
+        "reference": "(none)",
+        "hypothesis": "they",
+        "count": 1
+      },
+      {
+        "reference": "in singapore",
+        "hypothesis": "to it",
+        "count": 1
+      },
+      {
+        "reference": "(none)",
+        "hypothesis": "say",
+        "count": 1
+      },
+      {
+        "reference": "its",
+        "hypothesis": "(none)",
+        "count": 1
+      },
+      {
+        "reference": "area",
+        "hypothesis": "eh ya",
+        "count": 1
+      },
+      {
+        "reference": "(none)",
+        "hypothesis": "like",
+        "count": 1
+      },
+      {
+        "reference": "(none)",
+        "hypothesis": "in",
+        "count": 1
+      },
+      {
+        "reference": "okay so",
+        "hypothesis": "so uh",
+        "count": 1
+      },
+      {
+        "reference": "someone",
+        "hypothesis": "somewhere",
+        "count": 1
+      },
+      {
+        "reference": "right",
+        "hypothesis": "(none)",
+        "count": 1
+      },
+      {
+        "reference": "(none)",
+        "hypothesis": "and",
+        "count": 1
+      },
+      {
+        "reference": "sejara",
+        "hypothesis": "sejarah",
+        "count": 1
+      },
+      {
+        "reference": "its",
+        "hypothesis": "is",
+        "count": 1
+      },
+      {
+        "reference": "ah ya",
+        "hypothesis": "ya whats the",
+        "count": 1
+      },
+      {
+        "reference": "used",
+        "hypothesis": "use",
+        "count": 1
+      },
+      {
+        "reference": "thirty s",
+        "hypothesis": "thirties",
+        "count": 1
+      },
+      {
+        "reference": "i dont",
+        "hypothesis": "um i",
+        "count": 1
+      },
+      {
+        "reference": "(none)",
+        "hypothesis": "a",
+        "count": 1
+      },
+      {
+        "reference": "(none)",
+        "hypothesis": "the",
+        "count": 1
+      },
+      {
+        "reference": "(none)",
+        "hypothesis": "i see i see i see i see so",
+        "count": 1
+      },
+      {
+        "reference": "yeah",
+        "hypothesis": "ya",
+        "count": 1
+      },
+      {
+        "reference": "sam fu",
+        "hypothesis": "samfu",
+        "count": 1
+      },
+      {
+        "reference": "yes",
+        "hypothesis": "ya",
+        "count": 1
+      }
+    ],
+    "digit_vs_word_differences": {
+      "total": 0,
+      "pairs": []
+    }
+  },
+  "x_real_time_lossless": 2.7365687705310107,
+  "x_real_time_opus": 2.4835934793496226
+}

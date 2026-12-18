@@ -1,0 +1,95 @@
+{
+  "stamp": {
+    "timestamp": "20261209T010357+0800",
+    "macos": "ProductName: macOS ProductVersion: 27.0.1 BuildVersion: 26A434",
+    "machine": "arm64",
+    "python": "3.12.10",
+    "packages": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2",
+      "mlx-audio": "0.6.10",
+      "parakeet-mlx": "0.8.0",
+      "kokoro-onnx": "0.6.1",
+      "onnxruntime": "1.32.0",
+      "silero-vad": "5.1.2",
+      "huggingface-hub": "2.6.0",
+      "numpy": "2.5.5",
+      "psycopg": "3.3.10",
+      "soxr": "1.2.0"
+    },
+    "pmset_ps_source": "Now drawing from 'AC Power'",
+    "pmset_custom_ac_block": " Sleep On Power Button 1\n powermode            2\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         30\n womp                 0\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10"
+  },
+  "model": "mlx-community/Qwen3.6-35B-A3B-4bit",
+  "load_s": 2.705100125167519,
+  "format_matches_template": {
+    "off": true,
+    "low": true,
+    "high": true
+  },
+  "ttft": {
+    "by_suffix_tokens": {
+      "14": {
+        "ttft_ms": [
+          333.4967920091003,
+          64.6475839894265,
+          64.65012510307133,
+          64.1501669306308,
+          64.28424990735948
+        ],
+        "median_ms": 64.6475839894265
+      },
+      "29": {
+        "ttft_ms": [
+          78.42483301647007,
+          78.86995817534626,
+          78.19808297790587,
+          78.26774986460805,
+          78.32791702821851
+        ],
+        "median_ms": 78.32791702821851
+      },
+      "54": {
+        "ttft_ms": [
+          114.26662490703166,
+          114.30358304642141,
+          114.04054192826152,
+          115.15016690827906,
+          116.13129102624953
+        ],
+        "median_ms": 114.30358304642141
+      },
+      "104": {
+        "ttft_ms": [
+          180.79262506216764,
+          179.90670795552433,
+          179.34204102493823,
+          179.79604192078114,
+          180.38070807233453
+        ],
+        "median_ms": 179.90670795552433
+      },
+      "204": {
+        "ttft_ms": [
+          180.66454189829528,
+          176.45791708491743,
+          175.813167123124,
+          175.52912491373718,
+          176.20891681872308
+        ],
+        "median_ms": 176.20891681872308
+      },
+      "404": {
+        "ttft_ms": [
+          271.778125083074,
+          268.16216693259776,
+          267.27312500588596,
+          265.92920790426433,
+          266.48066681809723
+        ],
+        "median_ms": 267.27312500588596
+      }
+    },
+    "spike_wall_s": 12.960810791933909
+  }
+}

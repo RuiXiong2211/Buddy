@@ -1,0 +1,109 @@
+{
+  "stamp": {
+    "timestamp": "20261210T105331+0800",
+    "macos": "ProductName: macOS ProductVersion: 27.0.1 BuildVersion: 26A434",
+    "machine": "arm64",
+    "python": "3.12.10",
+    "packages": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2",
+      "mlx-audio": "0.6.10",
+      "parakeet-mlx": "0.8.0",
+      "kokoro-onnx": "0.6.1",
+      "onnxruntime": "1.32.0",
+      "silero-vad": "5.1.2",
+      "huggingface-hub": "2.6.0",
+      "numpy": "2.5.5",
+      "psycopg": "3.3.10",
+      "soxr": "1.2.0"
+    },
+    "pmset_ps_source": "Now drawing from 'AC Power'",
+    "pmset_custom_ac_block": " Sleep On Power Button 1\n powermode            2\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         30\n womp                 0\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10"
+  },
+  "recording": "bench/results/echo-recording-20261210T104904+0800.wav",
+  "meta": {
+    "sample_rate": 48000,
+    "playback_offset_ms": 521.3333333333334,
+    "playback_duration_ms": 651800,
+    "recorded_seconds": 654.2506666666667,
+    "output_latency_s": 0.038,
+    "base_latency_s": 0.005333333333333333,
+    "constraints": {
+      "echoCancellation": true,
+      "noiseSuppression": true,
+      "autoGainControl": true,
+      "channelCount": 1
+    },
+    "track_settings": {
+      "echoCancellation": true,
+      "noiseSuppression": true,
+      "autoGainControl": true
+    },
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+  },
+  "recording_seconds": 654.272,
+  "covers_playback": true,
+  "playing_frames": 20370,
+  "voiced_runs_during_playback": {
+    "ge_200ms": 0,
+    "ge_100ms": 0
+  },
+  "voiced_runs_outside_playback": {
+    "ge_200ms": 0,
+    "ge_100ms": 0
+  },
+  "rules": [
+    {
+      "rule": "none",
+      "false_barge_ins": 0,
+      "first_false_ms": [],
+      "blocked_fraction": 0.0
+    },
+    {
+      "rule": "C",
+      "false_barge_ins": 0,
+      "first_false_ms": [],
+      "blocked_fraction": 0.0
+    },
+    {
+      "rule": "A@0.6",
+      "false_barge_ins": 0,
+      "first_false_ms": [],
+      "blocked_fraction": 0.0
+    },
+    {
+      "rule": "A@0.7",
+      "false_barge_ins": 0,
+      "first_false_ms": [],
+      "blocked_fraction": 0.0
+    },
+    {
+      "rule": "A@0.8",
+      "false_barge_ins": 0,
+      "first_false_ms": [],
+      "blocked_fraction": 0.0
+    },
+    {
+      "rule": "A@0.9",
+      "false_barge_ins": 0,
+      "first_false_ms": [],
+      "blocked_fraction": 0.0
+    },
+    {
+      "rule": "A+C@0.8",
+      "false_barge_ins": 0,
+      "first_false_ms": [],
+      "blocked_fraction": 0.0
+    },
+    {
+      "rule": "B",
+      "false_barge_ins": 0,
+      "first_false_ms": [],
+      "blocked_fraction": 0.9011782032400589
+    }
+  ],
+  "recommendation": {
+    "rule": "C",
+    "reason": "first rule in preference order with zero false barge-ins"
+  }
+}

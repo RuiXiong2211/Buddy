@@ -1,0 +1,168 @@
+{
+  "stamp": {
+    "timestamp": "20261209T010934+0800",
+    "macos": "ProductName: macOS ProductVersion: 27.0.1 BuildVersion: 26A434",
+    "machine": "arm64",
+    "python": "3.12.10",
+    "packages": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2",
+      "mlx-audio": "0.6.10",
+      "parakeet-mlx": "0.8.0",
+      "kokoro-onnx": "0.6.1",
+      "onnxruntime": "1.32.0",
+      "silero-vad": "5.1.2",
+      "huggingface-hub": "2.6.0",
+      "numpy": "2.5.5",
+      "psycopg": "3.3.10",
+      "soxr": "1.2.0"
+    },
+    "pmset_ps_source": "Now drawing from 'AC Power'",
+    "pmset_custom_ac_block": " Sleep On Power Button 1\n powermode            2\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         30\n womp                 0\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10"
+  },
+  "model": "mlx-community/Qwen3.6-35B-A3B-4bit",
+  "iogpu_wired_limit_mb": "0",
+  "hw_memsize_gb": 51.539607552,
+  "metal_device_info": {
+    "device_name": "Apple M5 Pro",
+    "max_recommended_working_set_size": 40200896512,
+    "memory_size": 51539607552,
+    "architecture": "applegpu_g17s",
+    "max_buffer_length": 30150672384,
+    "resource_limit": 499000
+  },
+  "max_recommended_working_set_gb": 40.200896512,
+  "top_consumers_baseline": [
+    {
+      "name": "Google Chrome Helper (Aperitif Renderer)",
+      "rss_gb": 2.491564032
+    },
+    {
+      "name": "com.apple.Virtualization.VirtualMachine",
+      "rss_gb": 1.713618944
+    },
+    {
+      "name": "pycharm",
+      "rss_gb": 0.688750592
+    },
+    {
+      "name": "node",
+      "rss_gb": 0.6121390080000001
+    },
+    {
+      "name": "2.1.333",
+      "rss_gb": 0.571686912
+    },
+    {
+      "name": "2.1.339",
+      "rss_gb": 0.472940544
+    },
+    {
+      "name": "2.1.335",
+      "rss_gb": 0.347717632
+    },
+    {
+      "name": "Google Chrome",
+      "rss_gb": 0.267042816
+    },
+    {
+      "name": "2.1.334",
+      "rss_gb": 0.25632768
+    },
+    {
+      "name": "Code Helper (Plugin)",
+      "rss_gb": 0.221855744
+    },
+    {
+      "name": "Code Helper",
+      "rss_gb": 0.20620902400000002
+    },
+    {
+      "name": "Code Helper (Renderer)",
+      "rss_gb": 0.201736192
+    }
+  ],
+  "design_gb": {
+    "combined_worst_case": 41.1,
+    "combined_with_whisper": 43.1,
+    "gpu_worst_case": 28.0
+  },
+  "system_used_baseline_gb": 17.116987392,
+  "system_used_after_load_gb": 36.253548544,
+  "sampler_load_and_run": {
+    "system_used_peak_gb": 44.96285696,
+    "system_wired_peak_gb": 26.517110784,
+    "system_available_min_gb": 6.576750592,
+    "process_rss_peak_gb": 15.184150528
+  },
+  "sampler_run_only": {
+    "system_used_peak_gb": 44.96285696,
+    "system_wired_peak_gb": 26.517110784,
+    "system_available_min_gb": 6.576750592,
+    "process_rss_peak_gb": 12.248039424
+  },
+  "mx_peak_total_gb": 22.17719716,
+  "mx_active_loaded_gb": 21.114331028,
+  "postgres_rss_gb": 0.012386304,
+  "vm_delta": {
+    "pageouts": 19,
+    "pageins": 1287770,
+    "swapins": 304,
+    "swapouts": 0
+  },
+  "swap_used_mb": {
+    "before": 12961.5,
+    "after": 12961.5
+  },
+  "top_consumers_at_end": [
+    {
+      "name": "python3.12",
+      "rss_gb": 9.9876864
+    },
+    {
+      "name": "Google Chrome Helper (Aperitif Renderer)",
+      "rss_gb": 2.1495971840000005
+    },
+    {
+      "name": "com.apple.Virtualization.VirtualMachine",
+      "rss_gb": 1.539424256
+    },
+    {
+      "name": "2.1.339",
+      "rss_gb": 0.43073536
+    },
+    {
+      "name": "node",
+      "rss_gb": 0.3705569279999999
+    },
+    {
+      "name": "2.1.333",
+      "rss_gb": 0.35487744
+    },
+    {
+      "name": "Google Chrome",
+      "rss_gb": 0.28475392
+    },
+    {
+      "name": "pycharm",
+      "rss_gb": 0.268353536
+    },
+    {
+      "name": "2.1.335",
+      "rss_gb": 0.265535488
+    },
+    {
+      "name": "2.1.334",
+      "rss_gb": 0.240959488
+    },
+    {
+      "name": "2.1.329",
+      "rss_gb": 0.178683904
+    },
+    {
+      "name": "Google Chrome Helper (Aperitif)",
+      "rss_gb": 0.17293312000000002
+    }
+  ],
+  "system_used_delta_peak_gb": 27.845869568000005
+}

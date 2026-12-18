@@ -1,0 +1,171 @@
+{
+  "stamp": {
+    "timestamp": "20261209T004354+0800",
+    "macos": "ProductName: macOS ProductVersion: 27.0.1 BuildVersion: 26A434",
+    "machine": "arm64",
+    "python": "3.12.10",
+    "packages": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2",
+      "mlx-audio": "0.6.10",
+      "parakeet-mlx": "0.8.0",
+      "kokoro-onnx": "0.6.1",
+      "onnxruntime": "1.32.0",
+      "silero-vad": "5.1.2",
+      "huggingface-hub": "2.6.0",
+      "numpy": "2.5.5",
+      "psycopg": "3.3.10",
+      "soxr": "1.2.0"
+    },
+    "pmset_ps_source": "Now drawing from 'AC Power'",
+    "pmset_custom_ac_block": " Sleep On Power Button 1\n powermode            2\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         30\n womp                 0\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10"
+  },
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q4",
+  "system": "You are a Staff Systems Engineer conducting a live voice system design interview. Respond in 1 to 3 concise spoken sentences (no markdown, no bullet lists). Acknowledge the candidate's point briefly, then ask one focused follow-up probing requirements, capacity estimates, data model, scaling bottlenecks, or tradeoffs.",
+  "rows": [
+    {
+      "variant": "final_only",
+      "turn": "I would start with a load balancer and a few stateless app servers behind it.",
+      "think_tokens": 0,
+      "first_content_ms": 122.75558291003108,
+      "text": "Sure, that makes sense.  What particular load\u2011of\u2011treat\u2011?  \nWe need to respond in 1-3 concise spoken sentences, no markdown or bullet lists. The user: \"I would start with a load balancer and a few stateless app servers behind it.\" We need to respond acknowledging and ask a follow-up question",
+      "leak": true
+    },
+    {
+      "variant": "final_only",
+      "turn": "For the database I would use Postgres with read replicas for the heavy read traffic.",
+      "think_tokens": 0,
+      "first_content_ms": 118.42108308337629,
+      "text": "Sounds good\u2014PostgreSQL with read replicas can handle high read load.  \nWhat write\u2011throughput do you expect, and how many replicas would you need to keep latency under target thresholds?<|return|>",
+      "leak": true
+    },
+    {
+      "variant": "final_only",
+      "turn": "We expect about ten thousand writes per second at peak, mostly small rows.",
+      "think_tokens": 0,
+      "first_content_ms": 111.32762511260808,
+      "text": "Got it\u2014so you\u2019re targeting ~10k writes/second.  \nCould you outline what a \u201csmall row\u201d looks like in terms of size and fields, and whether you need durability guarantees (e.g., synchronous vs asynchronous logging)?<|return|>",
+      "leak": true
+    },
+    {
+      "variant": "final_only",
+      "turn": "I would shard by user id so each user's data lives on one node.",
+      "think_tokens": 0,
+      "first_content_ms": 111.30300001241267,
+      "text": "Understood\u2014sharding by user ID keeps each user\u2019s data co\u2011located.  \nHow many concurrent users do you expect per node, and what read/write latency targets must each shard satisfy?<|return|>",
+      "leak": true
+    },
+    {
+      "variant": "final_only",
+      "turn": "To handle failures, I would add a queue between the API and the writers.",
+      "think_tokens": 0,
+      "first_content_ms": 114.63804193772376,
+      "text": "Sure, adding a queue can help decouple. What specific type of queue and implementation you plan to use?<|return|>",
+      "leak": true
+    },
+    {
+      "variant": "final_only",
+      "turn": "I think eventual consistency is fine for the feed, but not for payments.",
+      "think_tokens": 0,
+      "first_content_ms": 111.13008414395154,
+      "text": "I understand the distinction. Could you explain how you\u2019d design the system to guarantee strong consistency for payment transactions while still allowing eventual consistency for the feed?<|return|>",
+      "leak": true
+    },
+    {
+      "variant": "empty_analysis",
+      "turn": "I would start with a load balancer and a few stateless app servers behind it.",
+      "think_tokens": 0,
+      "first_content_ms": 69.92070889100432,
+      "text": "That makes sense. What specific traffic patterns or request types do you anticipate\u2014latency\u2011sensitive API calls, batch jobs, or background data ingestion? That will shape the architecture for the load balancer and server pool.<|return|>",
+      "leak": true
+    },
+    {
+      "variant": "empty_analysis",
+      "turn": "For the database I would use Postgres with read replicas for the heavy read traffic.",
+      "think_tokens": 0,
+      "first_content_ms": 139.48670821264386,
+      "text": "Sounds reasonable. Which specific queries will hit those replicas most often, and how many concurrent reads do you expect for each?<|return|>",
+      "leak": true
+    },
+    {
+      "variant": "empty_analysis",
+      "turn": "We expect about ten thousand writes per second at peak, mostly small rows.",
+      "think_tokens": 0,
+      "first_content_ms": 132.39929219707847,
+      "text": "Got it\u2014so roughly 10k writes per second. What\u2019s the write size distribution? How many columns and how large are the values?<|end|><|start|>assistant<|channel|>commentary<|message|>We need to ask about size distribution, columns, etc.<|end|><|start|>assistant<|channel|>final<|message|>Sure\u2014what\u2019s the average row size and how many columns are you storing per",
+      "leak": true
+    },
+    {
+      "variant": "empty_analysis",
+      "turn": "I would shard by user id so each user's data lives on one node.",
+      "think_tokens": 0,
+      "first_content_ms": 132.81654193997383,
+      "text": "That could keep each user\u2019s data together, but you\u2019ll need to consider how you\u2019ll handle users who grow beyond a single node\u2019s capacity. How many users will a single node have to support, and what storage per user you anticipate?<|return|>",
+      "leak": true
+    },
+    {
+      "variant": "empty_analysis",
+      "turn": "To handle failures, I would add a queue between the API and the writers.",
+      "think_tokens": 0,
+      "first_content_ms": 135.99391700699925,
+      "text": "That makes sense to buffer requests. What size of queue do you anticipate, and how will you size the workers that consume the queue?<|return|>",
+      "leak": true
+    },
+    {
+      "variant": "empty_analysis",
+      "turn": "I think eventual consistency is fine for the feed, but not for payments.",
+      "think_tokens": 0,
+      "first_content_ms": 133.0350839998573,
+      "text": "I understand that eventual consistency may be acceptable for a feed but not for payments. How many concurrent transactions per second would you expect your system to handle during peak load?<|return|>",
+      "leak": true
+    },
+    {
+      "variant": "low_native",
+      "turn": "I would start with a load balancer and a few stateless app servers behind it.",
+      "think_tokens": 31,
+      "first_content_ms": 418.9942500088364,
+      "text": "Sounds good\u2014using a load balancer with stateless app servers is a solid foundation.  \nHow many concurrent requests do you expect the system to handle, and what maximum latency target do you aim for?<|return|>",
+      "leak": true
+    },
+    {
+      "variant": "low_native",
+      "turn": "For the database I would use Postgres with read replicas for the heavy read traffic.",
+      "think_tokens": 17,
+      "first_content_ms": 275.86116595193744,
+      "text": "Sounds good\u2014PostgreSQL with read replicas can handle high read load.  \nHow would you size those replicas and what metrics (latency, throughput, fail\u2011over) you\u2019ll track to ensure they meet the read\u2011traffic SLA?<|return|>",
+      "leak": true
+    },
+    {
+      "variant": "low_native",
+      "turn": "We expect about ten thousand writes per second at peak, mostly small rows.",
+      "think_tokens": 19,
+      "first_content_ms": 289.77683396078646,
+      "text": "Sounds like a high\u2011write throughput scenario. How many distinct tables or partitions will you be writing to, and what is the average size of each row you expect?<|return|>",
+      "leak": true
+    },
+    {
+      "variant": "low_native",
+      "turn": "I would shard by user id so each user's data lives on one node.",
+      "think_tokens": 36,
+      "first_content_ms": 458.6342500988394,
+      "text": "Sounds reasonable\u2014sharding by user id keeps a user\u2019s data collocated.  \nHow will you handle writes that span multiple users, and what consistency guarantees you\u2019ll provide across shards?<|return|>",
+      "leak": true
+    },
+    {
+      "variant": "low_native",
+      "turn": "To handle failures, I would add a queue between the API and the writers.",
+      "think_tokens": 32,
+      "first_content_ms": 424.376874929294,
+      "text": "Sounds reasonable\u2014how would you design the queue\u2019s durability and ordering guarantees to ensure no messages are lost or duplicated during transient outages?<|return|>",
+      "leak": true
+    },
+    {
+      "variant": "low_native",
+      "turn": "I think eventual consistency is fine for the feed, but not for payments.",
+      "think_tokens": 35,
+      "first_content_ms": 447.8853330947459,
+      "text": "Got it\u2014eventual consistency is fine for the feed, but not for payments.  \nCould you outline the exact consistency guarantees your payment service needs (e.g., serializable, ACID, or one\u2011way)?  \nHow would you handle concurrent updates to a single payment record in that model?<|return|>",
+      "leak": true
+    }
+  ]
+}

@@ -1,0 +1,438 @@
+{
+  "stamp": {
+    "timestamp": "20261209T141328+0800",
+    "macos": "ProductName: macOS ProductVersion: 27.0.1 BuildVersion: 26A434",
+    "machine": "arm64",
+    "python": "3.12.10",
+    "packages": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2",
+      "mlx-audio": "0.6.10",
+      "parakeet-mlx": "0.8.0",
+      "kokoro-onnx": "0.6.1",
+      "onnxruntime": "1.32.0",
+      "silero-vad": "5.1.2",
+      "huggingface-hub": "2.6.0",
+      "numpy": "2.5.5",
+      "psycopg": "3.3.10",
+      "soxr": "1.2.0"
+    },
+    "pmset_ps_source": "Now drawing from 'AC Power'",
+    "pmset_custom_ac_block": " Sleep On Power Button 1\n powermode            2\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         30\n womp                 0\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10"
+  },
+  "cases": [
+    {
+      "prefix_tokens": 8000,
+      "long_side": 1024,
+      "image_tokens": 576,
+      "transcript_prefill_s": {
+        "n": 2,
+        "mean": 3.6582787290681154,
+        "p50": 3.6582787290681154,
+        "p95": 3.6611364352284,
+        "p99": 3.6613904535537585,
+        "max": 3.661453958135098
+      },
+      "image_ttft_ms": {
+        "n": 2,
+        "mean": 615.8363120630383,
+        "p50": 615.8363120630383,
+        "p95": 617.1571933431551,
+        "p99": 617.2746050124988,
+        "max": 617.3039579298347
+      },
+      "prefill_peak_gb": 21.289568762,
+      "image_turn_peak_gb": 21.694963898,
+      "passed": [
+        true,
+        true
+      ],
+      "runs": [
+        {
+          "kind": "image",
+          "prefix_tokens": 8000,
+          "prefill_s": 3.6551035000011325,
+          "prefill_peak_gb": 21.289568762,
+          "cache_offset_before": 8000,
+          "image_tokens": 576,
+          "preprocess_ms": 12.588958023115993,
+          "turn_tokens": 607,
+          "ttft_ms": 614.368666196242,
+          "tokens": 4,
+          "stopped_by_eos": true,
+          "decode": {
+            "mean_tok_s": 87.30987359812461,
+            "p95_latency_ms": 11.728554381988943,
+            "tok_s_at_p95_latency": 85.2619996830691,
+            "min_tok_s": 85.16527237132262
+          },
+          "text": "Cache and Database",
+          "passed": true,
+          "cache_offset_after": 8611,
+          "rope_delta_after": -544,
+          "mx_peak_gb": 21.694963898,
+          "mx_active_gb_end": 20.441772404,
+          "system_available_min_gb": 8.751939584,
+          "system_used_peak_gb": 42.787667968,
+          "swapouts_delta": 0,
+          "vm_delta": {
+            "pageouts": 0,
+            "pageins": 3941,
+            "swapins": 12,
+            "swapouts": 0
+          },
+          "swap_used_mb_after": 11657.94,
+          "free_percentage_after": 38
+        },
+        {
+          "kind": "image",
+          "prefix_tokens": 8000,
+          "prefill_s": 3.661453958135098,
+          "prefill_peak_gb": 21.289568762,
+          "cache_offset_before": 8000,
+          "image_tokens": 576,
+          "preprocess_ms": 14.344791881740093,
+          "turn_tokens": 607,
+          "ttft_ms": 617.3039579298347,
+          "tokens": 15,
+          "stopped_by_eos": true,
+          "decode": {
+            "mean_tok_s": 87.76831052952558,
+            "p95_latency_ms": 11.9578086421825,
+            "tok_s_at_p95_latency": 83.62736266512819,
+            "min_tok_s": 83.58874568906494
+          },
+          "text": "The API Server sends requests to the **Cache** and **Database**.",
+          "passed": true,
+          "cache_offset_after": 8622,
+          "rope_delta_after": -544,
+          "mx_peak_gb": 21.694963898,
+          "mx_active_gb_end": 20.446358682,
+          "system_available_min_gb": 8.808251392,
+          "system_used_peak_gb": 42.73135616,
+          "swapouts_delta": 0,
+          "vm_delta": {
+            "pageouts": 2,
+            "pageins": 4121,
+            "swapins": 32,
+            "swapouts": 0
+          },
+          "swap_used_mb_after": 11657.94,
+          "free_percentage_after": 38
+        }
+      ]
+    },
+    {
+      "prefix_tokens": 8000,
+      "long_side": 1568,
+      "image_tokens": 1372,
+      "transcript_prefill_s": {
+        "n": 2,
+        "mean": 3.6323684580856934,
+        "p50": 3.6323684580856934,
+        "p95": 3.634178508387413,
+        "p99": 3.6343394017475656,
+        "max": 3.634379625087604
+      },
+      "image_ttft_ms": {
+        "n": 2,
+        "mean": 1344.7182294912636,
+        "p50": 1344.7182294912636,
+        "p95": 1348.7119609722868,
+        "p99": 1349.0669593261555,
+        "max": 1349.1557089146227
+      },
+      "prefill_peak_gb": 21.289568762,
+      "image_turn_peak_gb": 21.62349073,
+      "passed": [
+        true,
+        true
+      ],
+      "runs": [
+        {
+          "kind": "image",
+          "prefix_tokens": 8000,
+          "prefill_s": 3.634379625087604,
+          "prefill_peak_gb": 21.289568762,
+          "cache_offset_before": 8000,
+          "image_tokens": 1372,
+          "preprocess_ms": 26.235499884933233,
+          "turn_tokens": 1403,
+          "ttft_ms": 1349.1557089146227,
+          "tokens": 4,
+          "stopped_by_eos": true,
+          "decode": {
+            "mean_tok_s": 84.45678462543147,
+            "p95_latency_ms": 12.176028918474913,
+            "tok_s_at_p95_latency": 82.12858286519685,
+            "min_tok_s": 81.84589989985378
+          },
+          "text": "Cache and Database",
+          "passed": true,
+          "cache_offset_after": 9407,
+          "rope_delta_after": -1323,
+          "mx_peak_gb": 21.62349073,
+          "mx_active_gb_end": 20.438692378,
+          "system_available_min_gb": 8.794832896,
+          "system_used_peak_gb": 42.744774656,
+          "swapouts_delta": 0,
+          "vm_delta": {
+            "pageouts": 3,
+            "pageins": 6430,
+            "swapins": 28,
+            "swapouts": 0
+          },
+          "swap_used_mb_after": 11657.94,
+          "free_percentage_after": 39
+        },
+        {
+          "kind": "image",
+          "prefix_tokens": 8000,
+          "prefill_s": 3.630357291083783,
+          "prefill_peak_gb": 21.289568762,
+          "cache_offset_before": 8000,
+          "image_tokens": 1372,
+          "preprocess_ms": 25.794042041525245,
+          "turn_tokens": 1403,
+          "ttft_ms": 1340.2807500679046,
+          "tokens": 16,
+          "stopped_by_eos": true,
+          "decode": {
+            "mean_tok_s": 86.84894686246014,
+            "p95_latency_ms": 11.995245609432459,
+            "tok_s_at_p95_latency": 83.36636302083303,
+            "min_tok_s": 82.35451443657827
+          },
+          "text": "The API Server sends requests to the **Cache** and the **Database**.",
+          "passed": true,
+          "cache_offset_after": 9419,
+          "rope_delta_after": -1323,
+          "mx_peak_gb": 21.62349073,
+          "mx_active_gb_end": 20.44329504,
+          "system_available_min_gb": 9.015820288,
+          "system_used_peak_gb": 42.523787264,
+          "swapouts_delta": 0,
+          "vm_delta": {
+            "pageouts": 3,
+            "pageins": 3199,
+            "swapins": 24,
+            "swapouts": 0
+          },
+          "swap_used_mb_after": 11657.94,
+          "free_percentage_after": 39
+        }
+      ]
+    },
+    {
+      "prefix_tokens": 16000,
+      "long_side": 1024,
+      "image_tokens": 576,
+      "transcript_prefill_s": {
+        "n": 2,
+        "mean": 7.833025541622192,
+        "p50": 7.833025541622192,
+        "p95": 7.843348654592409,
+        "p99": 7.844266264634207,
+        "max": 7.844495667144656
+      },
+      "image_ttft_ms": {
+        "n": 2,
+        "mean": 1429.4005834963173,
+        "p50": 1429.4005834963173,
+        "p95": 1472.7684708777815,
+        "p99": 1476.6233942005783,
+        "max": 1477.5871250312775
+      },
+      "prefill_peak_gb": 21.474118138,
+      "image_turn_peak_gb": 21.857394874,
+      "passed": [
+        true,
+        true
+      ],
+      "runs": [
+        {
+          "kind": "image",
+          "prefix_tokens": 16000,
+          "prefill_s": 7.821555416099727,
+          "prefill_peak_gb": 21.474118138,
+          "cache_offset_before": 16000,
+          "image_tokens": 576,
+          "preprocess_ms": 14.103959081694484,
+          "turn_tokens": 607,
+          "ttft_ms": 1381.214041961357,
+          "tokens": 12,
+          "stopped_by_eos": true,
+          "decode": {
+            "mean_tok_s": 83.37599537172434,
+            "p95_latency_ms": 12.538061942905188,
+            "tok_s_at_p95_latency": 79.75714305398387,
+            "min_tok_s": 79.07821415986942
+          },
+          "text": "The API Server sends requests to the Cache and Database.",
+          "passed": true,
+          "cache_offset_after": 16619,
+          "rope_delta_after": -544,
+          "mx_peak_gb": 21.857394874,
+          "mx_active_gb_end": 20.453503514,
+          "system_available_min_gb": 5.705531392,
+          "system_used_peak_gb": 45.83407616,
+          "swapouts_delta": 0,
+          "vm_delta": {
+            "pageouts": 5,
+            "pageins": 18109,
+            "swapins": 496,
+            "swapouts": 0
+          },
+          "swap_used_mb_after": 11977.62,
+          "free_percentage_after": 32
+        },
+        {
+          "kind": "image",
+          "prefix_tokens": 16000,
+          "prefill_s": 7.844495667144656,
+          "prefill_peak_gb": 21.474118138,
+          "cache_offset_before": 16000,
+          "image_tokens": 576,
+          "preprocess_ms": 15.546875074505806,
+          "turn_tokens": 607,
+          "ttft_ms": 1477.5871250312775,
+          "tokens": 13,
+          "stopped_by_eos": true,
+          "decode": {
+            "mean_tok_s": 83.74678431713798,
+            "p95_latency_ms": 12.705154553987086,
+            "tok_s_at_p95_latency": 78.70821214734327,
+            "min_tok_s": 76.21103758222893
+          },
+          "text": "The API Server sends requests to the Cache and the Database.",
+          "passed": true,
+          "cache_offset_after": 16620,
+          "rope_delta_after": -544,
+          "mx_peak_gb": 21.857394874,
+          "mx_active_gb_end": 20.458106176,
+          "system_available_min_gb": 7.3596928,
+          "system_used_peak_gb": 44.179914752,
+          "swapouts_delta": 0,
+          "vm_delta": {
+            "pageouts": 5,
+            "pageins": 23136,
+            "swapins": 800,
+            "swapouts": 0
+          },
+          "swap_used_mb_after": 11969.62,
+          "free_percentage_after": 31
+        }
+      ]
+    },
+    {
+      "prefix_tokens": 16000,
+      "long_side": 1568,
+      "image_tokens": 1372,
+      "transcript_prefill_s": {
+        "n": 2,
+        "mean": 8.18986397900153,
+        "p50": 8.18986397900153,
+        "p95": 8.395697784994264,
+        "p99": 8.413994123304729,
+        "max": 8.418568207882345
+      },
+      "image_ttft_ms": {
+        "n": 2,
+        "mean": 2237.8968955017626,
+        "p50": 2237.8968955017626,
+        "p95": 2563.523251772858,
+        "p99": 2592.4678167747334,
+        "max": 2599.703958025202
+      },
+      "prefill_peak_gb": 21.474118138,
+      "image_turn_peak_gb": 21.785921706,
+      "passed": [
+        true,
+        true
+      ],
+      "runs": [
+        {
+          "kind": "image",
+          "prefix_tokens": 16000,
+          "prefill_s": 7.961159750120714,
+          "prefill_peak_gb": 21.474118138,
+          "cache_offset_before": 16000,
+          "image_tokens": 1372,
+          "preprocess_ms": 40.066624991595745,
+          "turn_tokens": 1403,
+          "ttft_ms": 1876.089832978323,
+          "tokens": 13,
+          "stopped_by_eos": true,
+          "decode": {
+            "mean_tok_s": 69.14546748673457,
+            "p95_latency_ms": 16.088579362258315,
+            "tok_s_at_p95_latency": 62.15589192081608,
+            "min_tok_s": 60.24051022403553
+          },
+          "text": "The API Server sends requests to the Cache and the Database.",
+          "passed": true,
+          "cache_offset_after": 17416,
+          "rope_delta_after": -1323,
+          "mx_peak_gb": 21.785921706,
+          "mx_active_gb_end": 20.416889748,
+          "system_available_min_gb": 7.102349312,
+          "system_used_peak_gb": 44.43725824,
+          "swapouts_delta": 0,
+          "vm_delta": {
+            "pageouts": 0,
+            "pageins": 15459,
+            "swapins": 347,
+            "swapouts": 0
+          },
+          "swap_used_mb_after": 11961.62,
+          "free_percentage_after": 34
+        },
+        {
+          "kind": "image",
+          "prefix_tokens": 16000,
+          "prefill_s": 8.418568207882345,
+          "prefill_peak_gb": 21.474118138,
+          "cache_offset_before": 16000,
+          "image_tokens": 1372,
+          "preprocess_ms": 36.79345780983567,
+          "turn_tokens": 1403,
+          "ttft_ms": 2599.703958025202,
+          "tokens": 12,
+          "stopped_by_eos": true,
+          "decode": {
+            "mean_tok_s": 78.48101175876107,
+            "p95_latency_ms": 13.3799584582448,
+            "tok_s_at_p95_latency": 74.73864759152482,
+            "min_tok_s": 74.59787265047478
+          },
+          "text": "The API Server sends requests to the Cache and Database.",
+          "passed": true,
+          "cache_offset_after": 17415,
+          "rope_delta_after": -1323,
+          "mx_peak_gb": 21.785921706,
+          "mx_active_gb_end": 20.454997456,
+          "system_available_min_gb": 5.895012352,
+          "system_used_peak_gb": 45.6445952,
+          "swapouts_delta": 0,
+          "vm_delta": {
+            "pageouts": 3,
+            "pageins": 19249,
+            "swapins": 519,
+            "swapouts": 0
+          },
+          "swap_used_mb_after": 11945.62,
+          "free_percentage_after": 35
+        }
+      ]
+    }
+  ],
+  "task_s": 91.13507787510753,
+  "watchdog": {
+    "swapouts_delta_pages": 23532,
+    "swapouts_delta_gb": 0.385548288,
+    "swapout_abort_pages": 65536,
+    "page_size": 16384,
+    "available_min_gb": 4.578459648,
+    "mx_peak_gb": 21.785921706
+  }
+}

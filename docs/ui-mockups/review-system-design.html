@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System design review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="mock.css">
+<style>
+  .tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .tabs a { padding: 10px 14px; text-decoration: none; color: var(--fg-dim); font-weight: 500; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tabs a[aria-current="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+  .player { position: sticky; top: 0; z-index: 5; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; display: flex; gap: 14px; align-items: center; margin: 16px 0; }
+  .seek { position: relative; flex: 1; min-width: 0; height: 28px; cursor: pointer; }
+  .seek::before { content: ""; position: absolute; left: 0; right: 0; top: 12px; height: 4px; border-radius: 2px; background: var(--line); }
+  .seek .fill { position: absolute; left: 0; top: 12px; height: 4px; border-radius: 2px; background: var(--accent); width: 0; }
+  .seek .knob { position: absolute; top: 7px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--accent); }
+  .seek .mk { position: absolute; top: 4px; width: 2px; height: 20px; margin-left: -1px; background: var(--fg-faint); }
+  .seek .mk.cut { background: var(--bad); }
+  .seek .mk.pause { background: var(--warn); }
+  .seek .mk.fin { background: var(--fg-faint); opacity: 0.5; height: 12px; top: 8px; }
+  .legend { display: flex; gap: 14px; font-size: 0.75rem; color: var(--fg-dim); flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .turn { cursor: pointer; }
+  .turn:hover { background: var(--surface-2); }
+  .turn.now { background: var(--accent-soft); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .tile { background: var(--surface-2); border-radius: var(--radius-sm); padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+  .tile .v { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .tile .l { font-size: 0.75rem; color: var(--fg-dim); }
+  .bars { display: flex; flex-direction: column; gap: 8px; }
+  .bar { display: grid; grid-template-columns: 90px minmax(0, 1fr) 28px; gap: 10px; align-items: center; font-size: 0.875rem; }
+  .bar .b { height: 10px; background: var(--surface-2); border-radius: 5px; overflow: hidden; }
+  .bar .b i { display: block; height: 100%; background: var(--warn); border-radius: 5px; }
+  .chart text { fill: var(--fg-dim); font-family: var(--font-mono); font-size: 11px; }
+  .chart .grid { stroke: var(--line); stroke-width: 1; }
+  .chart .line { stroke: var(--accent); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+  .chart .area { fill: var(--accent-soft); }
+  .chart .pt { fill: var(--accent); }
+  .chart .band { fill: var(--ok-soft); }
+  .chart .lab { fill: var(--fg); font-weight: 600; }
+  .range { position: relative; height: 12px; background: var(--surface-2); border-radius: 6px; margin: 26px 0 6px; border: 1px solid var(--line); }
+  .range .win { position: absolute; top: -1px; bottom: -1px; background: var(--ok-soft); border: 1px solid var(--ok); border-radius: 6px; }
+  .range .me { position: absolute; top: -7px; width: 4px; height: 24px; margin-left: -2px; background: var(--fg); border-radius: 2px; }
+  .range .me b { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); font-family: var(--font-mono); font-size: 0.75rem; white-space: nowrap; }
+  .range-labels { position: relative; height: 16px; font-family: var(--font-mono); font-size: 0.6875rem; color: var(--fg-dim); }
+  .range-labels span { position: absolute; transform: translateX(-50%); }
+  .range-labels span:first-child { transform: none; }
+  .range-labels span:last-child { transform: translateX(-100%); }
+  .drop { border: 2px dashed var(--line); border-radius: var(--radius); padding: 28px; text-align: center; color: var(--fg-dim); cursor: pointer; }
+  .drop.over { border-color: var(--accent); background: var(--accent-soft); }
+  .drop img { max-width: 100%; max-height: 260px; border-radius: var(--radius-sm); }
+  .answer { white-space: pre-wrap; }
+  .sum h3 { margin-top: 16px; }
+  .sum ul { margin: 6px 0 0; padding-left: 20px; }
+  [data-tab] { display: none; }
+  [data-tab].show { display: block; }
+  .axes { display: flex; flex-direction: column; gap: 14px; }
+  .axis { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 4px 16px; align-items: center; }
+  .axis .name { font-weight: 500; }
+  .axis .why { grid-column: 1 / -1; color: var(--fg-dim); font-size: 0.875rem; }
+  .dots { display: flex; gap: 5px; justify-content: flex-end; }
+  .dots i { width: 18px; height: 10px; border-radius: 3px; background: var(--surface-2); border: 1px solid var(--line); }
+  .dots i.on { background: var(--accent); border-color: var(--accent); }
+  .dots i.low.on { background: var(--warn); border-color: var(--warn); }
+  .snap { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px; overflow-x: auto; }
+  .snap svg { display: block; width: 100%; min-width: 520px; height: auto; }
+  .snap .edge { stroke: var(--fg-dim); stroke-width: 1.5; fill: none; }
+  .snap .ah { fill: var(--fg-dim); }
+  .snap .nd { fill: var(--surface); stroke: var(--fg); stroke-width: 1.5; }
+  .snap text { fill: var(--fg); font-family: var(--font-ui); font-size: 12px; }
+  .snap .sub { fill: var(--fg-dim); font-size: 10px; }
+  pre.notes { white-space: pre-wrap; font-family: var(--font-mono); font-size: 0.8125rem; margin: 0; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px; overflow-wrap: anywhere; }
+</style>
+</head>
+<body data-page="review.html">
+<div id="topbar"></div>
+<main class="wrap">
+
+  <div class="mockbar">
+    <span class="eyebrow">Mockup controls, not part of the app</span>
+    <span class="faint" style="font-size:0.8125rem">Sample session with example numbers.</span>
+  </div>
+
+  <header class="stack" style="gap:10px">
+    <a href="review.html#system-design" class="dim" style="font-size:0.875rem;text-decoration:none">← All system design sessions</a>
+    <div class="row">
+      <div class="grow">
+        <div class="eyebrow">System design interview</div>
+        <h1>Design a rate limiter</h1>
+      </div>
+      <span class="pill accent">Compressing to Opus…</span>
+    </div>
+    <div class="dim row" style="gap:18px;font-size:0.875rem">
+      <span>9 Dec 2026, 20:30</span><span class="mono">Active time 36:48</span><span>24 turns</span>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Review sections" style="margin-top:18px">
+    <a href="#transcript" data-t="transcript">Transcript</a>
+    <a href="#scorecard" data-t="scorecard">Scorecard</a>
+    <a href="#work" data-t="work">Notes and diagram</a>
+    <a href="#image" data-t="image">Image review</a>
+  </nav>
+
+  <div class="player" id="player" role="group" aria-label="Playback">
+    <button class="btn primary" type="button" id="play" aria-label="Play">Play</button>
+    <span class="mono" id="now" style="min-width:5.5ch">00:00</span>
+    <div class="seek" id="seek" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="2208" aria-valuenow="0">
+      <div class="fill" id="fill"></div><div class="knob" id="knob"></div>
+    </div>
+    <span class="mono dim" id="total">36:48</span>
+  </div>
+  <div class="legend" style="margin:-6px 0 14px"><span><i style="background:var(--bad)"></i>Where you interrupted the agent</span></div>
+
+  <section data-tab="transcript" class="card">
+    <div class="row" style="margin-bottom:8px">
+      <input type="search" id="q" class="grow" placeholder="Search this session" aria-label="Search this session">
+      <span class="dim" id="count" style="font-size:0.8125rem"></span>
+    </div>
+    <div id="turns"></div>
+  </section>
+
+  <section data-tab="scorecard" class="stack">
+    <div class="card stack">
+      <div class="row"><h2>Overall</h2><span class="tag">Example data</span></div>
+      <div class="row" style="gap:12px"><span class="pill warn">Lean hire</span><span class="dim">Strong structure, thin on numbers.</span></div>
+      <p class="faint" style="font-size:0.8125rem">Written after the session ended by the same local model, with more thinking time than during the conversation. It is a practice signal, not a real interview result.</p>
+    </div>
+    <div class="card stack">
+      <h2>Six points</h2>
+      <div class="axes" id="axes"></div>
+    </div>
+    <div class="card stack">
+      <h2>Three drills for next time</h2>
+      <ol style="margin:0;padding-left:20px">
+        <li>Before you draw anything, say the daily request count and the peak ratio out loud, then derive storage from it.</li>
+        <li>Pick one counter design and name its failure mode: what happens to limits when Redis restarts.</li>
+        <li>Finish by naming the one bottleneck you would measure first.</li>
+      </ol>
+      <p class="faint" style="font-size:0.8125rem">Sample text, written for this mockup.</p>
+    </div>
+  </section>
+
+  <section data-tab="work" class="stack">
+    <div class="card stack">
+      <div class="row"><h2>Diagram</h2><span class="faint" style="font-size:0.8125rem;margin-left:auto">Saved with the session. Opens editable in the live screen when you resume.</span></div>
+      <div class="snap">
+        <svg viewBox="0 0 640 260" role="img" aria-label="Client to API gateway to rate limiter service, with Redis counters beside it, then the backend service">
+          <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+          <path class="edge" d="M110 130H170" marker-end="url(#a)"/>
+          <path class="edge" d="M290 130H350" marker-end="url(#a)"/>
+          <path class="edge" d="M470 130H530" marker-end="url(#a)"/>
+          <path class="edge" d="M410 100V60" marker-end="url(#a)"/>
+          <rect class="nd" x="20" y="108" width="90" height="44" rx="6"/><text x="65" y="135" text-anchor="middle">Client</text>
+          <rect class="nd" x="170" y="108" width="120" height="44" rx="6"/><text x="230" y="135" text-anchor="middle">API gateway</text>
+          <rect class="nd" x="350" y="108" width="120" height="44" rx="6"/><text x="410" y="131" text-anchor="middle">Rate limiter</text><text class="sub" x="410" y="144" text-anchor="middle">token bucket</text>
+          <rect class="nd" x="530" y="108" width="90" height="44" rx="6"/><text x="575" y="135" text-anchor="middle">Backend</text>
+          <rect class="nd" x="350" y="16" width="120" height="44" rx="22"/><text x="410" y="43" text-anchor="middle">Redis counters</text>
+          <text x="145" y="214" class="sub">~10k req/s peak, limit 100 req/min per user</text>
+        </svg>
+      </div>
+    </div>
+    <div class="card stack">
+      <div class="row"><h2>Notes</h2><span class="tag">Plain text</span></div>
+      <pre class="notes">Rate limiter
+- per user + per IP, 100 req/min
+- token bucket in Redis, key = user:{id}
+- peak 10k req/s -> ~600k keys hot
+- failure: Redis down -> fail open for 30 s?
+
+TODO: sliding window vs bucket tradeoff</pre>
+    </div>
+  </section>
+
+  <section data-tab="image" class="card stack">
+    <div>
+      <h2>Ask about an image</h2>
+      <p class="dim">Add the saved diagram, a slide, or a page of notes and ask a question about it. The answer comes back as text.</p>
+    </div>
+    <label class="drop" id="drop" for="file">
+      <div id="drop-inner">Drop an image here, or choose a file<br><span class="faint" style="font-size:0.8125rem">PNG or JPEG. Larger images are shrunk to 1,024 px on the long edge.</span></div>
+      <input type="file" id="file" accept="image/*" hidden>
+    </label>
+    <div class="row"><button class="btn" type="button" id="use-diagram">Use this session's diagram</button></div>
+    <label class="stack" style="gap:6px"><span class="dim" style="font-size:0.8125rem">Your question</span>
+      <textarea id="ask" rows="2">Is this design clear enough to explain in two minutes? What would you change?</textarea>
+    </label>
+    <div class="row">
+      <button class="btn primary" type="button" id="send">Review image</button>
+      <span class="faint" style="font-size:0.8125rem">Buddy is unavailable while the image is reviewed, about 10 seconds.</span>
+    </div>
+    <div class="card flat answer" id="answer" hidden aria-live="polite"></div>
+    <p class="faint" style="font-size:0.8125rem">Tested on 8 simple images. Dense documents, small print and several images at once are untested.</p>
+  </section>
+</main>
+<script src="mock.js"></script>
+<script>
+(function () {
+  var TOTAL = 2208;
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+
+  var TURNS = [
+    { who: "Agent", at: 4, kind: "agent", text: "Let's design a rate limiter for a public API. Where do you want to start?" },
+    { who: "You", at: 14, text: "First I want to know who we limit: per user, per IP, or per API key, and whether the limit is global or per endpoint." },
+    { who: "Agent", at: 33, kind: "agent", text: "Per API key, with a different limit per endpoint. Roughly what traffic are you assuming?" },
+    { who: "You", at: 51, text: "Say ten thousand requests a second at peak, and a limit of a hundred a minute per key." },
+    { who: "Agent", at: 402, kind: "agent cut", cut: 2.6, text: "Good. Which algorithm, and where does the state live? Remember the counters are hot, so", note: "You interrupted at 2.6 s of 6.1 s" },
+    { who: "You", at: 409, text: "Token bucket, with the counters in Redis and a short TTL so idle keys clean themselves up." },
+    { who: "Agent", at: 428, kind: "agent", text: "What happens to the limits when Redis restarts?" },
+    { who: "You", at: 441, text: "I would fail open for a short window and alert, because blocking every customer is worse than a brief overrun." },
+  ];
+  var AXES = [
+    ["Requirements clarity", 4, "You asked who is limited and per what before drawing anything."],
+    ["Capacity estimates", 2, "Peak rate was stated but storage and Redis memory were never derived."],
+    ["API and data model", 3, "Key format was clear. Response headers and error codes were not covered."],
+    ["Scaling and reliability", 3, "Fail open was a good call. Sharding the counters was not discussed."],
+    ["Tradeoffs and bottlenecks", 3, "Bucket versus sliding window was named but not compared."],
+    ["Communication and structure", 4, "Clear order and short answers, with few filler words."],
+  ];
+
+  var tabNames = ["transcript", "scorecard", "work", "image"];
+  function showTab() {
+    var name = location.hash.slice(1);
+    if (tabNames.indexOf(name) < 0) name = "transcript";
+    document.querySelectorAll("[data-tab]").forEach(function (el) { el.classList.toggle("show", el.dataset.tab === name); });
+    document.querySelectorAll(".tabs a").forEach(function (a) { a.setAttribute("aria-current", String(a.dataset.t === name)); });
+    $("player").hidden = name !== "transcript";
+    document.querySelector(".legend").hidden = $("player").hidden;
+  }
+  window.addEventListener("hashchange", showTab);
+
+  function hl(text, q) {
+    var safe = esc(text);
+    if (!q) return safe;
+    return safe.replace(new RegExp("(" + esc(q).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"), "<mark>$1</mark>");
+  }
+  function turnHtml(t, q) {
+    var meta = t.note ? '<div class="meta"><span class="pill warn plain">' + t.note + "</span></div>" : "";
+    return '<div class="turn ' + (t.kind || "") + '" data-at="' + t.at + '" tabindex="0"><div class="who">' + t.who + '</div><div class="body">' + hl(t.text, q) + '</div><div class="time">' + VA.fmt(t.at) + "</div>" + meta + "</div>";
+  }
+  function drawTurns() {
+    var q = $("q").value.trim();
+    var shown = TURNS.filter(function (t) { return !q || t.text.toLowerCase().indexOf(q.toLowerCase()) >= 0; });
+    $("turns").innerHTML = shown.map(function (t) { return turnHtml(t, q); }).join("") || '<p class="dim" style="padding:14px 0">Nothing in this session matches that.</p>';
+    $("count").textContent = q ? shown.length + " of " + TURNS.length + " turns" : "";
+    markNow();
+  }
+  $("q").addEventListener("input", drawTurns);
+  $("turns").addEventListener("click", function (e) { var row = e.target.closest(".turn"); if (row) seek(Number(row.dataset.at)); });
+
+  var pos = 0, playing = false;
+  TURNS.filter(function (t) { return t.cut; }).forEach(function (t) {
+    var m = document.createElement("div"); m.className = "mk cut"; m.style.left = ((t.at + t.cut) / TOTAL) * 100 + "%"; $("seek").appendChild(m);
+  });
+  function markNow() {
+    var cur = null;
+    document.querySelectorAll("#turns .turn").forEach(function (r) { if (Number(r.dataset.at) <= pos) cur = r; r.classList.remove("now"); });
+    if (cur) cur.classList.add("now");
+  }
+  function paint() {
+    var pct = (pos / TOTAL) * 100;
+    $("fill").style.width = pct + "%";
+    $("knob").style.left = pct + "%";
+    $("now").textContent = VA.fmt(pos);
+    $("seek").setAttribute("aria-valuenow", String(Math.round(pos)));
+    markNow();
+  }
+  function seek(sec) { pos = Math.max(0, Math.min(TOTAL, sec)); paint(); }
+  $("seek").addEventListener("click", function (e) { var r = this.getBoundingClientRect(); seek(((e.clientX - r.left) / r.width) * TOTAL); });
+  $("seek").addEventListener("keydown", function (e) { if (e.key === "ArrowRight") seek(pos + 5); if (e.key === "ArrowLeft") seek(pos - 5); });
+  $("play").addEventListener("click", function () {
+    playing = !playing;
+    this.textContent = playing ? "Pause" : "Play";
+    this.setAttribute("aria-label", playing ? "Pause" : "Play");
+  });
+  setInterval(function () {
+    if (!playing) return;
+    if (pos >= TOTAL) { playing = false; $("play").textContent = "Play"; return; }
+    seek(pos + 1);
+  }, 1000);
+
+  $("axes").innerHTML = AXES.map(function (a) {
+    var dots = "";
+    for (var i = 1; i <= 5; i++) dots += '<i class="' + (i <= a[1] ? "on" : "") + (a[1] <= 2 ? " low" : "") + '"></i>';
+    return '<div class="axis"><span class="name">' + a[0] + '</span><span class="dots" role="img" aria-label="' + a[1] + ' out of 5">' + dots + '</span><span class="why">' + a[2] + "</span></div>";
+  }).join("");
+
+  var file = $("file"), drop = $("drop");
+  function showFile(f) {
+    if (!f || f.type.indexOf("image/") !== 0) { VA.toast("Choose a PNG or JPEG image."); return; }
+    var rd = new FileReader();
+    rd.onload = function () { $("drop-inner").innerHTML = '<img alt="Selected image" src="' + rd.result + '"><br><span class="faint" style="font-size:0.8125rem">' + esc(f.name) + " (stays on this computer)</span>"; };
+    rd.readAsDataURL(f);
+  }
+  file.addEventListener("change", function () { showFile(file.files[0]); });
+  ["dragenter", "dragover"].forEach(function (n) { drop.addEventListener(n, function (e) { e.preventDefault(); drop.classList.add("over"); }); });
+  ["dragleave", "drop"].forEach(function (n) { drop.addEventListener(n, function (e) { e.preventDefault(); drop.classList.remove("over"); }); });
+  drop.addEventListener("drop", function (e) { showFile(e.dataTransfer.files[0]); });
+  $("use-diagram").addEventListener("click", function () { $("drop-inner").innerHTML = "Using the diagram saved with this session<br><span class=\"faint\" style=\"font-size:0.8125rem\">Rate limiter, exported when the session ended</span>"; });
+  $("send").addEventListener("click", function () {
+    var a = $("answer");
+    a.hidden = false;
+    a.textContent = "Reviewing the image…";
+    $("send").disabled = true;
+    setTimeout(function () {
+      a.innerHTML = "<b>Example answer.</b> This is canned text for the mockup.\n\nThe diagram reads left to right and is easy to follow. The arrow into the rate limiter has no label, so say whether the limiter sits inline or beside the gateway, and add what happens to a rejected request.";
+      $("send").disabled = false;
+    }, VA.reduceMotion ? 300 : 1800);
+  });
+
+  drawTurns(); paint(); showTab();
+})();
+</script>
+</body>
+</html>

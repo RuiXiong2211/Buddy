@@ -1,0 +1,50 @@
+import re, time, json
+from difflib import SequenceMatcher
+from pathlib import Path
+from bench.filler_run import read_clip, run_nemotron_streaming, run_streaming, run_offline
+
+CLIP = Path("bench/fixtures/podcast/excerpt-3min.wav")
+REF = Path("bench/results/meralion-transcript-meralion-20261209T220350+0800.txt")
+audio = read_clip(CLIP)
+secs = len(audio) / 16000
+FILL = re.compile(r"\b(um+|uh+|er+m?|ah+|hmm+|mm+)\b")
+PART = re.compile(r"\b(lah|leh|lor|meh|sia|hor)\b")
+
+def norm(t):
+    return re.sub(r"[^a-z0-9' ]", " ", re.sub(r"\([^)]*\)", " ", t.lower())).split()
+
+def stats(name, text, extra=""):
+    low = text.lower()
+    print(f"{name:34s} words={len(norm(text)):4d} um/uh={len(FILL.findall(low)):3d} lah-type={len(PART.findall(low)):3d} {extra}")
+
+ref_lines = []
+for line in REF.read_text().splitlines():
+    m = re.match(r"\[(\d+):(\d+)\.\d+-(\d+):(\d+)\.\d+\] (.*)", line)
+    if m and int(m[1]) * 60 + int(m[2]) < secs:
+        ref_lines.append(m[5])
+ref = " ".join(ref_lines)
+stats("MERaLiON (reference-ish)", ref, f"(markers in parens: {len(re.findall(r'\\(\\w+\\)', ref))})")
+ref_words = [w for w in norm(ref) if not FILL.fullmatch(w)]
+
+def agree(text):
+    hyp = [w for w in norm(text) if not FILL.fullmatch(w)]
+    return SequenceMatcher(None, ref_words, hyp, autojunk=False).ratio()
+
+from parakeet_mlx import from_pretrained
+from mlx_audio.stt import load
+
+pk = from_pretrained("mlx-community/parakeet-tdt-0.6b-v2")
+t = time.perf_counter(); off = run_offline(pk, CLIP); dt = time.perf_counter() - t
+stats("Parakeet offline", off["text"], f"agree={agree(off['text']):.3f} {dt:.1f}s")
+for ms in (160, 1000):
+    t = time.perf_counter(); s = run_streaming(pk, audio, 16, ms); dt = time.perf_counter() - t
+    stats(f"Parakeet streaming {ms}ms chunks", s["text"], f"agree={agree(s['text']):.3f} {dt:.1f}s fin={s['finalize_ms']:.0f}ms")
+
+nm = load("mlx-community/nemotron-3.5-asr-streaming-0.6b-8bit")
+off = run_offline(nm, CLIP, "nemotron")
+stats("Nemotron offline", off["text"], f"agree={agree(off['text']):.3f}")
+for d in (320, 560):
+    t = time.perf_counter(); s = run_nemotron_streaming(nm, CLIP, audio, d); dt = time.perf_counter() - t
+    stats(f"Nemotron streaming {d}ms", s["text"], f"agree={agree(s['text']):.3f} {dt:.1f}s fin={s['finalize_ms']:.0f}ms")
+    Path(f"/tmp/nemo/podcast-nemotron-{d}.txt").write_text(s["text"])
+Path("/tmp/nemo/podcast-ref.txt").write_text(ref)

@@ -1,0 +1,309 @@
+{
+  "stamp": {
+    "timestamp": "20261209T003855+0800",
+    "macos": "ProductName: macOS ProductVersion: 27.0.1 BuildVersion: 26A434",
+    "machine": "arm64",
+    "python": "3.12.10",
+    "packages": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2",
+      "mlx-audio": "0.6.10",
+      "parakeet-mlx": "0.8.0",
+      "kokoro-onnx": "0.6.1",
+      "onnxruntime": "1.32.0",
+      "silero-vad": "5.1.2",
+      "huggingface-hub": "2.6.0",
+      "numpy": "2.5.5",
+      "psycopg": "3.3.10",
+      "soxr": "1.2.0"
+    },
+    "pmset_ps_source": "Now drawing from 'AC Power'",
+    "pmset_custom_ac_block": " Sleep On Power Button 1\n powermode            2\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         30\n womp                 0\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10"
+  },
+  "model": "mlx-community/Qwen3.6-35B-A3B-4bit",
+  "load_s": 3.4742602079641074,
+  "format_matches_template": {
+    "off": true,
+    "low": true,
+    "high": true
+  },
+  "mapping": {
+    "cases": [
+      {
+        "mode": "off",
+        "cap": 0,
+        "think_tokens": 0,
+        "content_tokens": 120,
+        "cap_injected": false,
+        "stopped_by_eos": false,
+        "first_content_ms": 196.36816601268947,
+        "think_head": "",
+        "think_tail": "",
+        "content_head": "When sharding a database, the three most important considerations are:\n\n1.  **Shard Key Selection (Data Locality & Query Patterns)**\n    *   **Why it matters:** The shard key determines how data is distributed across nodes. A poor choice leads to \"hot shards\" (",
+        "content_has_tag_leak": false
+      },
+      {
+        "mode": "low",
+        "cap": 256,
+        "think_tokens": 256,
+        "content_tokens": 120,
+        "cap_injected": true,
+        "stopped_by_eos": false,
+        "first_content_ms": 2643.718749983236,
+        "think_head": "Here's a thinking process:\n\n1.  **Analyze User Input:**\n   - **Question:** \"What are the three most important considerations when sharding a database?\"\n   - **",
+        "think_tail": " shards)\n\n3.  **Select the \"Three Most Important\" Considerations:**\n   Based on industry best practices and",
+        "content_head": "When designing a sharded database architecture, the three most critical considerations are:\n\n### 1. **Shard Key Selection & Data Distribution**\nThe shard key dictates how data is partitioned and directly impacts performance, scalability, and operational complexity.\n- **Uniform Distribution:** The key must distribute",
+        "content_has_tag_leak": false
+      },
+      {
+        "mode": "high",
+        "cap": 2048,
+        "think_tokens": 1583,
+        "content_tokens": 120,
+        "cap_injected": false,
+        "stopped_by_eos": false,
+        "first_content_ms": 15796.460832934827,
+        "think_head": "Here's a thinking process:\n\n1.  **Analyze User Input:**\n   - **Question:** \"What are the three most important considerations when sharding a database?\"\n   - **",
+        "think_tail": "\n\n   This covers the question thoroughly, provides actionable insights, and ties back to their context appropriately. Ready.\u2705\n</think>",
+        "content_head": "\n\nWhen sharding a database, the three most critical considerations are:\n\n### 1. Shard Key Selection & Data Distribution\n**Why it matters:** The shard key determines how data is partitioned, routed, and balanced. A poor choice creates hotspots, uneven load, and query routing failures",
+        "content_has_tag_leak": false
+      },
+      {
+        "mode": "high",
+        "cap": 24,
+        "think_tokens": 24,
+        "content_tokens": 120,
+        "cap_injected": true,
+        "stopped_by_eos": false,
+        "first_content_ms": 325.82495897077024,
+        "think_head": "Here's a thinking process:\n\n1.  **Analyze User Input:**\n   - **Question:** \"What",
+        "think_tail": "Here's a thinking process:\n\n1.  **Analyze User Input:**\n   - **Question:** \"What",
+        "content_head": "The three most important considerations when sharding a database are:\n\n1. **Shard Key Selection & Data Locality**\n   - **Why it matters:** The shard key determines how data is distributed across nodes. A poor choice leads to severe data skew (hotspots) or massive cross-sh",
+        "content_has_tag_leak": false
+      },
+      {
+        "mode": "low",
+        "cap": 24,
+        "think_tokens": 24,
+        "content_tokens": 120,
+        "cap_injected": true,
+        "stopped_by_eos": false,
+        "first_content_ms": 329.32420796714723,
+        "think_head": "Here's a thinking process:\n\n1.  **Analyze User Input:**\n   - **Question:** \"What",
+        "think_tail": "Here's a thinking process:\n\n1.  **Analyze User Input:**\n   - **Question:** \"What",
+        "content_head": "The three most important considerations when sharding a database are:\n\n1. **Shard Key Selection & Data Locality**\n   - **Why it matters:** The shard key determines how data is distributed across nodes. A poor choice leads to severe data skew (hotspots) or massive cross-sh",
+        "content_has_tag_leak": false
+      }
+    ],
+    "prefix_tokens_identical_across_modes": {
+      "off_vs_low": true,
+      "low_vs_high": true,
+      "off_vs_high": true
+    },
+    "prefix_len": 2048,
+    "spike_wall_s": 31.50544916698709
+  },
+  "prefix": {
+    "prefix_tokens": 16000,
+    "suffix_tokens": 25,
+    "prefix_prefill_ms": 7387.754207942635,
+    "cached_ttft_ms": [
+      184.01304096914828,
+      73.51529179140925,
+      73.28466698527336
+    ],
+    "uncached_ttft_ms": 7607.688083080575,
+    "uncached_total_ms": 7776.132541010156,
+    "greedy_tokens_equal": true,
+    "prefill_step_sweep_4k": {
+      "256": {
+        "ms": 2165.1562079787254,
+        "tok_s": 1891.780364347849
+      },
+      "512": {
+        "ms": 1688.9989168848842,
+        "tok_s": 2425.1051667661714
+      },
+      "1024": {
+        "ms": 1468.5556669719517,
+        "tok_s": 2789.1349930545266
+      },
+      "2048": {
+        "ms": 1407.3892501182854,
+        "tok_s": 2910.3533366165384
+      }
+    },
+    "spike_wall_s": 22.767652374925092
+  },
+  "trim": {
+    "native_trimmable": false,
+    "cache_layer_kinds": {
+      "ArraysCache": 30,
+      "KVCache": 10
+    },
+    "cache_bytes": 394690560,
+    "generated_before_barge_in": 60,
+    "heard_tokens": 19,
+    "heard_turn_tokens": 24,
+    "checkpoint_ms": 0.2536668907850981,
+    "restore_ms": 2.0357919856905937,
+    "reprefill_heard_ms": 50.70279189385474,
+    "barge_in_to_ready_ms": 52.73858387954533,
+    "logits_vs_fresh_prefill": {
+      "max_abs_diff": 0.890625,
+      "argmax_equal": true,
+      "top5_overlap": 5
+    },
+    "cache_offset_after": 16059,
+    "cache_offset_reference": 16059,
+    "mx_active_gb": 20.365572364,
+    "spike_wall_s": 16.36416658293456
+  },
+  "chunked": {
+    "chunks": 32,
+    "chunk_ms": {
+      "n": 32,
+      "mean": 236.61100786557654,
+      "p50": 242.02225042972714,
+      "p95": 267.38165207207203,
+      "p99": 268.94160577096045,
+      "max": 269.63054202497005
+    },
+    "last_8_chunk_ms": {
+      "n": 8,
+      "mean": 246.82197923539206,
+      "p50": 265.70406241808087,
+      "p95": 268.8527107704431,
+      "p99": 269.47497577406466,
+      "max": 269.63054202497005
+    },
+    "chunk_ms_by_step_at_16k_depth": {
+      "256": 210.15283395536244,
+      "512": 281.17766603827477,
+      "1024": 799.6172080747783,
+      "2048": 1007.4700419791043
+    },
+    "cancel_latency_ms": {
+      "n": 12,
+      "mean": 123.51661449065432,
+      "p50": 144.76512500550598,
+      "p95": 208.4475810872391,
+      "p99": 214.8134825611487,
+      "max": 216.4049579296261
+    },
+    "cancel_trials": [
+      {
+        "delay_s": 2.4095752003216897,
+        "tokens_done": 6144,
+        "latency_ms": 188.70974984019995,
+        "total_s": 2.599502582801506
+      },
+      {
+        "delay_s": 1.2826914100680717,
+        "tokens_done": 3584,
+        "latency_ms": 201.93700003437698,
+        "total_s": 1.485368249937892
+      },
+      {
+        "delay_s": 4.540445595635787,
+        "tokens_done": 10240,
+        "latency_ms": 6.002458045259118,
+        "total_s": 4.5490162500645965
+      },
+      {
+        "delay_s": 0.7718787304798141,
+        "tokens_done": 2048,
+        "latency_ms": 58.121541980654,
+        "total_s": 0.8303513750433922
+      },
+      {
+        "delay_s": 3.790948135425685,
+        "tokens_done": 8704,
+        "latency_ms": 5.088374949991703,
+        "total_s": 3.799207542091608
+      },
+      {
+        "delay_s": 2.682242792969813,
+        "tokens_done": 6656,
+        "latency_ms": 141.47595805115998,
+        "total_s": 2.8321451251395047
+      },
+      {
+        "delay_s": 0.6778280230942062,
+        "tokens_done": 2048,
+        "latency_ms": 148.05429195985198,
+        "total_s": 0.8327451250515878
+      },
+      {
+        "delay_s": 3.605637831443522,
+        "tokens_done": 8704,
+        "latency_ms": 200.78858314082026,
+        "total_s": 3.8094235002063215
+      },
+      {
+        "delay_s": 0.5442616058621985,
+        "tokens_done": 1536,
+        "latency_ms": 77.37549999728799,
+        "total_s": 0.6222983330953866
+      },
+      {
+        "delay_s": 3.1249401522172104,
+        "tokens_done": 7680,
+        "latency_ms": 216.4049579296261,
+        "total_s": 3.346250707982108
+      },
+      {
+        "delay_s": 0.7550659636213938,
+        "tokens_done": 2048,
+        "latency_ms": 73.56104115024209,
+        "total_s": 0.8335272909607738
+      },
+      {
+        "delay_s": 0.8909405843947242,
+        "tokens_done": 2560,
+        "latency_ms": 164.67991680838168,
+        "total_s": 1.0557486249599606
+      }
+    ],
+    "resume_after_cancel": {
+      "tokens_done_at_cancel": 1536,
+      "cache_offset_at_cancel_multiple_of_512": true,
+      "logits_vs_uninterrupted": {
+        "max_abs_diff": 0.0,
+        "argmax_equal": true,
+        "top5_overlap": 5
+      }
+    },
+    "mx_peak_gb": 22.34993202,
+    "spike_wall_s": 40.18276416696608
+  },
+  "token_cancel": {
+    "trials": 40,
+    "valid": 40,
+    "loop_exit_ms": {
+      "n": 40,
+      "mean": 5.863170814700425,
+      "p50": 6.644396111369133,
+      "p95": 9.502503462135792,
+      "p99": 9.65936727821827,
+      "max": 9.68570914119482
+    },
+    "gpu_idle_ms": {
+      "n": 40,
+      "mean": 5.914890544954687,
+      "p50": 6.721667014062405,
+      "p95": 9.550590871367604,
+      "p99": 9.711023506242782,
+      "max": 9.73858404904604
+    },
+    "tokens_at_cancel": {
+      "n": 40,
+      "mean": 73.25,
+      "p50": 74.5,
+      "p95": 131.05,
+      "p99": 132.0,
+      "max": 132.0
+    },
+    "spike_wall_s": 41.68025345890783
+  }
+}

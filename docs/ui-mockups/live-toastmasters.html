@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live session, Toastmasters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="mock.css">
+<style>
+  .setup { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .setup input[type="text"] { flex: 1; min-width: 220px; }
+  .timer { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: center; padding: 8px 4px; }
+  @media (max-width: 560px) { .timer { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; } }
+  .light { width: 132px; height: 132px; border-radius: 50%; background: var(--surface-2); border: 3px solid var(--line); display: grid; place-items: center; transition: background 0.3s, border-color 0.3s; }
+  .light[data-signal="green"] { background: var(--light-green); border-color: var(--light-green); }
+  .light[data-signal="yellow"] { background: var(--light-yellow); border-color: var(--light-yellow); }
+  .light[data-signal="red"] { background: var(--light-red); border-color: var(--light-red); }
+  .light[data-signal="overtime"] { background: var(--light-red); border-color: var(--light-red); animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--light-red) 25%, transparent); } }
+  .light span { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #101418; }
+  .light[data-signal="none"] span { color: var(--fg-dim); }
+  .readout { font-family: var(--font-mono); font-size: clamp(3.5rem, 11vw, 5.5rem); line-height: 1; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .track { position: relative; height: 22px; border-radius: 6px; overflow: hidden; display: flex; background: var(--surface-2); border: 1px solid var(--line); }
+  .track i { display: block; height: 100%; }
+  .seg-under { background: var(--surface-2); }
+  .seg-green { background: color-mix(in srgb, var(--light-green) 55%, var(--surface)); }
+  .seg-yellow { background: color-mix(in srgb, var(--light-yellow) 60%, var(--surface)); }
+  .seg-red { background: color-mix(in srgb, var(--light-red) 55%, var(--surface)); }
+  .seg-over { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--light-red) 70%, var(--surface)) 0 6px, var(--surface) 6px 12px); }
+  .head-marker { position: absolute; top: -2px; bottom: -2px; width: 3px; background: var(--fg); border-radius: 2px; transition: left 0.2s linear; }
+  .ticks { position: relative; height: 18px; margin-top: 6px; font-family: var(--font-mono); font-size: 0.6875rem; color: var(--fg-dim); }
+  .ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .steps li { display: flex; gap: 12px; align-items: center; color: var(--fg-faint); }
+  .steps li.done { color: var(--fg); }
+  .steps li.now { color: var(--fg); font-weight: 500; }
+  .steps .dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line); flex: none; display: grid; place-items: center; font-size: 11px; }
+  .steps li.done .dot { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .steps li.now .dot { border-color: var(--accent); border-top-color: transparent; animation: spin 0.9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .crc p { margin-top: 6px; }
+  .crc h3 { margin-top: 14px; color: var(--accent); }
+  .captions { min-height: 3.2em; padding: 12px 14px; background: var(--surface-2); border-radius: var(--radius-sm); color: var(--fg-dim); }
+  @media (prefers-reduced-motion: reduce) { .light[data-signal="overtime"], .steps li.now .dot { animation: none; } }
+</style>
+</head>
+<body data-page="live-toastmasters.html">
+<div id="topbar"></div>
+<main class="wrap stack">
+
+  <div class="mockbar">
+    <span class="eyebrow">Mockup controls, not part of the app</span>
+    <div class="seg" id="phase-seg" role="group" aria-label="Phase">
+      <button type="button" data-phase="speech" aria-pressed="true">Speaking</button>
+      <button type="button" data-phase="evaluating" aria-pressed="false">Evaluating</button>
+      <button type="button" data-phase="evaluation" aria-pressed="false">Spoken evaluation</button>
+    </div>
+    <label class="row" style="gap:8px"><span class="dim" style="font-size:0.8125rem">Clock</span>
+      <input type="range" id="scrub" min="0" max="540" value="342" step="1" aria-label="Elapsed seconds">
+    </label>
+    <button class="btn" type="button" id="play">Run at 20×</button>
+  </div>
+
+  <section class="card setup" id="setup" aria-label="Speech setup">
+    <input type="text" id="title" value="Why cities need night buses" aria-label="Speech title">
+    <div class="seg" id="preset" role="group" aria-label="Speech length">
+      <button type="button" data-preset="standard" aria-pressed="true">Standard 5 to 7 min</button>
+      <button type="button" data-preset="topics" aria-pressed="false">Table Topics 1 to 2 min</button>
+    </div>
+    <label class="switch"><input type="checkbox" id="chimes"> Chimes (headphones only)</label>
+  </section>
+
+  <section class="card stack" id="p-speech" aria-label="Timer">
+    <div class="timer">
+      <div class="light" id="light" data-signal="none"><span id="light-word">Not yet</span></div>
+      <div class="stack" style="gap:8px">
+        <div class="readout" id="elapsed" aria-label="Elapsed time">05:42</div>
+        <div id="signal-text" style="font-weight:500">Yellow: wrap up soon</div>
+        <div class="dim" id="signal-sub" style="font-size:0.875rem">The agent stays silent until you finish.</div>
+      </div>
+    </div>
+    <div>
+      <div class="track" id="track" aria-hidden="true"><i class="seg-under"></i><i class="seg-green"></i><i class="seg-yellow"></i><i class="seg-red"></i><i class="seg-over"></i><div class="head-marker" id="marker"></div></div>
+      <div class="ticks" id="ticks" aria-hidden="true"></div>
+    </div>
+    <div class="row">
+      <button class="btn primary big" type="button" id="finish">Finish speech</button>
+      <button class="btn" type="button" id="pause">Pause</button>
+      <label class="switch" style="margin-left:auto"><input type="checkbox" id="captions"> Show live captions</label>
+    </div>
+    <div class="captions" id="captions-box" hidden aria-live="off">
+      night buses keep the economy moving for people who clean our offices and staff our hospitals<span class="caret"></span>
+    </div>
+  </section>
+
+  <section class="card stack" id="p-evaluating" hidden aria-live="polite">
+    <div class="row"><h2>Evaluating speech…</h2><span class="pill accent" id="eval-time">6:12 recorded</span></div>
+    <ol class="steps" id="steps">
+      <li data-i="0"><span class="dot"></span>Saving your last words</li>
+      <li data-i="1"><span class="dot"></span>Measuring pace, filler words and pauses</li>
+      <li data-i="2"><span class="dot"></span>Preparing the spoken evaluation</li>
+    </ol>
+    <p class="faint" style="font-size:0.8125rem">Your recording is already saved. If the connection drops now, the evaluation restarts when you come back.</p>
+  </section>
+
+  <section class="card stack" id="p-evaluation" hidden>
+    <div class="row"><h2>Spoken evaluation</h2><span class="pill accent" id="eval-state">Speaking</span><div class="wave" id="eval-wave" aria-hidden="true" style="margin-left:auto"></div></div>
+    <div class="crc">
+      <h3>Commend</h3>
+      <p>You opened with a concrete image, the 2 a.m. cleaner waiting alone at a stop. It made the case before you made the argument.</p>
+      <h3>Recommend</h3>
+      <p>Your pace rose from about 130 to about 170 words a minute across the talk, and you used "um" six times, mostly at the start of a new point. Pause for a beat before each new point instead.</p>
+      <h3>Commend</h3>
+      <p>You finished at 6:12, inside the 5 to 7 minute window, with a clear call to action.</p>
+    </div>
+    <div class="row">
+      <a class="btn primary" href="review-toastmasters.html#report">See the delivery report</a>
+      <button class="btn" type="button" id="ask">Ask a question</button>
+      <button class="btn danger" type="button" id="end">End session</button>
+    </div>
+    <p class="faint" style="font-size:0.8125rem">Numbers in this sample are examples. In the real app they come from the measured speech.</p>
+  </section>
+
+  <details class="notes card flat">
+    <summary style="cursor:pointer;font-weight:600">Design notes for this screen</summary>
+    <ul class="dim">
+      <li>Timer lights follow the Toastmasters card: green at the minimum, yellow at the middle, red at the maximum, overtime 30 s after that. The standard preset uses 5:00, 6:00, 7:00 and 7:30. The Table Topics times here (1:00, 1:30, 2:00, 2:30) are illustrative; the design only says 1 to 2 minutes.</li>
+      <li>Colour is never the only signal. The word beside the light and the marker on the bar say the same thing.</li>
+      <li>Signals are visual by default. Chimes are opt-in because speakers would feed them back into the recording.</li>
+      <li>Captions are hidden by default so the speaker is not watching their own words. They are live partials, so they can contain mistakes the saved transcript will not.</li>
+      <li>"Finish speech" moves to Evaluating. The evaluation is spoken, then the written one is made after the session ends.</li>
+      <li>Not designed yet: the Q&A turn after the evaluation, and the approximate-metrics badge when word timings fail (shown on the report screen).</li>
+    </ul>
+  </details>
+</main>
+<script src="mock.js"></script>
+<script>
+(function () {
+  var PRESETS = {
+    standard: { green: 300, yellow: 360, red: 420, over: 450, end: 510 },
+    topics: { green: 60, yellow: 90, red: 120, over: 150, end: 180 },
+  };
+  var LABELS = {
+    none: ["Not yet", "Under time", "Keep going. The agent stays silent until you finish."],
+    green: ["Green", "Green: minimum reached", "You are inside the window."],
+    yellow: ["Yellow", "Yellow: wrap up soon", "The maximum is coming up."],
+    red: ["Red", "Red: time is up", "Finish your point."],
+    overtime: ["Over", "Overtime", "Past the grace period."],
+  };
+  var preset = "standard", elapsed = 342, timer = null;
+  var $ = function (id) { return document.getElementById(id); };
+  var wave = $("eval-wave");
+  for (var k = 0; k < 14; k++) wave.appendChild(document.createElement("i"));
+
+  function signalFor(sec) {
+    var p = PRESETS[preset];
+    if (sec >= p.over) return "overtime";
+    if (sec >= p.red) return "red";
+    if (sec >= p.yellow) return "yellow";
+    if (sec >= p.green) return "green";
+    return "none";
+  }
+
+  function fmt(sec) {
+    var m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+    return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  }
+
+  function drawTrack() {
+    var p = PRESETS[preset];
+    var parts = [p.green, p.yellow - p.green, p.red - p.yellow, p.over - p.red, p.end - p.over];
+    document.querySelectorAll("#track i").forEach(function (el, i) { el.style.width = (parts[i] / p.end) * 100 + "%"; });
+    var marks = [[p.green, "Green"], [p.yellow, "Yellow"], [p.red, "Red"], [p.over, "Over"]];
+    $("ticks").innerHTML = marks.map(function (m) {
+      return '<span style="left:' + (m[0] / p.end) * 100 + '%">' + fmt(m[0]).replace(/^0/, "") + "</span>";
+    }).join("");
+    $("scrub").max = p.end;
+  }
+
+  function drawClock() {
+    var p = PRESETS[preset];
+    var sig = signalFor(elapsed);
+    $("elapsed").textContent = fmt(elapsed);
+    $("light").dataset.signal = sig;
+    $("light-word").textContent = LABELS[sig][0];
+    $("signal-text").textContent = LABELS[sig][1];
+    $("signal-sub").textContent = LABELS[sig][2];
+    $("marker").style.left = "calc(" + Math.min(100, (elapsed / p.end) * 100) + "% - 1px)";
+    $("scrub").value = elapsed;
+    $("eval-time").textContent = Math.floor(elapsed / 60) + ":" + String(Math.floor(elapsed % 60)).padStart(2, "0") + " recorded";
+  }
+
+  function setPreset(name) {
+    preset = name;
+    elapsed = name === "standard" ? 342 : 95;
+    document.querySelectorAll("#preset button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.preset === name)); });
+    drawTrack(); drawClock();
+  }
+
+  function setPhase(name) {
+    ["speech", "evaluating", "evaluation"].forEach(function (id) { $("p-" + id).hidden = id !== name; });
+    $("setup").hidden = name !== "speech";
+    document.querySelectorAll("#phase-seg button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.phase === name)); });
+    if (name === "evaluating") runSteps();
+  }
+
+  var stepTimers = [];
+  function runSteps() {
+    stepTimers.forEach(clearTimeout); stepTimers = [];
+    var items = document.querySelectorAll("#steps li");
+    items.forEach(function (li) { li.className = ""; li.querySelector(".dot").textContent = ""; });
+    items[0].className = "now";
+    var delay = VA.reduceMotion ? 300 : 1200;
+    [0, 1, 2].forEach(function (i) {
+      stepTimers.push(setTimeout(function () {
+        items[i].className = "done"; items[i].querySelector(".dot").textContent = "✓";
+        if (items[i + 1]) items[i + 1].className = "now";
+        else setPhase("evaluation");
+      }, delay * (i + 1)));
+    });
+  }
+
+  $("scrub").addEventListener("input", function (e) { elapsed = Number(e.target.value); drawClock(); });
+  $("preset").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setPreset(b.dataset.preset); });
+  $("phase-seg").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setPhase(b.dataset.phase); });
+  $("finish").addEventListener("click", function () { setPhase("evaluating"); });
+  $("pause").addEventListener("click", function () { VA.toast("Paused. The clock stops and nothing is recorded. (Mockup)"); });
+  $("captions").addEventListener("change", function (e) { $("captions-box").hidden = !e.target.checked; });
+  $("ask").addEventListener("click", function () { $("eval-state").textContent = "Listening for your question"; VA.toast("Mockup: the Q&A turn is not designed yet."); });
+  $("end").addEventListener("click", function () { location.href = "review-toastmasters.html#report"; });
+  $("chimes").addEventListener("change", function (e) { if (e.target.checked) VA.toast("Use headphones, or the chime will be recorded."); });
+  $("play").addEventListener("click", function () {
+    var btn = $("play");
+    if (timer) { clearInterval(timer); timer = null; btn.textContent = "Run at 20×"; return; }
+    btn.textContent = "Stop";
+    timer = setInterval(function () {
+      elapsed = elapsed >= PRESETS[preset].end ? 0 : elapsed + 1;
+      drawClock();
+    }, 50);
+  });
+
+  setInterval(function () {
+    wave.querySelectorAll("i").forEach(function (bar, i) {
+      bar.style.height = VA.reduceMotion ? "40%" : 20 + Math.abs(Math.sin(Date.now() / 150 + i)) * 75 + "%";
+    });
+  }, 90);
+
+  drawTrack(); drawClock();
+})();
+</script>
+</body>
+</html>

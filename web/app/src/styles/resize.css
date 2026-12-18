@@ -1,0 +1,74 @@
+.work.split {
+  grid-template-columns: minmax(320px, var(--split-left, 0.45fr)) 14px minmax(0, var(--split-right, 0.55fr));
+  gap: 0;
+}
+
+.split-handle {
+  align-self: stretch;
+  min-height: 120px;
+  cursor: col-resize;
+  touch-action: none;
+  position: relative;
+  border-radius: 6px;
+}
+
+.split-handle::before {
+  content: "";
+  position: absolute;
+  inset: 0 5px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.split-handle:hover::before,
+.split-handle:focus-visible::before {
+  background: var(--accent, #4f46e5);
+}
+
+.height-handle {
+  height: 14px;
+  margin-top: 2px;
+  cursor: row-resize;
+  touch-action: none;
+  position: relative;
+  border-radius: 6px;
+}
+
+.height-handle::before {
+  content: "";
+  position: absolute;
+  inset: 5px 0;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.height-handle:hover::before,
+.height-handle:focus-visible::before {
+  background: var(--accent, #4f46e5);
+}
+
+.ws .whiteboard-shell {
+  height: var(--ws-height, 560px);
+}
+
+.ws .notes-editor {
+  height: var(--ws-height, 560px);
+  min-height: 0;
+  resize: none;
+}
+
+@media (max-width: 980px) {
+  .work.split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .split-handle {
+    display: none;
+  }
+}
+
+.wrap:has(.work.split),
+body:has(.work.split) .topbar {
+  max-width: min(1760px, 96vw);
+}

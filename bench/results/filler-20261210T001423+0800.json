@@ -1,0 +1,2574 @@
+{
+  "stamp": {
+    "timestamp": "20261210T001423+0800",
+    "macos": "ProductName: macOS ProductVersion: 27.0.1 BuildVersion: 26A434",
+    "machine": "arm64",
+    "python": "3.12.10",
+    "packages": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2",
+      "mlx-audio": "0.6.10",
+      "parakeet-mlx": "0.8.0",
+      "kokoro-onnx": "0.6.1",
+      "onnxruntime": "1.32.0",
+      "silero-vad": "5.1.2",
+      "huggingface-hub": "2.6.0",
+      "numpy": "2.5.5",
+      "psycopg": "3.3.10",
+      "soxr": "1.2.0"
+    },
+    "pmset_ps_source": "Now drawing from 'AC Power'",
+    "pmset_custom_ac_block": " Sleep On Power Button 1\n powermode            2\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         30\n womp                 0\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10"
+  },
+  "task": "filler",
+  "model": "mlx-community/parakeet-tdt-0.6b-v2",
+  "clip": "bench/fixtures/fillers-synthetic.wav",
+  "clip_seconds": 53.275,
+  "right_context_frames": 64,
+  "chunk_ms": 160,
+  "finalize_target_ms": [
+    50,
+    100
+  ],
+  "finalize": {
+    "count": 1,
+    "p50_ms": 294.46558305062354,
+    "p95_ms": 294.46558305062354,
+    "max_ms": 294.46558305062354
+  },
+  "streaming": {
+    "score": {
+      "um_uh": {
+        "reference": 10,
+        "recalled": 0,
+        "hypothesis": 0,
+        "correct": 0,
+        "recall": 0.0,
+        "precision": null
+      },
+      "by_kind": {
+        "um": {
+          "reference": 5,
+          "recalled": 0,
+          "recall": 0.0
+        },
+        "so": {
+          "reference": 2,
+          "recalled": 1,
+          "recall": 0.5
+        },
+        "uh": {
+          "reference": 5,
+          "recalled": 0,
+          "recall": 0.0
+        },
+        "you know": {
+          "reference": 2,
+          "recalled": 1,
+          "recall": 0.5
+        },
+        "like": {
+          "reference": 2,
+          "recalled": 0,
+          "recall": 0.0
+        }
+      },
+      "gate_pass": false,
+      "words_matched": 31,
+      "reference_words": 163,
+      "hypothesis_words": 71
+    },
+    "timing_monotonic": false,
+    "timing_violations": [
+      "word 1 'are': start before previous start",
+      "word 1 'are': end before previous end",
+      "word 5 \"thornton's\": start before previous start",
+      "word 5 \"thornton's\": end before previous end",
+      "word 7 'round': end before previous end",
+      "word 9 'by': start before previous start",
+      "word 9 'by': end before previous end",
+      "word 15 'to': start before previous start",
+      "word 16 'fi': start before previous start",
+      "word 16 'fi': end before previous end",
+      "word 18 'shortly': end before previous end",
+      "word 19 'fromc': start before previous start",
+      "word 20 'connector': end before previous end",
+      "word 24 'frame': end before previous end",
+      "word 26 'disney': start before previous start",
+      "word 27 'w': end before previous end",
+      "word 29 'self': end before previous end",
+      "word 34 'and': start before previous start",
+      "word 34 'and': end before previous end",
+      "word 36 'of': start before previous start",
+      "word 36 'of': end before previous end",
+      "word 37 'key': end before previous end",
+      "word 39 'remote': start before previous start",
+      "word 39 'remote': end before previous end",
+      "word 41 'traffic': end before previous end",
+      "word 43 'ass': start before previous start",
+      "word 43 'ass': end before previous end",
+      "word 44 'light': end before start",
+      "word 44 'light': end before previous end",
+      "word 45 'mm': start before previous start",
+      "word 49 'know': start before previous start",
+      "word 49 'know': end before previous end",
+      "word 56 'monkey': end before start",
+      "word 56 'monkey': end before previous end",
+      "word 57 'alert': start before previous start"
+    ],
+    "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never rate limit monkey Alert M so we notice problems before users do that is the overall shape",
+    "chunk_latency": {
+      "count": 333,
+      "p50_ms": 118.52420819923282,
+      "p95_ms": 126.68113308027387,
+      "max_ms": 226.7423749435693
+    },
+    "partial_updates": 308,
+    "partials": [
+      {
+        "audio_ms": 160,
+        "text": "Yeah."
+      },
+      {
+        "audio_ms": 320,
+        "text": "Mm-hmm."
+      },
+      {
+        "audio_ms": 480,
+        "text": "Yeah."
+      },
+      {
+        "audio_ms": 640,
+        "text": "So"
+      },
+      {
+        "audio_ms": 800,
+        "text": "So let me."
+      },
+      {
+        "audio_ms": 960,
+        "text": "So let me"
+      },
+      {
+        "audio_ms": 1120,
+        "text": "So let me start."
+      },
+      {
+        "audio_ms": 1280,
+        "text": "So let me start with the"
+      },
+      {
+        "audio_ms": 1440,
+        "text": "So let me start with the record."
+      },
+      {
+        "audio_ms": 1600,
+        "text": "So let me start with the request."
+      },
+      {
+        "audio_ms": 1760,
+        "text": "So let me start with the requirement."
+      },
+      {
+        "audio_ms": 2080,
+        "text": "So let me start with the requirement for"
+      },
+      {
+        "audio_ms": 2240,
+        "text": "So let me start with the requirements."
+      },
+      {
+        "audio_ms": 2720,
+        "text": "So, let me start with the requirements."
+      },
+      {
+        "audio_ms": 2880,
+        "text": "So let me start with the requirements. Fum."
+      },
+      {
+        "audio_ms": 3040,
+        "text": "So let me start with the requirements. Finlam."
+      },
+      {
+        "audio_ms": 3200,
+        "text": "So let me start with the requirements. Um we"
+      },
+      {
+        "audio_ms": 3360,
+        "text": "So let me start with the requirements. We are"
+      },
+      {
+        "audio_ms": 3520,
+        "text": "So let me start with the requirements. We are building."
+      },
+      {
+        "audio_ms": 3680,
+        "text": "So let me start with the requirements. We are building a"
+      },
+      {
+        "audio_ms": 3840,
+        "text": "So let me start with the requirements. Mmm, we are building a link."
+      },
+      {
+        "audio_ms": 4160,
+        "text": "So let me start with the requirements. Mmm, we are building a link short."
+      },
+      {
+        "audio_ms": 4320,
+        "text": "So let me start with the requirements. Mmm, we are building a link shortener."
+      },
+      {
+        "audio_ms": 4480,
+        "text": "So let me start with the requirements. Mmm, we are building a link shortener and"
+      },
+      {
+        "audio_ms": 4640,
+        "text": "So let me start with the requirements. Mmm, we are building a link shortener and requirement."
+      },
+      {
+        "audio_ms": 4800,
+        "text": "So let me start with the requirements. Mmm, we are building a link shortener and required."
+      },
+      {
+        "audio_ms": 4960,
+        "text": "So let me start with the requirements. We are building a link shortener and reads."
+      },
+      {
+        "audio_ms": 5120,
+        "text": "So let me start with the requirements. We are building a link shortener and reads will be a bit more."
+      },
+      {
+        "audio_ms": 5280,
+        "text": ""
+      },
+      {
+        "audio_ms": 6080,
+        "text": "With the requirements by."
+      },
+      {
+        "audio_ms": 6240,
+        "text": ""
+      },
+      {
+        "audio_ms": 7520,
+        "text": "So"
+      },
+      {
+        "audio_ms": 7680,
+        "text": "So the"
+      },
+      {
+        "audio_ms": 7840,
+        "text": "We are building a link shortener and reads will outnumber reads by a huge margin. So the first"
+      },
+      {
+        "audio_ms": 8000,
+        "text": "We are building a link shortener and reads will outnumber reads by a huge margin. So, the first thing."
+      },
+      {
+        "audio_ms": 8160,
+        "text": "We are building a link shortener and reads will outnumber reads by a huge margin. So the first thing I want to do is."
+      },
+      {
+        "audio_ms": 8320,
+        "text": "We are building a link shortener and reads will outnumber reads by a huge margin. So the first thing I would do."
+      },
+      {
+        "audio_ms": 8480,
+        "text": "We are building a link shortener and reads will outnumber reads by a huge margin. So the first thing I would do is."
+      },
+      {
+        "audio_ms": 8640,
+        "text": "We are building the link shortener and reads will outnumber reads by a huge margin. So the first thing I would do is"
+      },
+      {
+        "audio_ms": 8800,
+        "text": "We are building the link shortener and reads will outnumber reds by a huge margin. So the first thing I would do is"
+      },
+      {
+        "audio_ms": 8960,
+        "text": "We are building the link Thorntoner and Reeds will outnumber Reids by a huge margin. So the first thing I would do is separate"
+      },
+      {
+        "audio_ms": 9120,
+        "text": "We are building the link Thornton and reads will outnumber reads by a huge margin. So the first thing I would do is separate the"
+      },
+      {
+        "audio_ms": 9440,
+        "text": "We are building the link Thornton reads while outnumber reads by a huge margin. So the first thing I would do is separate the red."
+      },
+      {
+        "audio_ms": 9600,
+        "text": "We are building the link Thornton's will outnumber rights by a huge margin. So the first thing I would do is separate the red."
+      },
+      {
+        "audio_ms": 9760,
+        "text": "We are building the link Thornton's will outnumber rights by a huge margin. So the first thing I would do is separate the red pennet."
+      },
+      {
+        "audio_ms": 9920,
+        "text": "We are building the link Thornton's little outnumber rights by a huge margin. So the first thing I would do is separate the red pennets from"
+      },
+      {
+        "audio_ms": 10080,
+        "text": "We are building the link Thornton's little route number rights by a huge margin. So the first thing I would do is separate the red prints from the red."
+      },
+      {
+        "audio_ms": 10240,
+        "text": "We are building the link Thornton's little round number rights by a huge margin. So the first thing I would do is separate the red penetrates from the right pen."
+      },
+      {
+        "audio_ms": 10400,
+        "text": "We are building the link Thornton's little round number. So the first thing I would do is separate the red pennets from the right pen."
+      },
+      {
+        "audio_ms": 10560,
+        "text": "We are building the link Thornton's little round number. So the first thing I would do is separate the red penetrates from the right pen."
+      },
+      {
+        "audio_ms": 10720,
+        "text": "We are building the link Thornton's little round number by a huge margin. So the first thing I would do is separate the red penetrate from the right pen."
+      },
+      {
+        "audio_ms": 10880,
+        "text": "We are building the link Thornton's little round number by the huge margin. So the first thing I would do is separate the red penetrate from the right pen."
+      },
+      {
+        "audio_ms": 11040,
+        "text": "We are building the link Thornton's little round number by the margin. So the first thing I would do is separate the red penetrates from the red pen."
+      },
+      {
+        "audio_ms": 11200,
+        "text": "We are building the link Thornton's little round number by the margin. So the first thing I would do is separate the red pen from the right path. So"
+      },
+      {
+        "audio_ms": 11360,
+        "text": "We are building the link Thornton's little round number by the margin. So the first thing I would do is separate the red pen from the right path."
+      },
+      {
+        "audio_ms": 11520,
+        "text": "We are building the link Thornton's little round number by the men. So the first thing I would do is separate the red pen from the right path. The right."
+      },
+      {
+        "audio_ms": 11680,
+        "text": "We are building the link Thornton's little round number by the m so the first thing I would do is separate the red path from the red path. So right"
+      },
+      {
+        "audio_ms": 11840,
+        "text": "We are building the link Thornton's little round number by the med So the first thing I would do is separate the red path from the right path the right"
+      },
+      {
+        "audio_ms": 12000,
+        "text": "We are building the link Thornton's little round number by the med So the first thing I would do is separate the red path from the right path. The right."
+      },
+      {
+        "audio_ms": 12160,
+        "text": "We are building the link Thornton's little round number by the med So the first thing I would do is separate the red path from the right path. The right"
+      },
+      {
+        "audio_ms": 12320,
+        "text": "We are building the link Thornton's little round number by the medic the first thing I would do is separate the red pen from the right path. The right."
+      },
+      {
+        "audio_ms": 12480,
+        "text": "We are building the link Thornton's little round number by the medium I would do is separate the red path from the right path. The right."
+      },
+      {
+        "audio_ms": 12640,
+        "text": "We are building the link Thornton's little round number by the med first thing I would do is separate the red pen from the right path. The right I would generate."
+      },
+      {
+        "audio_ms": 12800,
+        "text": "We are building the link Thornton's little round number by the media, I would do, is that the red path from the right path. The right I would generate."
+      },
+      {
+        "audio_ms": 12960,
+        "text": "We are building the link Thornton's little round number by the media do as the red path from the right path. The right I would generate"
+      },
+      {
+        "audio_ms": 13120,
+        "text": "We are building the link Thornton's little round number by the media do is there the red path from the right path. The right I would generate the"
+      },
+      {
+        "audio_ms": 13280,
+        "text": "We are building the link Thornton's little round number by the media is the red pen from the right path. The right I would generate the short."
+      },
+      {
+        "audio_ms": 13440,
+        "text": "We are building the link Thornton's little round number by the media separate the red pen from the right path. The right I would generate a short"
+      },
+      {
+        "audio_ms": 13600,
+        "text": "We are building the link Thornton's little round number by the media from the right path. The right I would generate a short unit."
+      },
+      {
+        "audio_ms": 13760,
+        "text": "We are building the link Thornton's little round number by the media from the right path. The right I would generate a short unique path."
+      },
+      {
+        "audio_ms": 13920,
+        "text": "We are building the link Thornton's little round number by the media. The right I would generate a short unique pain."
+      },
+      {
+        "audio_ms": 14080,
+        "text": "We are building the link Thornton's little round number by the media from the red path. The right and I would generate a short unique path."
+      },
+      {
+        "audio_ms": 14240,
+        "text": "We are building the link Thornton's little round number by the media from the right path."
+      },
+      {
+        "audio_ms": 14400,
+        "text": "We are building the link Thornton's little round number by the media from the right path. I would generate a short unique tree."
+      },
+      {
+        "audio_ms": 14560,
+        "text": "We are building the link Thornton's little round number by the media from the right path from right I would generate a short unique tree."
+      },
+      {
+        "audio_ms": 14720,
+        "text": "We are building the link Thornton's little round number by the media from the right path from the right I would generate a short unique tree"
+      },
+      {
+        "audio_ms": 14880,
+        "text": "We are building the link Thornton's little round number by the media from the right path the right I would generate a short unique tree"
+      },
+      {
+        "audio_ms": 15040,
+        "text": "We are building the link Thornton's little round number by the media from the path I write I would generate a short unique pay."
+      },
+      {
+        "audio_ms": 15200,
+        "text": "We are building the link Thornton's little round number by the media from the house I would generate a short unique tree."
+      },
+      {
+        "audio_ms": 15360,
+        "text": "We are building the link Thornton's little round number by the media from the sentiment. I would generate a short unique."
+      },
+      {
+        "audio_ms": 15520,
+        "text": "We are building the link Thornton's little round number by the media from the sample I would generate a short unique probably from an"
+      },
+      {
+        "audio_ms": 15680,
+        "text": "We are building the link Thornton's little round number by the media from the surface to write I would generate a short unique probably from an"
+      },
+      {
+        "audio_ms": 15840,
+        "text": "We are building the link Thornton's little round number by the media from the surface I would generate a short unique"
+      },
+      {
+        "audio_ms": 16000,
+        "text": "We are building the link Thornton's little round number by the media from the surface to right I would generate a short unique"
+      },
+      {
+        "audio_ms": 16160,
+        "text": "We are building the link Thornton's little round number by the media from the surface to write I would generate a short moment."
+      },
+      {
+        "audio_ms": 16320,
+        "text": "We are building the link Thornton's little round number by the media from the surface to I would generate a short unique tree Probably from an incrementing count."
+      },
+      {
+        "audio_ms": 16480,
+        "text": "We are building the link Thornton's little round number by the media from the surface to I would generate a short unique counter."
+      },
+      {
+        "audio_ms": 16640,
+        "text": "We are building the link Thornton's little round number by the media from the surface to probably from an incrementing counter."
+      },
+      {
+        "audio_ms": 16800,
+        "text": "We are building the link Thornton's little round number by the media from the surface to I would generate a short unique counter."
+      },
+      {
+        "audio_ms": 16960,
+        "text": "We are building the link Thornton's little round number by the media from the surface to I would generate a short unique tree probably from an incrementing counter."
+      },
+      {
+        "audio_ms": 17120,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi would generate a short unique counter."
+      },
+      {
+        "audio_ms": 17280,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Woodenique."
+      },
+      {
+        "audio_ms": 17440,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wooden short unit probably from an incrementing counter for return."
+      },
+      {
+        "audio_ms": 17600,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood short you make"
+      },
+      {
+        "audio_ms": 17760,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood short unique probably from an incrementing counter for reits unique."
+      },
+      {
+        "audio_ms": 17920,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood short and eight probably from an incrementing counter for reits you know a"
+      },
+      {
+        "audio_ms": 18080,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood short you make an incrementing counter for reeds you know."
+      },
+      {
+        "audio_ms": 18240,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood short probably from an incrementing counter for re it's you know a small"
+      },
+      {
+        "audio_ms": 18400,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood short probably from an incrementing counter for re it you know a small"
+      },
+      {
+        "audio_ms": 18560,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood short. Probably from an incrementing counter. For re it, you know, a small set of."
+      },
+      {
+        "audio_ms": 18720,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly from an incrementing counter for re it's you know a small set of layers."
+      },
+      {
+        "audio_ms": 18880,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly from an incrementing counter for reads, you know, a small set of links."
+      },
+      {
+        "audio_ms": 19040,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly from an incrementing counter for re it's you know a small set of links"
+      },
+      {
+        "audio_ms": 19200,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly from an incrementing counter for reads you know a small set of links is extremely"
+      },
+      {
+        "audio_ms": 19360,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly from an incrementing counter. For reads, you know, a small set of links is extremely."
+      },
+      {
+        "audio_ms": 19520,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly from an incrementing counter for reads you know a small set of links is extremely"
+      },
+      {
+        "audio_ms": 19680,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly probably from an incrementing counter. For reads, you know, a small set of links is extremely"
+      },
+      {
+        "audio_ms": 19840,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly."
+      },
+      {
+        "audio_ms": 20320,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. From an incrementing counter, from reads, you know a small set of links is extremely popular."
+      },
+      {
+        "audio_ms": 20480,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromcrement incounter for reads you know a small set of links is extremely popular."
+      },
+      {
+        "audio_ms": 20640,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromcenting Counter for Meads you know a small set of links is extremely popular."
+      },
+      {
+        "audio_ms": 20800,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromcounter for reeds, you know, a small set of links is extremely popular."
+      },
+      {
+        "audio_ms": 20960,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Counter for reads, you know, a small set of links is extremely popular."
+      },
+      {
+        "audio_ms": 21120,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Conter for reads you know a small set of links is extremely popular."
+      },
+      {
+        "audio_ms": 21280,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Cons, you know, a small set of links is extremely popular."
+      },
+      {
+        "audio_ms": 21440,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Con for reads, you know, a small set of links is extremely popular. So I would."
+      },
+      {
+        "audio_ms": 21600,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Con for reads, you know, a small set of links is extremely popular. So I would put a"
+      },
+      {
+        "audio_ms": 21760,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connect for reads, you know, a small set of links is extremely popular. So I would put a camera."
+      },
+      {
+        "audio_ms": 21920,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connect for reads, you know, a small set of links is extremely popular. So I would put a cash."
+      },
+      {
+        "audio_ms": 22080,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector reads, you know, a small set of links is extremely popular. So I would put a cash in"
+      },
+      {
+        "audio_ms": 22240,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector, a small set of links is extremely popular. So I would put a cache in front."
+      },
+      {
+        "audio_ms": 22400,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector, a small set of links is extremely popular. So I would put a cache in front of."
+      },
+      {
+        "audio_ms": 22560,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector of Links is extremely popular."
+      },
+      {
+        "audio_ms": 22720,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector, a small set of links is extremely popular. So I would put a cache in front of the data."
+      },
+      {
+        "audio_ms": 22880,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Small Set of Links is extremely popular. So I would put a cache in front of the database."
+      },
+      {
+        "audio_ms": 23040,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector said of links is extremely popular. So I would put a cache in front of the database for"
+      },
+      {
+        "audio_ms": 23200,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector So I would put a cache in front of the database flick."
+      },
+      {
+        "audio_ms": 23360,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector is extremely popular. So I would put a cache in front of the database flick."
+      },
+      {
+        "audio_ms": 23680,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Inks is extremely popular. So I would put a cache in front of the database flick."
+      },
+      {
+        "audio_ms": 23840,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Inside in front of the database flick ready."
+      },
+      {
+        "audio_ms": 24000,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Inside in front of the database flick redis."
+      },
+      {
+        "audio_ms": 24160,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Inspirely popular so I would put a cash in front of the database flick Redis with"
+      },
+      {
+        "audio_ms": 24320,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dreamly popular. So I would put a cash in front of the database flick. Redis with a"
+      },
+      {
+        "audio_ms": 24480,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dreamly popular. So I would put a cache in front of the database flick. Redis with a"
+      },
+      {
+        "audio_ms": 24640,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream popular. So I would put a cache in front of the database flick. Redis with a lease."
+      },
+      {
+        "audio_ms": 24800,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream pillar. So I would put a cache in front of the database flick, red ease with a least"
+      },
+      {
+        "audio_ms": 24960,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dreamer. So I would put a cache in front of the database flick, red ease with a leased receiver."
+      },
+      {
+        "audio_ms": 25120,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream So I would put a cash in front of the data base flick redies with a least recently"
+      },
+      {
+        "audio_ms": 25280,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream So I would put a cache in front of the database flick redies with a least recently used."
+      },
+      {
+        "audio_ms": 25440,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream so I would put a cash in front of the data base flick redies with a least recently used."
+      },
+      {
+        "audio_ms": 25600,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream so I would put a cameras in front of the data base flick redies with a least recently used eviction."
+      },
+      {
+        "audio_ms": 25760,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream so I would put a carish in front of the data base like Rediz with a least recently used eviction."
+      },
+      {
+        "audio_ms": 25920,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream so I would put a cameras in front of the database like Rediz with a least recently used eviction public."
+      },
+      {
+        "audio_ms": 26080,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dreams in front of the database, like Redis, with a least recently used eviction policy."
+      },
+      {
+        "audio_ms": 26240,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would put a cash in front of the database, like would ease with a least recently used eviction policy."
+      },
+      {
+        "audio_ms": 26400,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would in front of the data base like Redis with a least recently used eviction policy."
+      },
+      {
+        "audio_ms": 26560,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would of the data base like redis with a least recently used eviction policy."
+      },
+      {
+        "audio_ms": 26720,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would have the data base like red ease with a least recently used eviction policy."
+      },
+      {
+        "audio_ms": 26880,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would redise with a least recently used eviction policy."
+      },
+      {
+        "audio_ms": 27040,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would front of the data base flick red ease with a least recently used eviction policy."
+      },
+      {
+        "audio_ms": 27200,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame the database like a least recently used eviction policy."
+      },
+      {
+        "audio_ms": 27360,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame database like a least recently used eviction policy."
+      },
+      {
+        "audio_ms": 27520,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dot a page flick red east with a least recently used eviction policy"
+      },
+      {
+        "audio_ms": 27680,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots flick redies with a least recently used eviction policy"
+      },
+      {
+        "audio_ms": 27840,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots flick redies with a least recently used eviction policy."
+      },
+      {
+        "audio_ms": 28000,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots like red east with a least recently used eviction policy The data"
+      },
+      {
+        "audio_ms": 28160,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots ready with a least recently used eviction policy. The database."
+      },
+      {
+        "audio_ms": 28320,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots ready as with a least recently used eviction policy. The database itself."
+      },
+      {
+        "audio_ms": 28480,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots with a least recently used eviction policy The database itself"
+      },
+      {
+        "audio_ms": 28960,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots with a least recently used eviction policy. The database itself can be a"
+      },
+      {
+        "audio_ms": 29120,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots at least recently used eviction policy. The database itself can be a"
+      },
+      {
+        "audio_ms": 29280,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots recently used eviction policy. The database itself can be a simple"
+      },
+      {
+        "audio_ms": 29600,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots recently used eviction policy. The database itself can be a simple key."
+      },
+      {
+        "audio_ms": 29760,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots and leave used eviction policy. The database itself can be a simple key value."
+      },
+      {
+        "audio_ms": 29920,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots. The database itself can be a simple key value."
+      },
+      {
+        "audio_ms": 30080,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots D use Diviction Policy. The database itself can be a simple key value state."
+      },
+      {
+        "audio_ms": 30240,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Dis Diviction Policy The database itself can be a simple key value store."
+      },
+      {
+        "audio_ms": 30400,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Discon Policy. The database itself can be a simple key value store."
+      },
+      {
+        "audio_ms": 30560,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Dischin Policy The database itself can be a simple key value store."
+      },
+      {
+        "audio_ms": 30720,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney A database itself can be a simple key value store."
+      },
+      {
+        "audio_ms": 30880,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney Wissy."
+      },
+      {
+        "audio_ms": 31040,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W C a database itself can be a simple key value store. Um"
+      },
+      {
+        "audio_ms": 31200,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Case itself can be a simple key value store. Mm."
+      },
+      {
+        "audio_ms": 31360,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Core Can be a simple key value store. M."
+      },
+      {
+        "audio_ms": 31520,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Center base itself can be a simple key value store. Aim participation is a statement."
+      },
+      {
+        "audio_ms": 31680,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Catabase itself can be a simple key value store. Aim partition"
+      },
+      {
+        "audio_ms": 31840,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Catabase itself can be a simple key value store. M partition"
+      },
+      {
+        "audio_ms": 32000,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W C the database itself can be a simple key value store. Partitioned by a"
+      },
+      {
+        "audio_ms": 32160,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W C A data base itself can be a simple key value store. Mm partitioned by a simple store"
+      },
+      {
+        "audio_ms": 32320,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Cut the data base itself can be a simple key value store. M partitioned by a similar store"
+      },
+      {
+        "audio_ms": 32480,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W C the data base itself can be a simple key value store. M partitioned by a simmer."
+      },
+      {
+        "audio_ms": 32640,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W C database itself can be a simple key value store. M partitioned by a similar."
+      },
+      {
+        "audio_ms": 32800,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can a base and self can be a simple key value store. Mm, partitioned by a similar key."
+      },
+      {
+        "audio_ms": 32960,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Canself can be a simple key value store. Mm partitioned by a similar key."
+      },
+      {
+        "audio_ms": 33120,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can Self can be a simple key value store. M partitioned by a similar key."
+      },
+      {
+        "audio_ms": 33280,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self can be a simple key value store. M partitioned by a similar key."
+      },
+      {
+        "audio_ms": 33440,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self key value store. M partitioned by a similar key."
+      },
+      {
+        "audio_ms": 33600,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self be a simple key value store. M partitioned by a similar key."
+      },
+      {
+        "audio_ms": 33760,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Yes, simple key value store. Mm partitioned by a similar key. So"
+      },
+      {
+        "audio_ms": 33920,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple K value store M partitioned by a similar key. So"
+      },
+      {
+        "audio_ms": 34080,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple K value store M partitioned by a smash of the K so the"
+      },
+      {
+        "audio_ms": 34240,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple you store. M partitioned by a smash of the key. So the main"
+      },
+      {
+        "audio_ms": 34400,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple heavy store. So the main"
+      },
+      {
+        "audio_ms": 34560,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple hell you store partitioned by a smash of the key so the main trade"
+      },
+      {
+        "audio_ms": 34720,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple he store partitioned by a smash of the key so the main trade off"
+      },
+      {
+        "audio_ms": 34880,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple he stored by a smash of the key so the main trade off is"
+      },
+      {
+        "audio_ms": 35040,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple hearing by a swash of the clea so the main trade off is"
+      },
+      {
+        "audio_ms": 35200,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple heads in partitioned by a smash of the key So the main trade-off is confirmed."
+      },
+      {
+        "audio_ms": 35360,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yesterday So the main trade-off is consistent"
+      },
+      {
+        "audio_ms": 35520,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head y m partitioned by a smash of the key So the main trade-off is consistency"
+      },
+      {
+        "audio_ms": 35680,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemen partitioned by a Smash of the Klee. So the main trade-off is consistency of"
+      },
+      {
+        "audio_ms": 35840,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yem partitioned by a smash of the key So the main trade-off is consistency versus"
+      },
+      {
+        "audio_ms": 36160,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemet partitioned by Smash of the key So the main trade-off is consistency versus light."
+      },
+      {
+        "audio_ms": 36320,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemetitioned by a tiny of the key So the main trade-off is consistency versus latency."
+      },
+      {
+        "audio_ms": 36480,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemet I should latency"
+      },
+      {
+        "audio_ms": 36640,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth hang of the key So the main trade-off is consistency versus latency."
+      },
+      {
+        "audio_ms": 36800,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth hash of the key So the main trade-off is consistency versus latency"
+      },
+      {
+        "audio_ms": 36960,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemethus of the key So the main trade-off is consistency versus latency."
+      },
+      {
+        "audio_ms": 37120,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I shouldn't say"
+      },
+      {
+        "audio_ms": 37280,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of the key so the main trade-off is consistency versus latency"
+      },
+      {
+        "audio_ms": 37440,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so the main trade-off is consistency versus latency. Mm."
+      },
+      {
+        "audio_ms": 37600,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key So the main trade-off is consistency versus latency."
+      },
+      {
+        "audio_ms": 37760,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key So the main trade-off is consistency versus latency"
+      },
+      {
+        "audio_ms": 37920,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so the main trade-off is consistency versus latency I would expect."
+      },
+      {
+        "audio_ms": 38080,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so the main trade-off is consistency versus latency. I would"
+      },
+      {
+        "audio_ms": 38240,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so the main trade-off is consistency versus latency. I would accept"
+      },
+      {
+        "audio_ms": 38400,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so the main trade off is consistency versus latency. I would accept"
+      },
+      {
+        "audio_ms": 38560,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote the main trade-off is consistency versus latency I would accept lately"
+      },
+      {
+        "audio_ms": 38720,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote the main trade off is consistency versus latency I would accept slightly"
+      },
+      {
+        "audio_ms": 38880,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote main trade off is consistency versus latency. I would accept slightly stayoff."
+      },
+      {
+        "audio_ms": 39040,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain trade off is consistency versus latency. I would accept slightly stable"
+      },
+      {
+        "audio_ms": 39200,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain train off is consistency versus latency. I would accept slightly stale readoff"
+      },
+      {
+        "audio_ms": 39360,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic versus latency. I would accept slightly stale reads."
+      },
+      {
+        "audio_ms": 39520,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is consistency versus latency. I would accept slightly stale reads from"
+      },
+      {
+        "audio_ms": 39680,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is consistency versus latency. I would accept slightly stale reads from replace."
+      },
+      {
+        "audio_ms": 39840,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is insistency versus latency I would accept slightly stale reads from replicant"
+      },
+      {
+        "audio_ms": 40000,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is assistancy versus latency I would accept slightly stale reads from requitance."
+      },
+      {
+        "audio_ms": 40160,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is assigned versus latency I would accept slightly stale reads from requitance you know"
+      },
+      {
+        "audio_ms": 40320,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is assived latency I would accept slightly stale reads from replicas you know"
+      },
+      {
+        "audio_ms": 40480,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is assused latency I would accept slightly stale reads from replicas you know because"
+      },
+      {
+        "audio_ms": 40640,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is assused latency I would accept slightly stale reads from replicas you know because of"
+      },
+      {
+        "audio_ms": 40800,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass latency I would accept slightly stale reads from replicas you know because of"
+      },
+      {
+        "audio_ms": 40960,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass latency I would accept slightly stale reads from replicas you know because of short latency."
+      },
+      {
+        "audio_ms": 41120,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass lunc. I would accept slightly stale reads from replicas, you know, because of short links."
+      },
+      {
+        "audio_ms": 41280,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass link I would accept slightly stale reads from replicas, you know, because of short link on."
+      },
+      {
+        "audio_ms": 41440,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass lm I would accept slightly stale reads from replicas, you know, because of short link almost."
+      },
+      {
+        "audio_ms": 41600,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass lit I would accept slightly stale reads from replicas you know because of short link almost"
+      },
+      {
+        "audio_ms": 41760,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass literally."
+      },
+      {
+        "audio_ms": 41920,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass l I would accept slightly stale reads from replicas you know because of short link almost never change"
+      },
+      {
+        "audio_ms": 42080,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm, I would accept slightly stale reads from replicas, you know, because of short link almost never changing."
+      },
+      {
+        "audio_ms": 42240,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I would accept slightly stale reads from replicas, you know, because of short link almost never changes."
+      },
+      {
+        "audio_ms": 42400,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I would accept a slightly stale reads from replicas, you know, because of short link almost never changes."
+      },
+      {
+        "audio_ms": 42560,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I would accept slightly stale reads from replicas, you know, because of short link almost never changes."
+      },
+      {
+        "audio_ms": 42720,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I except slightly stale reads from replicas you know because of short link almost never changes"
+      },
+      {
+        "audio_ms": 42880,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect lightly stay half reads from replicas you know because of short link almost never changes"
+      },
+      {
+        "audio_ms": 43040,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect slightly stale reads from replicas you know because of short link almost never changes"
+      },
+      {
+        "audio_ms": 43200,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expectly stale reads from recklicans you know because of short link almost never changes"
+      },
+      {
+        "audio_ms": 43360,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expectly slow reads from recklicas you know because of short link almost never changes"
+      },
+      {
+        "audio_ms": 43520,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect reads from replicas you know because of short link almost never changes"
+      },
+      {
+        "audio_ms": 43680,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expects from recklicans, you know, because of short link almost never changes."
+      },
+      {
+        "audio_ms": 43840,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect from replicas you know because of short link almost never changes"
+      },
+      {
+        "audio_ms": 44000,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expects from Requicas, you know, because of short link almost never changes Finally I would"
+      },
+      {
+        "audio_ms": 44160,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect from replicas, you know, because of short link almost never changes Finally I would add"
+      },
+      {
+        "audio_ms": 44320,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect replicants you know because of short link almost never changes Finally I would add"
+      },
+      {
+        "audio_ms": 44480,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because of short link almost never changes Finally I would add right"
+      },
+      {
+        "audio_ms": 44640,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because of short link almost never changes Finally I would add rate limit"
+      },
+      {
+        "audio_ms": 44800,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect because of short link almost never changes Finally I would add rate limiting"
+      },
+      {
+        "audio_ms": 44960,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because of short link almost never changes signally I would add rate limiting and"
+      },
+      {
+        "audio_ms": 45120,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because of short link almost never changes"
+      },
+      {
+        "audio_ms": 45440,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because short link almost never changes"
+      },
+      {
+        "audio_ms": 45600,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because Short link almost never changing Signally I would add rate limiting and monitoring"
+      },
+      {
+        "audio_ms": 45760,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because Sky almost never changes"
+      },
+      {
+        "audio_ms": 45920,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because Sloven never changes"
+      },
+      {
+        "audio_ms": 46080,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S almost never changes"
+      },
+      {
+        "audio_ms": 46240,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alpha never changes like a"
+      },
+      {
+        "audio_ms": 46400,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never changed Finally I would add rate limiting and monitoring like alert"
+      },
+      {
+        "audio_ms": 46560,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never changes like alerts"
+      },
+      {
+        "audio_ms": 46720,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never signed rate limiting and monitoring like alerts on"
+      },
+      {
+        "audio_ms": 46880,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never finally I would add rate limiting and monitoring like alerts on"
+      },
+      {
+        "audio_ms": 47040,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never finally I would add rate limiting and monitoring like alerts on cash"
+      },
+      {
+        "audio_ms": 47200,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never"
+      },
+      {
+        "audio_ms": 47360,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph nevering like alerts on couch hit rate"
+      },
+      {
+        "audio_ms": 47520,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never finally I would add rate limiting and monitoring like alerts on couch hit rate"
+      },
+      {
+        "audio_ms": 47680,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph nevering like alerts on count hit ratio."
+      },
+      {
+        "audio_ms": 47840,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph nevering like alerts on cash hit ratingo"
+      },
+      {
+        "audio_ms": 48000,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph nevering like alerts on cash hit rate"
+      },
+      {
+        "audio_ms": 48160,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never"
+      },
+      {
+        "audio_ms": 48320,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph nevering like alerts on cash hit ratio Mm."
+      },
+      {
+        "audio_ms": 48480,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph nevering like alerts on cash hit rate"
+      },
+      {
+        "audio_ms": 48640,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph nevering like alerts on cash hit ratio"
+      },
+      {
+        "audio_ms": 48800,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph nevering like alerts on cash hit ratio m so"
+      },
+      {
+        "audio_ms": 48960,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph nevering like alerts on cash hit ratio um so we know"
+      },
+      {
+        "audio_ms": 49120,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never rate limiting and monitoring like alerts on cash hit rate"
+      },
+      {
+        "audio_ms": 49280,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never rate limiting and monitoring like alerts on cash hit ratio so we notice"
+      },
+      {
+        "audio_ms": 49600,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never rate limiting and monitoring like alerts on catch hit ratio M so we notice problems"
+      },
+      {
+        "audio_ms": 49760,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never rate limit and monitoring like alerts on couch hit ratio m so we notice problems"
+      },
+      {
+        "audio_ms": 49920,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never rate limit monitoring like alerts on cash hit ratio so we notice problems before"
+      },
+      {
+        "audio_ms": 50080,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never rate limit monitoring like alerts on couch hit race problems before you"
+      },
+      {
+        "audio_ms": 50240,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never rate limit monk alerts on count hit ratio mm so we notice problems before user"
+      },
+      {
+        "audio_ms": 50400,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never rate limit monitoring So we notice problems before users"
+      },
+      {
+        "audio_ms": 50560,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never rate limit monk on count hit ratio mm so we notice problems before users do"
+      },
+      {
+        "audio_ms": 50720,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never rate limit monkey alerts on couch hit ratio M so we notice problems before users do"
+      },
+      {
+        "audio_ms": 50880,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never rate limit monkey Alerts on cash hit ratio M so we notice problems before users do"
+      },
+      {
+        "audio_ms": 51040,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never rate limit monkey Alerts on couch hit ratio So we notice problems before users do"
+      },
+      {
+        "audio_ms": 51200,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never rate limit monkey Alerts on couch hit race from you So we notice problems before users do"
+      },
+      {
+        "audio_ms": 51360,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never rate limit monkey Alert hit race from go. So we notice problems before users do mm."
+      },
+      {
+        "audio_ms": 51520,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never rate limit monkey Alert race from you So we notice problems before users do mm."
+      },
+      {
+        "audio_ms": 51680,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never rate limit monkey Alert race from you so we notice problems before users do"
+      },
+      {
+        "audio_ms": 51840,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never rate limit monkey Alert ray from you so we notice problems before users do that is"
+      },
+      {
+        "audio_ms": 52000,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never rate limit monkey Alert range from you so we notice problems before users do that is the"
+      },
+      {
+        "audio_ms": 52160,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never rate limit monkey Alerting you So we notice problems before users do that is the"
+      },
+      {
+        "audio_ms": 52320,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never rate limit monkey Alert so we notice problems before users do that is the oval"
+      },
+      {
+        "audio_ms": 52480,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never rate limit monkey Alert So we notice problems before users do that is the overlooking"
+      },
+      {
+        "audio_ms": 52640,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never rate limit monkey Alerted problems before users do that is the overlook."
+      },
+      {
+        "audio_ms": 52800,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never rate limit monkey Alert So we notice problems before users do mm that is the oval."
+      },
+      {
+        "audio_ms": 52960,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never rate limit monkey Alert M so we notice problems before users do mm that is the ov lung so you"
+      },
+      {
+        "audio_ms": 53120,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never rate limit monkey Alert M so we notice problems before users do mm that is the ovuling shape."
+      },
+      {
+        "audio_ms": 53275,
+        "text": "We are building the link Thornton's little round number by the media from the surface to Fi Wood shortly. Fromc Connector Ins dream would frame dots Disney W Can self Y simple head yemeth and I of key so remote rain traffic is ass light Mm I expect you know because S alph never rate limit monkey Alert M So we notice problems before users do that is the ovuling shape"
+      }
+    ],
+    "words": [
+      {
+        "w": "we",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "are",
+        "s_ms": 0,
+        "e_ms": 80
+      },
+      {
+        "w": "building",
+        "s_ms": 0,
+        "e_ms": 80
+      },
+      {
+        "w": "the",
+        "s_ms": 0,
+        "e_ms": 80
+      },
+      {
+        "w": "link",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "thornton's",
+        "s_ms": 0,
+        "e_ms": 0
+      },
+      {
+        "w": "little",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "round",
+        "s_ms": 80,
+        "e_ms": 80
+      },
+      {
+        "w": "number",
+        "s_ms": 160,
+        "e_ms": 240
+      },
+      {
+        "w": "by",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "the",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "media",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "from",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "the",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "surface",
+        "s_ms": 160,
+        "e_ms": 160
+      },
+      {
+        "w": "to",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "fi",
+        "s_ms": 0,
+        "e_ms": 80
+      },
+      {
+        "w": "wood",
+        "s_ms": 0,
+        "e_ms": 160
+      },
+      {
+        "w": "shortly",
+        "s_ms": 80,
+        "e_ms": 80
+      },
+      {
+        "w": "fromc",
+        "s_ms": 0,
+        "e_ms": 240
+      },
+      {
+        "w": "connector",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "ins",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "dream",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "would",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "frame",
+        "s_ms": 80,
+        "e_ms": 80
+      },
+      {
+        "w": "dots",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "disney",
+        "s_ms": 0,
+        "e_ms": 240
+      },
+      {
+        "w": "w",
+        "s_ms": 0,
+        "e_ms": 80
+      },
+      {
+        "w": "can",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "self",
+        "s_ms": 80,
+        "e_ms": 80
+      },
+      {
+        "w": "y",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "simple",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "head",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "yemeth",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "and",
+        "s_ms": 0,
+        "e_ms": 80
+      },
+      {
+        "w": "i",
+        "s_ms": 160,
+        "e_ms": 240
+      },
+      {
+        "w": "of",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "key",
+        "s_ms": 80,
+        "e_ms": 80
+      },
+      {
+        "w": "so",
+        "s_ms": 160,
+        "e_ms": 240
+      },
+      {
+        "w": "remote",
+        "s_ms": 0,
+        "e_ms": 80
+      },
+      {
+        "w": "rain",
+        "s_ms": 0,
+        "e_ms": 160
+      },
+      {
+        "w": "traffic",
+        "s_ms": 80,
+        "e_ms": 80
+      },
+      {
+        "w": "is",
+        "s_ms": 160,
+        "e_ms": 320
+      },
+      {
+        "w": "ass",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "light",
+        "s_ms": 160,
+        "e_ms": 0
+      },
+      {
+        "w": "mm",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "i",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "expect",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "you",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "know",
+        "s_ms": 0,
+        "e_ms": 80
+      },
+      {
+        "w": "because",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "s",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "alph",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "never",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "rate",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "limit",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "monkey",
+        "s_ms": 160,
+        "e_ms": 0
+      },
+      {
+        "w": "alert",
+        "s_ms": 80,
+        "e_ms": 240
+      },
+      {
+        "w": "m",
+        "s_ms": 80,
+        "e_ms": 240
+      },
+      {
+        "w": "so",
+        "s_ms": 160,
+        "e_ms": 320
+      },
+      {
+        "w": "we",
+        "s_ms": 320,
+        "e_ms": 480
+      },
+      {
+        "w": "notice",
+        "s_ms": 480,
+        "e_ms": 880
+      },
+      {
+        "w": "problems",
+        "s_ms": 880,
+        "e_ms": 1360
+      },
+      {
+        "w": "before",
+        "s_ms": 1360,
+        "e_ms": 1680
+      },
+      {
+        "w": "users",
+        "s_ms": 1680,
+        "e_ms": 2160
+      },
+      {
+        "w": "do",
+        "s_ms": 2160,
+        "e_ms": 2320
+      },
+      {
+        "w": "that",
+        "s_ms": 3280,
+        "e_ms": 3440
+      },
+      {
+        "w": "is",
+        "s_ms": 3440,
+        "e_ms": 3600
+      },
+      {
+        "w": "the",
+        "s_ms": 3600,
+        "e_ms": 3760
+      },
+      {
+        "w": "overall",
+        "s_ms": 3760,
+        "e_ms": 4320
+      },
+      {
+        "w": "shape",
+        "s_ms": 4320,
+        "e_ms": 4880
+      }
+    ]
+  },
+  "offline": {
+    "score": {
+      "um_uh": {
+        "reference": 10,
+        "recalled": 10,
+        "hypothesis": 10,
+        "correct": 10,
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "by_kind": {
+        "um": {
+          "reference": 5,
+          "recalled": 5,
+          "recall": 1.0
+        },
+        "so": {
+          "reference": 2,
+          "recalled": 2,
+          "recall": 1.0
+        },
+        "uh": {
+          "reference": 5,
+          "recalled": 5,
+          "recall": 1.0
+        },
+        "you know": {
+          "reference": 2,
+          "recalled": 2,
+          "recall": 1.0
+        },
+        "like": {
+          "reference": 2,
+          "recalled": 2,
+          "recall": 1.0
+        }
+      },
+      "gate_pass": true,
+      "words_matched": 157,
+      "reference_words": 163,
+      "hypothesis_words": 161
+    },
+    "timing_monotonic": true,
+    "timing_violations": [],
+    "text": "So let me start with the requirements. Um, we are building a link shortener and reads will outnumber writes by a huge margin. So the first thing I would do is separate the red path from the write path. For writes, uh, I would generate a short unique key, um, probably from an incrementing counter. For reads, you know, a small set of links is extremely popular. Uh, so I would put a cache in front of the database, like, readies, with a least recently used eviction policy. Uh, the database itself can be a simple key value store, um, partitioned by a hash of the key. So, the main trade-off is consistency versus latency. Um, I would accept slightly stale reads from replicas, you know, because a short link almost never changes. Uh, finally, I would add rate limiting and monitoring, like, alerts on cache-hit ratio, um, so we notice problems before users do. Uh, that is the overall shape.",
+    "decode_ms": 515.5429169535637,
+    "words": [
+      {
+        "w": "so",
+        "s_ms": 160,
+        "e_ms": 400
+      },
+      {
+        "w": "let",
+        "s_ms": 480,
+        "e_ms": 720
+      },
+      {
+        "w": "me",
+        "s_ms": 720,
+        "e_ms": 880
+      },
+      {
+        "w": "start",
+        "s_ms": 880,
+        "e_ms": 1040
+      },
+      {
+        "w": "with",
+        "s_ms": 1040,
+        "e_ms": 1200
+      },
+      {
+        "w": "the",
+        "s_ms": 1200,
+        "e_ms": 1360
+      },
+      {
+        "w": "requirements",
+        "s_ms": 1360,
+        "e_ms": 2480
+      },
+      {
+        "w": "um",
+        "s_ms": 2480,
+        "e_ms": 3040
+      },
+      {
+        "w": "we",
+        "s_ms": 3040,
+        "e_ms": 3120
+      },
+      {
+        "w": "are",
+        "s_ms": 3120,
+        "e_ms": 3280
+      },
+      {
+        "w": "building",
+        "s_ms": 3280,
+        "e_ms": 3520
+      },
+      {
+        "w": "a",
+        "s_ms": 3520,
+        "e_ms": 3600
+      },
+      {
+        "w": "link",
+        "s_ms": 3600,
+        "e_ms": 3920
+      },
+      {
+        "w": "shortener",
+        "s_ms": 3920,
+        "e_ms": 4320
+      },
+      {
+        "w": "and",
+        "s_ms": 4400,
+        "e_ms": 4560
+      },
+      {
+        "w": "reads",
+        "s_ms": 4560,
+        "e_ms": 4880
+      },
+      {
+        "w": "will",
+        "s_ms": 4880,
+        "e_ms": 4960
+      },
+      {
+        "w": "outnumber",
+        "s_ms": 4960,
+        "e_ms": 5440
+      },
+      {
+        "w": "writes",
+        "s_ms": 5440,
+        "e_ms": 5760
+      },
+      {
+        "w": "by",
+        "s_ms": 5760,
+        "e_ms": 5920
+      },
+      {
+        "w": "a",
+        "s_ms": 5920,
+        "e_ms": 6000
+      },
+      {
+        "w": "huge",
+        "s_ms": 6000,
+        "e_ms": 6320
+      },
+      {
+        "w": "margin",
+        "s_ms": 6320,
+        "e_ms": 7120
+      },
+      {
+        "w": "so",
+        "s_ms": 7120,
+        "e_ms": 7280
+      },
+      {
+        "w": "the",
+        "s_ms": 7440,
+        "e_ms": 7600
+      },
+      {
+        "w": "first",
+        "s_ms": 7600,
+        "e_ms": 7840
+      },
+      {
+        "w": "thing",
+        "s_ms": 7840,
+        "e_ms": 8000
+      },
+      {
+        "w": "i",
+        "s_ms": 8000,
+        "e_ms": 8080
+      },
+      {
+        "w": "would",
+        "s_ms": 8080,
+        "e_ms": 8240
+      },
+      {
+        "w": "do",
+        "s_ms": 8240,
+        "e_ms": 8400
+      },
+      {
+        "w": "is",
+        "s_ms": 8400,
+        "e_ms": 8560
+      },
+      {
+        "w": "separate",
+        "s_ms": 8560,
+        "e_ms": 8960
+      },
+      {
+        "w": "the",
+        "s_ms": 8960,
+        "e_ms": 9120
+      },
+      {
+        "w": "red",
+        "s_ms": 9120,
+        "e_ms": 9440
+      },
+      {
+        "w": "path",
+        "s_ms": 9440,
+        "e_ms": 9680
+      },
+      {
+        "w": "from",
+        "s_ms": 9680,
+        "e_ms": 9840
+      },
+      {
+        "w": "the",
+        "s_ms": 9840,
+        "e_ms": 10000
+      },
+      {
+        "w": "write",
+        "s_ms": 10000,
+        "e_ms": 10240
+      },
+      {
+        "w": "path",
+        "s_ms": 10240,
+        "e_ms": 10880
+      },
+      {
+        "w": "for",
+        "s_ms": 10880,
+        "e_ms": 11120
+      },
+      {
+        "w": "writes",
+        "s_ms": 11120,
+        "e_ms": 11760
+      },
+      {
+        "w": "uh",
+        "s_ms": 11760,
+        "e_ms": 12160
+      },
+      {
+        "w": "i",
+        "s_ms": 12160,
+        "e_ms": 12240
+      },
+      {
+        "w": "would",
+        "s_ms": 12240,
+        "e_ms": 12400
+      },
+      {
+        "w": "generate",
+        "s_ms": 12400,
+        "e_ms": 12720
+      },
+      {
+        "w": "a",
+        "s_ms": 12720,
+        "e_ms": 12880
+      },
+      {
+        "w": "short",
+        "s_ms": 12880,
+        "e_ms": 13280
+      },
+      {
+        "w": "unique",
+        "s_ms": 13280,
+        "e_ms": 13600
+      },
+      {
+        "w": "key",
+        "s_ms": 13600,
+        "e_ms": 14160
+      },
+      {
+        "w": "um",
+        "s_ms": 14160,
+        "e_ms": 14880
+      },
+      {
+        "w": "probably",
+        "s_ms": 14880,
+        "e_ms": 15120
+      },
+      {
+        "w": "from",
+        "s_ms": 15120,
+        "e_ms": 15280
+      },
+      {
+        "w": "an",
+        "s_ms": 15280,
+        "e_ms": 15440
+      },
+      {
+        "w": "incrementing",
+        "s_ms": 15440,
+        "e_ms": 16080
+      },
+      {
+        "w": "counter",
+        "s_ms": 16080,
+        "e_ms": 16880
+      },
+      {
+        "w": "for",
+        "s_ms": 16880,
+        "e_ms": 17120
+      },
+      {
+        "w": "reads",
+        "s_ms": 17120,
+        "e_ms": 17600
+      },
+      {
+        "w": "you",
+        "s_ms": 17600,
+        "e_ms": 17680
+      },
+      {
+        "w": "know",
+        "s_ms": 17680,
+        "e_ms": 17920
+      },
+      {
+        "w": "a",
+        "s_ms": 17920,
+        "e_ms": 18000
+      },
+      {
+        "w": "small",
+        "s_ms": 18000,
+        "e_ms": 18240
+      },
+      {
+        "w": "set",
+        "s_ms": 18240,
+        "e_ms": 18400
+      },
+      {
+        "w": "of",
+        "s_ms": 18400,
+        "e_ms": 18560
+      },
+      {
+        "w": "links",
+        "s_ms": 18560,
+        "e_ms": 18960
+      },
+      {
+        "w": "is",
+        "s_ms": 18960,
+        "e_ms": 19120
+      },
+      {
+        "w": "extremely",
+        "s_ms": 19120,
+        "e_ms": 19680
+      },
+      {
+        "w": "popular",
+        "s_ms": 19680,
+        "e_ms": 20560
+      },
+      {
+        "w": "uh",
+        "s_ms": 20560,
+        "e_ms": 20960
+      },
+      {
+        "w": "so",
+        "s_ms": 20960,
+        "e_ms": 21120
+      },
+      {
+        "w": "i",
+        "s_ms": 21120,
+        "e_ms": 21200
+      },
+      {
+        "w": "would",
+        "s_ms": 21200,
+        "e_ms": 21360
+      },
+      {
+        "w": "put",
+        "s_ms": 21360,
+        "e_ms": 21440
+      },
+      {
+        "w": "a",
+        "s_ms": 21440,
+        "e_ms": 21600
+      },
+      {
+        "w": "cache",
+        "s_ms": 21600,
+        "e_ms": 22000
+      },
+      {
+        "w": "in",
+        "s_ms": 22000,
+        "e_ms": 22080
+      },
+      {
+        "w": "front",
+        "s_ms": 22080,
+        "e_ms": 22240
+      },
+      {
+        "w": "of",
+        "s_ms": 22240,
+        "e_ms": 22320
+      },
+      {
+        "w": "the",
+        "s_ms": 22320,
+        "e_ms": 22400
+      },
+      {
+        "w": "database",
+        "s_ms": 22400,
+        "e_ms": 23040
+      },
+      {
+        "w": "like",
+        "s_ms": 23040,
+        "e_ms": 23360
+      },
+      {
+        "w": "readies",
+        "s_ms": 23360,
+        "e_ms": 24080
+      },
+      {
+        "w": "with",
+        "s_ms": 24080,
+        "e_ms": 24240
+      },
+      {
+        "w": "a",
+        "s_ms": 24240,
+        "e_ms": 24320
+      },
+      {
+        "w": "least",
+        "s_ms": 24320,
+        "e_ms": 24640
+      },
+      {
+        "w": "recently",
+        "s_ms": 24640,
+        "e_ms": 25120
+      },
+      {
+        "w": "used",
+        "s_ms": 25120,
+        "e_ms": 25360
+      },
+      {
+        "w": "eviction",
+        "s_ms": 25360,
+        "e_ms": 25920
+      },
+      {
+        "w": "policy",
+        "s_ms": 25920,
+        "e_ms": 27040
+      },
+      {
+        "w": "uh",
+        "s_ms": 27040,
+        "e_ms": 27360
+      },
+      {
+        "w": "the",
+        "s_ms": 27520,
+        "e_ms": 27680
+      },
+      {
+        "w": "database",
+        "s_ms": 27680,
+        "e_ms": 28160
+      },
+      {
+        "w": "itself",
+        "s_ms": 28160,
+        "e_ms": 28560
+      },
+      {
+        "w": "can",
+        "s_ms": 28560,
+        "e_ms": 28720
+      },
+      {
+        "w": "be",
+        "s_ms": 28720,
+        "e_ms": 28800
+      },
+      {
+        "w": "a",
+        "s_ms": 28800,
+        "e_ms": 28880
+      },
+      {
+        "w": "simple",
+        "s_ms": 28880,
+        "e_ms": 29280
+      },
+      {
+        "w": "key",
+        "s_ms": 29280,
+        "e_ms": 29600
+      },
+      {
+        "w": "value",
+        "s_ms": 29600,
+        "e_ms": 30000
+      },
+      {
+        "w": "store",
+        "s_ms": 30000,
+        "e_ms": 30560
+      },
+      {
+        "w": "um",
+        "s_ms": 30560,
+        "e_ms": 31200
+      },
+      {
+        "w": "partitioned",
+        "s_ms": 31200,
+        "e_ms": 31840
+      },
+      {
+        "w": "by",
+        "s_ms": 31840,
+        "e_ms": 31920
+      },
+      {
+        "w": "a",
+        "s_ms": 31920,
+        "e_ms": 32080
+      },
+      {
+        "w": "hash",
+        "s_ms": 32080,
+        "e_ms": 32320
+      },
+      {
+        "w": "of",
+        "s_ms": 32320,
+        "e_ms": 32480
+      },
+      {
+        "w": "the",
+        "s_ms": 32480,
+        "e_ms": 32640
+      },
+      {
+        "w": "key",
+        "s_ms": 32640,
+        "e_ms": 33360
+      },
+      {
+        "w": "so",
+        "s_ms": 33360,
+        "e_ms": 33680
+      },
+      {
+        "w": "the",
+        "s_ms": 33680,
+        "e_ms": 33840
+      },
+      {
+        "w": "main",
+        "s_ms": 33840,
+        "e_ms": 34160
+      },
+      {
+        "w": "trade off",
+        "s_ms": 34160,
+        "e_ms": 34720
+      },
+      {
+        "w": "is",
+        "s_ms": 34720,
+        "e_ms": 34880
+      },
+      {
+        "w": "consistency",
+        "s_ms": 34880,
+        "e_ms": 35520
+      },
+      {
+        "w": "versus",
+        "s_ms": 35520,
+        "e_ms": 35920
+      },
+      {
+        "w": "latency",
+        "s_ms": 35920,
+        "e_ms": 36960
+      },
+      {
+        "w": "um",
+        "s_ms": 36960,
+        "e_ms": 37600
+      },
+      {
+        "w": "i",
+        "s_ms": 37600,
+        "e_ms": 37680
+      },
+      {
+        "w": "would",
+        "s_ms": 37680,
+        "e_ms": 37840
+      },
+      {
+        "w": "accept",
+        "s_ms": 37840,
+        "e_ms": 38160
+      },
+      {
+        "w": "slightly",
+        "s_ms": 38160,
+        "e_ms": 38560
+      },
+      {
+        "w": "stale",
+        "s_ms": 38560,
+        "e_ms": 38960
+      },
+      {
+        "w": "reads",
+        "s_ms": 38960,
+        "e_ms": 39280
+      },
+      {
+        "w": "from",
+        "s_ms": 39280,
+        "e_ms": 39440
+      },
+      {
+        "w": "replicas",
+        "s_ms": 39440,
+        "e_ms": 40000
+      },
+      {
+        "w": "you",
+        "s_ms": 40000,
+        "e_ms": 40080
+      },
+      {
+        "w": "know",
+        "s_ms": 40080,
+        "e_ms": 40320
+      },
+      {
+        "w": "because",
+        "s_ms": 40320,
+        "e_ms": 40480
+      },
+      {
+        "w": "a",
+        "s_ms": 40480,
+        "e_ms": 40560
+      },
+      {
+        "w": "short",
+        "s_ms": 40560,
+        "e_ms": 40880
+      },
+      {
+        "w": "link",
+        "s_ms": 40880,
+        "e_ms": 41200
+      },
+      {
+        "w": "almost",
+        "s_ms": 41200,
+        "e_ms": 41440
+      },
+      {
+        "w": "never",
+        "s_ms": 41440,
+        "e_ms": 41680
+      },
+      {
+        "w": "changes",
+        "s_ms": 41680,
+        "e_ms": 42720
+      },
+      {
+        "w": "uh",
+        "s_ms": 42720,
+        "e_ms": 43280
+      },
+      {
+        "w": "finally",
+        "s_ms": 43280,
+        "e_ms": 43680
+      },
+      {
+        "w": "i",
+        "s_ms": 43680,
+        "e_ms": 43760
+      },
+      {
+        "w": "would",
+        "s_ms": 43760,
+        "e_ms": 43920
+      },
+      {
+        "w": "add",
+        "s_ms": 43920,
+        "e_ms": 44080
+      },
+      {
+        "w": "rate",
+        "s_ms": 44080,
+        "e_ms": 44480
+      },
+      {
+        "w": "limiting",
+        "s_ms": 44480,
+        "e_ms": 44880
+      },
+      {
+        "w": "and",
+        "s_ms": 44880,
+        "e_ms": 44960
+      },
+      {
+        "w": "monitoring",
+        "s_ms": 44960,
+        "e_ms": 45680
+      },
+      {
+        "w": "like",
+        "s_ms": 45680,
+        "e_ms": 46000
+      },
+      {
+        "w": "alerts",
+        "s_ms": 46000,
+        "e_ms": 46480
+      },
+      {
+        "w": "on",
+        "s_ms": 46480,
+        "e_ms": 46640
+      },
+      {
+        "w": "cache hit",
+        "s_ms": 46640,
+        "e_ms": 47280
+      },
+      {
+        "w": "ratio",
+        "s_ms": 47280,
+        "e_ms": 48000
+      },
+      {
+        "w": "um",
+        "s_ms": 48000,
+        "e_ms": 48560
+      },
+      {
+        "w": "so",
+        "s_ms": 48560,
+        "e_ms": 48720
+      },
+      {
+        "w": "we",
+        "s_ms": 48720,
+        "e_ms": 48880
+      },
+      {
+        "w": "notice",
+        "s_ms": 48880,
+        "e_ms": 49280
+      },
+      {
+        "w": "problems",
+        "s_ms": 49280,
+        "e_ms": 49760
+      },
+      {
+        "w": "before",
+        "s_ms": 49760,
+        "e_ms": 50000
+      },
+      {
+        "w": "users",
+        "s_ms": 50000,
+        "e_ms": 50480
+      },
+      {
+        "w": "do",
+        "s_ms": 50480,
+        "e_ms": 51040
+      },
+      {
+        "w": "uh",
+        "s_ms": 51040,
+        "e_ms": 51520
+      },
+      {
+        "w": "that",
+        "s_ms": 51520,
+        "e_ms": 51680
+      },
+      {
+        "w": "is",
+        "s_ms": 51680,
+        "e_ms": 51840
+      },
+      {
+        "w": "the",
+        "s_ms": 51840,
+        "e_ms": 52000
+      },
+      {
+        "w": "overall",
+        "s_ms": 52000,
+        "e_ms": 52480
+      },
+      {
+        "w": "shape",
+        "s_ms": 52480,
+        "e_ms": 53040
+      }
+    ]
+  },
+  "gate_pass": false
+}

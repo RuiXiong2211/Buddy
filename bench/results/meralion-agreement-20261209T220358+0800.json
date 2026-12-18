@@ -1,0 +1,1603 @@
+{
+  "stamp": {
+    "timestamp": "20261209T220358+0800",
+    "macos": "ProductName: macOS ProductVersion: 27.0.1 BuildVersion: 26A434",
+    "machine": "arm64",
+    "python": "3.12.10",
+    "packages": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2",
+      "mlx-audio": "0.6.10",
+      "parakeet-mlx": "0.8.0",
+      "kokoro-onnx": "0.6.1",
+      "onnxruntime": "1.32.0",
+      "silero-vad": "5.1.2",
+      "huggingface-hub": "2.6.0",
+      "numpy": "2.5.5",
+      "psycopg": "3.3.10",
+      "soxr": "1.2.0"
+    },
+    "pmset_ps_source": "Now drawing from 'AC Power'",
+    "pmset_custom_ac_block": " Sleep On Power Button 1\n powermode            2\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         30\n womp                 0\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10"
+  },
+  "note": "agreement between two systems, not accuracy: no reference transcript exists",
+  "normalization": "lowercase; commas inside numbers removed; hyphens, slashes and underscores to space; apostrophes and other punctuation removed; whitespace collapsed",
+  "singlish_vocabulary": [
+    "lah",
+    "lor",
+    "leh",
+    "sia",
+    "meh",
+    "hor",
+    "can",
+    "shiok",
+    "alamak",
+    "walao",
+    "wah"
+  ],
+  "singlish_note": "'can' is also an ordinary English word, so the total is shown with and without it",
+  "3min": {
+    "parakeet_hyp_vs_meralion_ref": {
+      "wer": 0.16282894736842105,
+      "ref_words": 608,
+      "hyp_words": 539,
+      "substitutions": 28,
+      "deletions": 70,
+      "insertions": 1,
+      "top_differing_spans": [
+        {
+          "reference": "uh",
+          "hypothesis": "(none)",
+          "count": 9
+        },
+        {
+          "reference": "to",
+          "hypothesis": "(none)",
+          "count": 4
+        },
+        {
+          "reference": "the",
+          "hypothesis": "(none)",
+          "count": 2
+        },
+        {
+          "reference": "for",
+          "hypothesis": "(none)",
+          "count": 2
+        },
+        {
+          "reference": "you",
+          "hypothesis": "(none)",
+          "count": 2
+        },
+        {
+          "reference": "we",
+          "hypothesis": "(none)",
+          "count": 2
+        },
+        {
+          "reference": "you know",
+          "hypothesis": "(none)",
+          "count": 1
+        },
+        {
+          "reference": "of",
+          "hypothesis": "(none)",
+          "count": 1
+        },
+        {
+          "reference": "but",
+          "hypothesis": "(none)",
+          "count": 1
+        },
+        {
+          "reference": "to to",
+          "hypothesis": "(none)",
+          "count": 1
+        },
+        {
+          "reference": "who who",
+          "hypothesis": "whove",
+          "count": 1
+        },
+        {
+          "reference": "karl trocki",
+          "hypothesis": "kao troki",
+          "count": 1
+        },
+        {
+          "reference": "an",
+          "hypothesis": "(none)",
+          "count": 1
+        },
+        {
+          "reference": "ah ya cause",
+          "hypothesis": "because",
+          "count": 1
+        },
+        {
+          "reference": "with no futures loading",
+          "hypothesis": "yeah exactly they were unloading",
+          "count": 1
+        },
+        {
+          "reference": "damn our grandparents had it",
+          "hypothesis": "yeah exactly my grandparents say",
+          "count": 1
+        },
+        {
+          "reference": "so",
+          "hypothesis": "(none)",
+          "count": 1
+        },
+        {
+          "reference": "labourer who",
+          "hypothesis": "laborer",
+          "count": 1
+        },
+        {
+          "reference": "ad",
+          "hypothesis": "(none)",
+          "count": 1
+        },
+        {
+          "reference": "they they",
+          "hypothesis": "(none)",
+          "count": 1
+        },
+        {
+          "reference": "lah",
+          "hypothesis": "(none)",
+          "count": 1
+        },
+        {
+          "reference": "ya",
+          "hypothesis": "(none)",
+          "count": 1
+        },
+        {
+          "reference": "they uh",
+          "hypothesis": "(none)",
+          "count": 1
+        },
+        {
+          "reference": "so how",
+          "hypothesis": "(none)",
+          "count": 1
+        },
+        {
+          "reference": "ten twelve thousand",
+          "hypothesis": "10 12000",
+          "count": 1
+        },
+        {
+          "reference": "like",
+          "hypothesis": "(none)",
+          "count": 1
+        },
+        {
+          "reference": "wow thats crazy ya",
+          "hypothesis": "thats the archaeological effect",
+          "count": 1
+        },
+        {
+          "reference": "they",
+          "hypothesis": "(none)",
+          "count": 1
+        },
+        {
+          "reference": "i mean oh god",
+          "hypothesis": "(none)",
+          "count": 1
+        },
+        {
+          "reference": "to it",
+          "hypothesis": "do",
+          "count": 1
+        }
+      ],
+      "digit_vs_word_differences": {
+        "total": 1,
+        "pairs": [
+          {
+            "reference": "ten twelve thousand",
+            "hypothesis": "10 12000",
+            "count": 1
+          }
+        ]
+      }
+    },
+    "meralion_hyp_vs_parakeet_ref": {
+      "wer": 0.1836734693877551,
+      "ref_words": 539,
+      "hyp_words": 608,
+      "substitutions": 28,
+      "deletions": 1,
+      "insertions": 70,
+      "top_differing_spans": [
+        {
+          "reference": "(none)",
+          "hypothesis": "uh",
+          "count": 9
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "to",
+          "count": 4
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "the",
+          "count": 2
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "for",
+          "count": 2
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "you",
+          "count": 2
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "we",
+          "count": 2
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "you know",
+          "count": 1
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "of",
+          "count": 1
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "but",
+          "count": 1
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "to to",
+          "count": 1
+        },
+        {
+          "reference": "whove",
+          "hypothesis": "who who",
+          "count": 1
+        },
+        {
+          "reference": "kao troki",
+          "hypothesis": "karl trocki",
+          "count": 1
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "an",
+          "count": 1
+        },
+        {
+          "reference": "because",
+          "hypothesis": "ah ya cause",
+          "count": 1
+        },
+        {
+          "reference": "yeah exactly they were unloading",
+          "hypothesis": "with no futures loading",
+          "count": 1
+        },
+        {
+          "reference": "yeah exactly my grandparents say",
+          "hypothesis": "damn our grandparents had it",
+          "count": 1
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "so",
+          "count": 1
+        },
+        {
+          "reference": "laborer",
+          "hypothesis": "labourer who",
+          "count": 1
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "ad",
+          "count": 1
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "they they",
+          "count": 1
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "lah",
+          "count": 1
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "ya",
+          "count": 1
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "they uh",
+          "count": 1
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "so how",
+          "count": 1
+        },
+        {
+          "reference": "10 12000",
+          "hypothesis": "ten twelve thousand",
+          "count": 1
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "like",
+          "count": 1
+        },
+        {
+          "reference": "thats the archaeological effect",
+          "hypothesis": "wow thats crazy ya",
+          "count": 1
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "they",
+          "count": 1
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "i mean oh god",
+          "count": 1
+        },
+        {
+          "reference": "do",
+          "hypothesis": "to it",
+          "count": 1
+        }
+      ],
+      "digit_vs_word_differences": {
+        "total": 1,
+        "pairs": [
+          {
+            "reference": "10 12000",
+            "hypothesis": "ten twelve thousand",
+            "count": 1
+          }
+        ]
+      }
+    },
+    "without_fillers": {
+      "fillers_dropped": [
+        "er",
+        "erm",
+        "hmm",
+        "mm",
+        "uh",
+        "um"
+      ],
+      "parakeet_hyp_vs_meralion_ref": {
+        "wer": 0.1474036850921273,
+        "ref_words": 597,
+        "hyp_words": 539,
+        "substitutions": 28,
+        "deletions": 59,
+        "insertions": 1,
+        "top_differing_spans": [
+          {
+            "reference": "to",
+            "hypothesis": "(none)",
+            "count": 4
+          },
+          {
+            "reference": "the",
+            "hypothesis": "(none)",
+            "count": 2
+          },
+          {
+            "reference": "for",
+            "hypothesis": "(none)",
+            "count": 2
+          },
+          {
+            "reference": "you",
+            "hypothesis": "(none)",
+            "count": 2
+          },
+          {
+            "reference": "they",
+            "hypothesis": "(none)",
+            "count": 2
+          },
+          {
+            "reference": "we",
+            "hypothesis": "(none)",
+            "count": 2
+          },
+          {
+            "reference": "you know",
+            "hypothesis": "(none)",
+            "count": 1
+          },
+          {
+            "reference": "of",
+            "hypothesis": "(none)",
+            "count": 1
+          },
+          {
+            "reference": "but",
+            "hypothesis": "(none)",
+            "count": 1
+          },
+          {
+            "reference": "to to",
+            "hypothesis": "(none)",
+            "count": 1
+          },
+          {
+            "reference": "who who",
+            "hypothesis": "whove",
+            "count": 1
+          },
+          {
+            "reference": "karl trocki",
+            "hypothesis": "kao troki",
+            "count": 1
+          },
+          {
+            "reference": "an",
+            "hypothesis": "(none)",
+            "count": 1
+          },
+          {
+            "reference": "ah ya cause",
+            "hypothesis": "because",
+            "count": 1
+          },
+          {
+            "reference": "with no futures loading",
+            "hypothesis": "yeah exactly they were unloading",
+            "count": 1
+          },
+          {
+            "reference": "damn our grandparents had it",
+            "hypothesis": "yeah exactly my grandparents say",
+            "count": 1
+          },
+          {
+            "reference": "so",
+            "hypothesis": "(none)",
+            "count": 1
+          },
+          {
+            "reference": "labourer who",
+            "hypothesis": "laborer",
+            "count": 1
+          },
+          {
+            "reference": "ad",
+            "hypothesis": "(none)",
+            "count": 1
+          },
+          {
+            "reference": "they they",
+            "hypothesis": "(none)",
+            "count": 1
+          },
+          {
+            "reference": "lah",
+            "hypothesis": "(none)",
+            "count": 1
+          },
+          {
+            "reference": "ya",
+            "hypothesis": "(none)",
+            "count": 1
+          },
+          {
+            "reference": "so how",
+            "hypothesis": "(none)",
+            "count": 1
+          },
+          {
+            "reference": "ten twelve thousand",
+            "hypothesis": "10 12000",
+            "count": 1
+          },
+          {
+            "reference": "like",
+            "hypothesis": "(none)",
+            "count": 1
+          },
+          {
+            "reference": "wow thats crazy ya",
+            "hypothesis": "thats the archaeological effect",
+            "count": 1
+          },
+          {
+            "reference": "i mean oh god",
+            "hypothesis": "(none)",
+            "count": 1
+          },
+          {
+            "reference": "to it",
+            "hypothesis": "do",
+            "count": 1
+          },
+          {
+            "reference": "ya have or not because like",
+            "hypothesis": "yeah",
+            "count": 1
+          },
+          {
+            "reference": "say so like the mrt station eh ya",
+            "hypothesis": "have no",
+            "count": 1
+          }
+        ],
+        "digit_vs_word_differences": {
+          "total": 1,
+          "pairs": [
+            {
+              "reference": "ten twelve thousand",
+              "hypothesis": "10 12000",
+              "count": 1
+            }
+          ]
+        }
+      },
+      "meralion_hyp_vs_parakeet_ref": {
+        "wer": 0.16326530612244897,
+        "ref_words": 539,
+        "hyp_words": 597,
+        "substitutions": 28,
+        "deletions": 1,
+        "insertions": 59,
+        "top_differing_spans": [
+          {
+            "reference": "(none)",
+            "hypothesis": "to",
+            "count": 4
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "the",
+            "count": 2
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "for",
+            "count": 2
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "you",
+            "count": 2
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "they",
+            "count": 2
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "we",
+            "count": 2
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "you know",
+            "count": 1
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "of",
+            "count": 1
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "but",
+            "count": 1
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "to to",
+            "count": 1
+          },
+          {
+            "reference": "whove",
+            "hypothesis": "who who",
+            "count": 1
+          },
+          {
+            "reference": "kao troki",
+            "hypothesis": "karl trocki",
+            "count": 1
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "an",
+            "count": 1
+          },
+          {
+            "reference": "because",
+            "hypothesis": "ah ya cause",
+            "count": 1
+          },
+          {
+            "reference": "yeah exactly they were unloading",
+            "hypothesis": "with no futures loading",
+            "count": 1
+          },
+          {
+            "reference": "yeah exactly my grandparents say",
+            "hypothesis": "damn our grandparents had it",
+            "count": 1
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "so",
+            "count": 1
+          },
+          {
+            "reference": "laborer",
+            "hypothesis": "labourer who",
+            "count": 1
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "ad",
+            "count": 1
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "they they",
+            "count": 1
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "lah",
+            "count": 1
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "ya",
+            "count": 1
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "so how",
+            "count": 1
+          },
+          {
+            "reference": "10 12000",
+            "hypothesis": "ten twelve thousand",
+            "count": 1
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "like",
+            "count": 1
+          },
+          {
+            "reference": "thats the archaeological effect",
+            "hypothesis": "wow thats crazy ya",
+            "count": 1
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "i mean oh god",
+            "count": 1
+          },
+          {
+            "reference": "do",
+            "hypothesis": "to it",
+            "count": 1
+          },
+          {
+            "reference": "yeah",
+            "hypothesis": "ya have or not because like",
+            "count": 1
+          },
+          {
+            "reference": "have no",
+            "hypothesis": "say so like the mrt station eh ya",
+            "count": 1
+          }
+        ],
+        "digit_vs_word_differences": {
+          "total": 1,
+          "pairs": [
+            {
+              "reference": "10 12000",
+              "hypothesis": "ten twelve thousand",
+              "count": 1
+            }
+          ]
+        }
+      }
+    },
+    "profile_meralion": {
+      "words": 608,
+      "singlish_tokens": {
+        "lah": 1,
+        "lor": 0,
+        "leh": 0,
+        "sia": 0,
+        "meh": 0,
+        "hor": 0,
+        "can": 1,
+        "shiok": 0,
+        "alamak": 0,
+        "walao": 0,
+        "wah": 0
+      },
+      "singlish_total": 2,
+      "singlish_total_without_can": 1,
+      "digit_tokens": 0,
+      "number_word_tokens": 5
+    },
+    "profile_parakeet": {
+      "words": 539,
+      "singlish_tokens": {
+        "lah": 0,
+        "lor": 0,
+        "leh": 0,
+        "sia": 0,
+        "meh": 0,
+        "hor": 0,
+        "can": 1,
+        "shiok": 0,
+        "alamak": 0,
+        "walao": 0,
+        "wah": 0
+      },
+      "singlish_total": 1,
+      "singlish_total_without_can": 0,
+      "digit_tokens": 3,
+      "number_word_tokens": 2
+    }
+  },
+  "10min": {
+    "parakeet_hyp_vs_meralion_ref": {
+      "wer": 0.17164179104477612,
+      "ref_words": 2010,
+      "hyp_words": 1768,
+      "substitutions": 93,
+      "deletions": 247,
+      "insertions": 5,
+      "top_differing_spans": [
+        {
+          "reference": "uh",
+          "hypothesis": "(none)",
+          "count": 26
+        },
+        {
+          "reference": "um",
+          "hypothesis": "(none)",
+          "count": 10
+        },
+        {
+          "reference": "to",
+          "hypothesis": "(none)",
+          "count": 9
+        },
+        {
+          "reference": "and",
+          "hypothesis": "(none)",
+          "count": 9
+        },
+        {
+          "reference": "the",
+          "hypothesis": "(none)",
+          "count": 7
+        },
+        {
+          "reference": "we",
+          "hypothesis": "(none)",
+          "count": 4
+        },
+        {
+          "reference": "for",
+          "hypothesis": "(none)",
+          "count": 3
+        },
+        {
+          "reference": "so",
+          "hypothesis": "(none)",
+          "count": 3
+        },
+        {
+          "reference": "lah",
+          "hypothesis": "(none)",
+          "count": 3
+        },
+        {
+          "reference": "fourteenth",
+          "hypothesis": "14th",
+          "count": 3
+        },
+        {
+          "reference": "in",
+          "hypothesis": "(none)",
+          "count": 3
+        },
+        {
+          "reference": "like",
+          "hypothesis": "(none)",
+          "count": 3
+        },
+        {
+          "reference": "its",
+          "hypothesis": "(none)",
+          "count": 3
+        },
+        {
+          "reference": "you know",
+          "hypothesis": "(none)",
+          "count": 2
+        },
+        {
+          "reference": "of",
+          "hypothesis": "(none)",
+          "count": 2
+        },
+        {
+          "reference": "to to",
+          "hypothesis": "(none)",
+          "count": 2
+        },
+        {
+          "reference": "you",
+          "hypothesis": "(none)",
+          "count": 2
+        },
+        {
+          "reference": "they",
+          "hypothesis": "(none)",
+          "count": 2
+        },
+        {
+          "reference": "thats",
+          "hypothesis": "(none)",
+          "count": 2
+        },
+        {
+          "reference": "who",
+          "hypothesis": "(none)",
+          "count": 2
+        },
+        {
+          "reference": "that",
+          "hypothesis": "(none)",
+          "count": 2
+        },
+        {
+          "reference": "ah",
+          "hypothesis": "(none)",
+          "count": 2
+        },
+        {
+          "reference": "ya",
+          "hypothesis": "yeah",
+          "count": 2
+        },
+        {
+          "reference": "riviere",
+          "hypothesis": "revere",
+          "count": 2
+        },
+        {
+          "reference": "balestier",
+          "hypothesis": "ballastier",
+          "count": 2
+        },
+        {
+          "reference": "but",
+          "hypothesis": "(none)",
+          "count": 1
+        },
+        {
+          "reference": "who who",
+          "hypothesis": "whove",
+          "count": 1
+        },
+        {
+          "reference": "karl trocki",
+          "hypothesis": "kao troki",
+          "count": 1
+        },
+        {
+          "reference": "an",
+          "hypothesis": "(none)",
+          "count": 1
+        },
+        {
+          "reference": "ah ya cause",
+          "hypothesis": "because",
+          "count": 1
+        }
+      ],
+      "digit_vs_word_differences": {
+        "total": 6,
+        "pairs": [
+          {
+            "reference": "ten twelve thousand",
+            "hypothesis": "10 12000",
+            "count": 1
+          },
+          {
+            "reference": "nineteen forty",
+            "hypothesis": "the 1940s",
+            "count": 1
+          },
+          {
+            "reference": "nineteen twenty s",
+            "hypothesis": "1920s",
+            "count": 1
+          },
+          {
+            "reference": "hundred sixty",
+            "hypothesis": "160",
+            "count": 1
+          },
+          {
+            "reference": "eighteen nineteen",
+            "hypothesis": "1819",
+            "count": 1
+          },
+          {
+            "reference": "eighteen forties and",
+            "hypothesis": "1840s",
+            "count": 1
+          }
+        ]
+      }
+    },
+    "meralion_hyp_vs_parakeet_ref": {
+      "wer": 0.19513574660633484,
+      "ref_words": 1768,
+      "hyp_words": 2010,
+      "substitutions": 93,
+      "deletions": 5,
+      "insertions": 247,
+      "top_differing_spans": [
+        {
+          "reference": "(none)",
+          "hypothesis": "uh",
+          "count": 26
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "um",
+          "count": 10
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "to",
+          "count": 9
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "and",
+          "count": 9
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "the",
+          "count": 7
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "we",
+          "count": 4
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "for",
+          "count": 3
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "so",
+          "count": 3
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "lah",
+          "count": 3
+        },
+        {
+          "reference": "14th",
+          "hypothesis": "fourteenth",
+          "count": 3
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "in",
+          "count": 3
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "like",
+          "count": 3
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "its",
+          "count": 3
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "you know",
+          "count": 2
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "of",
+          "count": 2
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "to to",
+          "count": 2
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "you",
+          "count": 2
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "they",
+          "count": 2
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "thats",
+          "count": 2
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "who",
+          "count": 2
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "that",
+          "count": 2
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "ah",
+          "count": 2
+        },
+        {
+          "reference": "yeah",
+          "hypothesis": "ya",
+          "count": 2
+        },
+        {
+          "reference": "revere",
+          "hypothesis": "riviere",
+          "count": 2
+        },
+        {
+          "reference": "ballastier",
+          "hypothesis": "balestier",
+          "count": 2
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "but",
+          "count": 1
+        },
+        {
+          "reference": "whove",
+          "hypothesis": "who who",
+          "count": 1
+        },
+        {
+          "reference": "kao troki",
+          "hypothesis": "karl trocki",
+          "count": 1
+        },
+        {
+          "reference": "(none)",
+          "hypothesis": "an",
+          "count": 1
+        },
+        {
+          "reference": "because",
+          "hypothesis": "ah ya cause",
+          "count": 1
+        }
+      ],
+      "digit_vs_word_differences": {
+        "total": 6,
+        "pairs": [
+          {
+            "reference": "10 12000",
+            "hypothesis": "ten twelve thousand",
+            "count": 1
+          },
+          {
+            "reference": "the 1940s",
+            "hypothesis": "nineteen forty",
+            "count": 1
+          },
+          {
+            "reference": "1920s",
+            "hypothesis": "nineteen twenty s",
+            "count": 1
+          },
+          {
+            "reference": "160",
+            "hypothesis": "hundred sixty",
+            "count": 1
+          },
+          {
+            "reference": "1819",
+            "hypothesis": "eighteen nineteen",
+            "count": 1
+          },
+          {
+            "reference": "1840s",
+            "hypothesis": "eighteen forties and",
+            "count": 1
+          }
+        ]
+      }
+    },
+    "without_fillers": {
+      "fillers_dropped": [
+        "er",
+        "erm",
+        "hmm",
+        "mm",
+        "uh",
+        "um"
+      ],
+      "parakeet_hyp_vs_meralion_ref": {
+        "wer": 0.15368956743002546,
+        "ref_words": 1965,
+        "hyp_words": 1766,
+        "substitutions": 93,
+        "deletions": 204,
+        "insertions": 5,
+        "top_differing_spans": [
+          {
+            "reference": "to",
+            "hypothesis": "(none)",
+            "count": 10
+          },
+          {
+            "reference": "and",
+            "hypothesis": "(none)",
+            "count": 9
+          },
+          {
+            "reference": "the",
+            "hypothesis": "(none)",
+            "count": 8
+          },
+          {
+            "reference": "we",
+            "hypothesis": "(none)",
+            "count": 4
+          },
+          {
+            "reference": "fourteenth",
+            "hypothesis": "14th",
+            "count": 4
+          },
+          {
+            "reference": "for",
+            "hypothesis": "(none)",
+            "count": 3
+          },
+          {
+            "reference": "so",
+            "hypothesis": "(none)",
+            "count": 3
+          },
+          {
+            "reference": "lah",
+            "hypothesis": "(none)",
+            "count": 3
+          },
+          {
+            "reference": "they",
+            "hypothesis": "(none)",
+            "count": 3
+          },
+          {
+            "reference": "in",
+            "hypothesis": "(none)",
+            "count": 3
+          },
+          {
+            "reference": "like",
+            "hypothesis": "(none)",
+            "count": 3
+          },
+          {
+            "reference": "its",
+            "hypothesis": "(none)",
+            "count": 3
+          },
+          {
+            "reference": "you know",
+            "hypothesis": "(none)",
+            "count": 2
+          },
+          {
+            "reference": "of",
+            "hypothesis": "(none)",
+            "count": 2
+          },
+          {
+            "reference": "to to",
+            "hypothesis": "(none)",
+            "count": 2
+          },
+          {
+            "reference": "you",
+            "hypothesis": "(none)",
+            "count": 2
+          },
+          {
+            "reference": "thats",
+            "hypothesis": "(none)",
+            "count": 2
+          },
+          {
+            "reference": "who",
+            "hypothesis": "(none)",
+            "count": 2
+          },
+          {
+            "reference": "that",
+            "hypothesis": "(none)",
+            "count": 2
+          },
+          {
+            "reference": "ah",
+            "hypothesis": "(none)",
+            "count": 2
+          },
+          {
+            "reference": "ya",
+            "hypothesis": "yeah",
+            "count": 2
+          },
+          {
+            "reference": "riviere",
+            "hypothesis": "revere",
+            "count": 2
+          },
+          {
+            "reference": "balestier",
+            "hypothesis": "ballastier",
+            "count": 2
+          },
+          {
+            "reference": "but",
+            "hypothesis": "(none)",
+            "count": 1
+          },
+          {
+            "reference": "who who",
+            "hypothesis": "whove",
+            "count": 1
+          },
+          {
+            "reference": "karl trocki",
+            "hypothesis": "kao troki",
+            "count": 1
+          },
+          {
+            "reference": "an",
+            "hypothesis": "(none)",
+            "count": 1
+          },
+          {
+            "reference": "ah ya cause",
+            "hypothesis": "because",
+            "count": 1
+          },
+          {
+            "reference": "with no futures loading",
+            "hypothesis": "yeah exactly they were unloading",
+            "count": 1
+          },
+          {
+            "reference": "damn our grandparents had it",
+            "hypothesis": "yeah exactly my grandparents say",
+            "count": 1
+          }
+        ],
+        "digit_vs_word_differences": {
+          "total": 6,
+          "pairs": [
+            {
+              "reference": "ten twelve thousand",
+              "hypothesis": "10 12000",
+              "count": 1
+            },
+            {
+              "reference": "nineteen forty",
+              "hypothesis": "the 1940s",
+              "count": 1
+            },
+            {
+              "reference": "nineteen twenty s",
+              "hypothesis": "1920s",
+              "count": 1
+            },
+            {
+              "reference": "hundred sixty",
+              "hypothesis": "160",
+              "count": 1
+            },
+            {
+              "reference": "eighteen nineteen",
+              "hypothesis": "1819",
+              "count": 1
+            },
+            {
+              "reference": "eighteen forties and",
+              "hypothesis": "1840s",
+              "count": 1
+            }
+          ]
+        }
+      },
+      "meralion_hyp_vs_parakeet_ref": {
+        "wer": 0.1710079275198188,
+        "ref_words": 1766,
+        "hyp_words": 1965,
+        "substitutions": 93,
+        "deletions": 5,
+        "insertions": 204,
+        "top_differing_spans": [
+          {
+            "reference": "(none)",
+            "hypothesis": "to",
+            "count": 10
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "and",
+            "count": 9
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "the",
+            "count": 8
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "we",
+            "count": 4
+          },
+          {
+            "reference": "14th",
+            "hypothesis": "fourteenth",
+            "count": 4
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "for",
+            "count": 3
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "so",
+            "count": 3
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "lah",
+            "count": 3
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "they",
+            "count": 3
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "in",
+            "count": 3
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "like",
+            "count": 3
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "its",
+            "count": 3
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "you know",
+            "count": 2
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "of",
+            "count": 2
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "to to",
+            "count": 2
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "you",
+            "count": 2
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "thats",
+            "count": 2
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "who",
+            "count": 2
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "that",
+            "count": 2
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "ah",
+            "count": 2
+          },
+          {
+            "reference": "yeah",
+            "hypothesis": "ya",
+            "count": 2
+          },
+          {
+            "reference": "revere",
+            "hypothesis": "riviere",
+            "count": 2
+          },
+          {
+            "reference": "ballastier",
+            "hypothesis": "balestier",
+            "count": 2
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "but",
+            "count": 1
+          },
+          {
+            "reference": "whove",
+            "hypothesis": "who who",
+            "count": 1
+          },
+          {
+            "reference": "kao troki",
+            "hypothesis": "karl trocki",
+            "count": 1
+          },
+          {
+            "reference": "(none)",
+            "hypothesis": "an",
+            "count": 1
+          },
+          {
+            "reference": "because",
+            "hypothesis": "ah ya cause",
+            "count": 1
+          },
+          {
+            "reference": "yeah exactly they were unloading",
+            "hypothesis": "with no futures loading",
+            "count": 1
+          },
+          {
+            "reference": "yeah exactly my grandparents say",
+            "hypothesis": "damn our grandparents had it",
+            "count": 1
+          }
+        ],
+        "digit_vs_word_differences": {
+          "total": 6,
+          "pairs": [
+            {
+              "reference": "10 12000",
+              "hypothesis": "ten twelve thousand",
+              "count": 1
+            },
+            {
+              "reference": "the 1940s",
+              "hypothesis": "nineteen forty",
+              "count": 1
+            },
+            {
+              "reference": "1920s",
+              "hypothesis": "nineteen twenty s",
+              "count": 1
+            },
+            {
+              "reference": "160",
+              "hypothesis": "hundred sixty",
+              "count": 1
+            },
+            {
+              "reference": "1819",
+              "hypothesis": "eighteen nineteen",
+              "count": 1
+            },
+            {
+              "reference": "1840s",
+              "hypothesis": "eighteen forties and",
+              "count": 1
+            }
+          ]
+        }
+      }
+    },
+    "profile_meralion": {
+      "words": 2010,
+      "singlish_tokens": {
+        "lah": 4,
+        "lor": 0,
+        "leh": 0,
+        "sia": 0,
+        "meh": 0,
+        "hor": 0,
+        "can": 6,
+        "shiok": 0,
+        "alamak": 0,
+        "walao": 0,
+        "wah": 0
+      },
+      "singlish_total": 10,
+      "singlish_total_without_can": 4,
+      "digit_tokens": 0,
+      "number_word_tokens": 22
+    },
+    "profile_parakeet": {
+      "words": 1768,
+      "singlish_tokens": {
+        "lah": 0,
+        "lor": 0,
+        "leh": 0,
+        "sia": 0,
+        "meh": 0,
+        "hor": 0,
+        "can": 6,
+        "shiok": 0,
+        "alamak": 0,
+        "walao": 0,
+        "wah": 0
+      },
+      "singlish_total": 6,
+      "singlish_total_without_can": 0,
+      "digit_tokens": 15,
+      "number_word_tokens": 10
+    }
+  }
+}

@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toastmasters review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="mock.css">
+<style>
+  .tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .tabs a { padding: 10px 14px; text-decoration: none; color: var(--fg-dim); font-weight: 500; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tabs a[aria-current="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+  .player { position: sticky; top: 0; z-index: 5; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; display: flex; gap: 14px; align-items: center; margin: 16px 0; }
+  .seek { position: relative; flex: 1; min-width: 0; height: 28px; cursor: pointer; }
+  .seek::before { content: ""; position: absolute; left: 0; right: 0; top: 12px; height: 4px; border-radius: 2px; background: var(--line); }
+  .seek .fill { position: absolute; left: 0; top: 12px; height: 4px; border-radius: 2px; background: var(--accent); width: 0; }
+  .seek .knob { position: absolute; top: 7px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--accent); }
+  .seek .mk { position: absolute; top: 4px; width: 2px; height: 20px; margin-left: -1px; background: var(--fg-faint); }
+  .seek .mk.cut { background: var(--bad); }
+  .seek .mk.pause { background: var(--warn); }
+  .seek .mk.fin { background: var(--fg-faint); opacity: 0.5; height: 12px; top: 8px; }
+  .legend { display: flex; gap: 14px; font-size: 0.75rem; color: var(--fg-dim); flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .turn { cursor: pointer; }
+  .turn:hover { background: var(--surface-2); }
+  .turn.now { background: var(--accent-soft); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .tile { background: var(--surface-2); border-radius: var(--radius-sm); padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+  .tile .v { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .tile .l { font-size: 0.75rem; color: var(--fg-dim); }
+  .bars { display: flex; flex-direction: column; gap: 8px; }
+  .bar { display: grid; grid-template-columns: 90px minmax(0, 1fr) 28px; gap: 10px; align-items: center; font-size: 0.875rem; }
+  .bar .b { height: 10px; background: var(--surface-2); border-radius: 5px; overflow: hidden; }
+  .bar .b i { display: block; height: 100%; background: var(--warn); border-radius: 5px; }
+  .chart text { fill: var(--fg-dim); font-family: var(--font-mono); font-size: 11px; }
+  .chart .grid { stroke: var(--line); stroke-width: 1; }
+  .chart .line { stroke: var(--accent); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+  .chart .area { fill: var(--accent-soft); }
+  .chart .pt { fill: var(--accent); }
+  .chart .band { fill: var(--ok-soft); }
+  .chart .lab { fill: var(--fg); font-weight: 600; }
+  .range { position: relative; height: 12px; background: var(--surface-2); border-radius: 6px; margin: 26px 0 6px; border: 1px solid var(--line); }
+  .range .win { position: absolute; top: -1px; bottom: -1px; background: var(--ok-soft); border: 1px solid var(--ok); border-radius: 6px; }
+  .range .me { position: absolute; top: -7px; width: 4px; height: 24px; margin-left: -2px; background: var(--fg); border-radius: 2px; }
+  .range .me b { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); font-family: var(--font-mono); font-size: 0.75rem; white-space: nowrap; }
+  .range-labels { position: relative; height: 16px; font-family: var(--font-mono); font-size: 0.6875rem; color: var(--fg-dim); }
+  .range-labels span { position: absolute; transform: translateX(-50%); }
+  .range-labels span:first-child { transform: none; }
+  .range-labels span:last-child { transform: translateX(-100%); }
+  .drop { border: 2px dashed var(--line); border-radius: var(--radius); padding: 28px; text-align: center; color: var(--fg-dim); cursor: pointer; }
+  .drop.over { border-color: var(--accent); background: var(--accent-soft); }
+  .drop img { max-width: 100%; max-height: 260px; border-radius: var(--radius-sm); }
+  .answer { white-space: pre-wrap; }
+  .sum h3 { margin-top: 16px; }
+  .sum ul { margin: 6px 0 0; padding-left: 20px; }
+  [data-tab] { display: none; }
+  [data-tab].show { display: block; }
+</style>
+</head>
+<body data-page="review.html">
+<div id="topbar"></div>
+<main class="wrap">
+
+  <div class="mockbar">
+    <span class="eyebrow">Mockup controls, not part of the app</span>
+    <label class="switch"><input type="checkbox" id="approx"> Word timings failed (approximate badge)</label>
+    <span class="faint" style="font-size:0.8125rem">Sample session with example numbers.</span>
+  </div>
+
+  <header class="stack" style="gap:10px">
+    <a href="review.html#toastmasters" class="dim" style="font-size:0.875rem;text-decoration:none">← All Toastmasters sessions</a>
+    <div class="row">
+      <div class="grow">
+        <div class="eyebrow">Toastmasters speech</div>
+        <h1>Why cities need night buses</h1>
+      </div>
+      <span class="pill ok">Compressed to Opus, 14.2 MB</span>
+    </div>
+    <div class="dim row" style="gap:18px;font-size:0.875rem">
+      <span>10 Dec 2026, 10:42</span><span class="mono">Active time 07:20</span><span>Standard 5 to 7 min</span>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Review sections" style="margin-top:18px">
+    <a href="#transcript" data-t="transcript">Transcript</a>
+    <a href="#report" data-t="report">Delivery report</a>
+    <a href="#summary" data-t="summary">Written evaluation</a>
+    <a href="#image" data-t="image">Image review</a>
+  </nav>
+
+  <div class="player" id="player" role="group" aria-label="Playback">
+    <button class="btn primary" type="button" id="play" aria-label="Play">Play</button>
+    <span class="mono" id="now" style="min-width:5.5ch">00:00</span>
+    <div class="seek" id="seek" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="440" aria-valuenow="0">
+      <div class="fill" id="fill"></div><div class="knob" id="knob"></div>
+    </div>
+    <span class="mono dim" id="total">07:20</span>
+  </div>
+  <div class="legend" style="margin:-6px 0 14px"><span><i style="background:var(--warn)"></i>Long pause</span><span><i style="background:var(--bad)"></i>Where you interrupted the agent</span></div>
+
+  <section data-tab="transcript" class="card">
+    <div class="row" style="margin-bottom:8px">
+      <input type="search" id="q" class="grow" placeholder="Search this session" aria-label="Search this session">
+      <span class="dim" id="count" style="font-size:0.8125rem"></span>
+    </div>
+    <div id="turns"></div>
+  </section>
+
+  <section data-tab="report" class="stack">
+    <div class="banner warn" id="approx-banner" hidden role="status"><div class="grow"><b>Approximate.</b> Word timings were not usable for this speech, so pace, filler and pause numbers are estimated from the word count and the silences. Treat them as rough.</div></div>
+    <div class="card stack">
+      <div class="row"><h2>Delivery</h2><span class="tag">Example data</span><span class="faint" style="font-size:0.8125rem;margin-left:auto">Word timings from the live recognizer</span></div>
+      <div class="tiles">
+        <div class="tile"><span class="v">6:12</span><span class="l">Speech length, in range</span></div>
+        <div class="tile"><span class="v">149</span><span class="l">Words per minute</span></div>
+        <div class="tile"><span class="v">163</span><span class="l">Words per minute, excluding pauses</span></div>
+        <div class="tile"><span class="v">14</span><span class="l">Filler words, 2.3 a minute</span></div>
+        <div class="tile"><span class="v">2</span><span class="l">Long pauses, 1.5 s or more</span></div>
+      </div>
+    </div>
+
+    <div class="card stack">
+      <h2>Timing</h2>
+      <div class="range" aria-hidden="true">
+        <div class="win" style="left:50%;width:20%"></div>
+        <div class="me" style="left:62%"><b>6:12</b></div>
+      </div>
+      <div class="range-labels" aria-hidden="true"><span style="left:0">0:00</span><span style="left:50%">5:00</span><span style="left:70%">7:00</span><span style="left:100%">10:00</span></div>
+      <p class="dim" style="font-size:0.875rem">You finished 48 seconds before the red light, inside the 5 to 7 minute window.</p>
+    </div>
+
+    <div class="card stack">
+      <h2>Pace over time</h2>
+      <svg class="chart" id="chart" viewBox="0 0 640 230" role="img" aria-label="Words per minute in 30 second blocks, rising from 128 to 170"></svg>
+      <p class="dim" style="font-size:0.875rem">Each point is a 30 second block. Pace climbs steadily. The last 2 minutes average 167 words a minute, 26% faster than the first 2.</p>
+    </div>
+
+    <div class="card stack">
+      <h2>Filler words</h2>
+      <div class="bars" id="fillers"></div>
+      <p class="faint" style="font-size:0.8125rem">Counts come from the final transcript. They have not been checked against a hand-labelled recording.</p>
+    </div>
+
+    <div class="card stack">
+      <h2>Pauses</h2>
+      <div class="scroll-x"><table>
+        <thead><tr><th>At</th><th>Length</th><th>Kind</th><th></th></tr></thead>
+        <tbody id="pauses"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section data-tab="summary" class="card sum">
+    <div class="row"><h2>Written evaluation</h2><span class="tag">Deep write-up</span></div>
+    <p class="dim" style="margin-top:6px">Written after the session ended, with more thinking time than the spoken version.</p>
+    <h3>Commend</h3>
+    <p>The opening works. A single person at a stop at two in the morning gives the audience something to picture before you ask them to agree with anything.</p>
+    <h3>Recommend</h3>
+    <ul>
+      <li>Pace climbs from about 128 to 170 words a minute. Slow down before the three statistics in the middle, which is where your longest pauses were also missing.</li>
+      <li>Six of the fourteen filler words are "um", and most open a new point. A one beat silence before each new point would replace them.</li>
+    </ul>
+    <h3>Commend</h3>
+    <p>The ending names one action and stops. Finishing at 6:12 left you inside the window without rushing the last paragraph.</p>
+    <p class="faint" style="margin-top:14px;font-size:0.8125rem">Sample text, written for this mockup.</p>
+  </section>
+
+  <section data-tab="image" class="card stack">
+    <div>
+      <h2>Ask about an image</h2>
+      <p class="dim">Add a slide, a diagram, or a page of notes and ask a question about it. The answer comes back as text.</p>
+    </div>
+    <label class="drop" id="drop" for="file">
+      <div id="drop-inner">Drop an image here, or choose a file<br><span class="faint" style="font-size:0.8125rem">PNG or JPEG. Larger images are shrunk to 1,024 px on the long edge.</span></div>
+      <input type="file" id="file" accept="image/*" hidden>
+    </label>
+    <label class="stack" style="gap:6px"><span class="dim" style="font-size:0.8125rem">Your question</span>
+      <textarea id="ask" rows="2">Is this system diagram clear enough to explain in two minutes? What would you change?</textarea>
+    </label>
+    <div class="row">
+      <button class="btn primary" type="button" id="send">Review image</button>
+      <span class="faint" style="font-size:0.8125rem" id="send-note">Buddy is unavailable while the image is reviewed, about 10 seconds.</span>
+    </div>
+    <div class="card flat answer" id="answer" hidden aria-live="polite"></div>
+    <p class="faint" style="font-size:0.8125rem">Tested on 8 simple images. Dense documents, small print and several images at once are untested.</p>
+  </section>
+</main>
+<script src="mock.js"></script>
+<script>
+(function () {
+  var TOTAL = 440;
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+
+  /* Sample session. Segment kinds: t text, f filler, g pause in ms. */
+  var TURNS = [
+    { who: "You", at: 2, segs: [["t", "Good evening everyone. Picture a cleaner waiting alone at a bus stop at two in the morning,"], ["f", "um"], ["t", "with no bus for forty minutes."]] },
+    { who: "You", at: 41, segs: [["t", "Night buses are not a luxury."], ["f", "uh"], ["t", "They are how the people who keep our city running get home."], ["g", 1600], ["f", "um"], ["t", "In our city, a third of night shift workers have no other way back."]] },
+    { who: "You", at: 118, segs: [["t", "Here is what it costs. A night route runs about four hundred thousand dollars a year,"], ["f", "um"], ["t", "which is less than we spend on one underpass."], ["g", 1800], ["t", "And it pays back in jobs kept."]] },
+    { who: "You", at: 236, segs: [["t", "Some of you will say nobody rides them."], ["f", "you know"], ["t", "But ridership follows service, not the other way round."], ["f", "uh"], ["t", "Cities that doubled frequency saw riders double within a year."]] },
+    { who: "You", at: 331, segs: [["t", "So I am asking for one thing."], ["f", "like"], ["t", "a six month trial on three routes."], ["g", 900], ["t", "Measure it. Then decide. Thank you."]] },
+    { who: "Agent", at: 386, kind: "agent", segs: [["t", "Commend. You opened with a concrete image, the cleaner at the stop, and it made the case before the argument. Recommend. Your pace rose steadily and you said um six times, mostly at the start of a new point. Commend. You finished inside the window with one clear ask."]] },
+    { who: "You", at: 414, segs: [["t", "What was my pace at the start?"]] },
+    { who: "Agent", at: 418, kind: "agent cut", cut: 3.2, segs: [["t", "Your first two minutes averaged about"], ["r", "one hundred and thirty words a minute, which is comfortable."]], note: "You interrupted at 3.2 s of 7.5 s" },
+  ];
+  var PAUSES = [[78, 1.6, "long"], [186, 1.8, "long"], [279, 0.9, "hesitation"], [304, 0.8, "hesitation"], [356, 0.9, "hesitation"]];
+  var FILLERS = [["um", 6], ["uh", 5], ["you know", 2], ["like", 1]];
+  var WPM = [128, 134, 130, 138, 141, 145, 150, 152, 158, 166, 172, 170];
+
+  var tabNames = ["transcript", "report", "summary", "image"];
+  function showTab() {
+    var name = location.hash.slice(1);
+    if (tabNames.indexOf(name) < 0) name = "transcript";
+    document.querySelectorAll("[data-tab]").forEach(function (el) { el.classList.toggle("show", el.dataset.tab === name); });
+    document.querySelectorAll(".tabs a").forEach(function (a) { a.setAttribute("aria-current", String(a.dataset.t === name)); });
+    $("player").hidden = !(name === "transcript" || name === "report");
+    document.querySelector(".legend").hidden = $("player").hidden;
+  }
+  window.addEventListener("hashchange", showTab);
+
+  /* transcript */
+  function hl(text, q) {
+    var safe = esc(text);
+    if (!q) return safe;
+    var re = new RegExp("(" + esc(q).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+    return safe.replace(re, "<mark>$1</mark>");
+  }
+  function turnHtml(t, q) {
+    var body = t.segs.map(function (s) {
+      if (s[0] === "t") return hl(s[1], q);
+      if (s[0] === "f") return '<span class="filler">' + hl(s[1], q) + "</span>";
+      if (s[0] === "r") return '<span class="rest">' + hl(s[1], q) + "</span>";
+      return '<span class="gap' + (s[1] >= 1500 ? " long" : "") + '">[' + (s[1] / 1000).toFixed(1) + " s]</span>";
+    }).join(" ");
+    var meta = t.note ? '<div class="meta"><span class="pill warn plain">' + t.note + "</span></div>" : "";
+    return '<div class="turn ' + (t.kind || "") + '" data-at="' + t.at + '" tabindex="0"><div class="who">' + t.who + '</div><div class="body">' + body + '</div><div class="time">' + VA.fmt(t.at) + "</div>" + meta + "</div>";
+  }
+  function plain(t) { return t.segs.map(function (s) { return s[0] === "g" ? "" : s[1]; }).join(" ").toLowerCase(); }
+  function drawTurns() {
+    var q = $("q").value.trim();
+    var shown = TURNS.filter(function (t) { return !q || plain(t).indexOf(q.toLowerCase()) >= 0; });
+    $("turns").innerHTML = shown.map(function (t) { return turnHtml(t, q); }).join("") || '<p class="dim" style="padding:14px 0">Nothing in this session matches that.</p>';
+    $("count").textContent = q ? shown.length + " of " + TURNS.length + " turns" : "";
+    markNow();
+  }
+  $("q").addEventListener("input", drawTurns);
+  $("turns").addEventListener("click", function (e) {
+    var row = e.target.closest(".turn");
+    if (row) seek(Number(row.dataset.at));
+  });
+
+  /* player */
+  var pos = 0, playing = false;
+  TURNS.forEach(function () {});
+  function addMarkers() {
+    var seekEl = $("seek");
+    PAUSES.filter(function (p) { return p[2] === "long"; }).forEach(function (p) {
+      var m = document.createElement("div"); m.className = "mk pause"; m.style.left = (p[0] / TOTAL) * 100 + "%"; seekEl.appendChild(m);
+    });
+    TURNS.filter(function (t) { return t.cut; }).forEach(function (t) {
+      var m = document.createElement("div"); m.className = "mk cut"; m.style.left = ((t.at + t.cut) / TOTAL) * 100 + "%"; seekEl.appendChild(m);
+    });
+  }
+  function markNow() {
+    var cur = null;
+    document.querySelectorAll("#turns .turn").forEach(function (r) { if (Number(r.dataset.at) <= pos) cur = r; r.classList.remove("now"); });
+    if (cur) cur.classList.add("now");
+  }
+  function paint() {
+    var pct = (pos / TOTAL) * 100;
+    $("fill").style.width = pct + "%";
+    $("knob").style.left = pct + "%";
+    $("now").textContent = VA.fmt(pos);
+    $("seek").setAttribute("aria-valuenow", String(Math.round(pos)));
+    markNow();
+  }
+  function seek(sec) { pos = Math.max(0, Math.min(TOTAL, sec)); paint(); }
+  $("seek").addEventListener("click", function (e) {
+    var r = this.getBoundingClientRect();
+    seek(((e.clientX - r.left) / r.width) * TOTAL);
+  });
+  $("seek").addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") seek(pos + 5);
+    if (e.key === "ArrowLeft") seek(pos - 5);
+  });
+  $("play").addEventListener("click", function () {
+    playing = !playing;
+    this.textContent = playing ? "Pause" : "Play";
+    this.setAttribute("aria-label", playing ? "Pause" : "Play");
+  });
+  setInterval(function () {
+    if (!playing) return;
+    if (pos >= TOTAL) { playing = false; $("play").textContent = "Play"; return; }
+    seek(pos + 1);
+  }, 1000);
+
+  /* report */
+  function drawChart() {
+    var W = 640, H = 230, L = 44, R = 16, T = 18, B = 34;
+    var min = 100, max = 200, svg = [];
+    var x = function (i) { return L + (i / (WPM.length - 1)) * (W - L - R); };
+    var y = function (v) { return T + (1 - (v - min) / (max - min)) * (H - T - B); };
+    [100, 125, 150, 175, 200].forEach(function (v) {
+      svg.push('<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '"/>');
+      svg.push('<text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v + "</text>");
+    });
+    [0, 4, 8, 11].forEach(function (idx) {
+      var anchor = idx === 0 ? "start" : idx === WPM.length - 1 ? "end" : "middle";
+      svg.push('<text x="' + x(idx) + '" y="' + (H - 12) + '" text-anchor="' + anchor + '">' + VA.fmt(idx * 30).replace(/^0/, "") + "</text>");
+    });
+    var pts = WPM.map(function (v, i) { return x(i) + "," + y(v); });
+    svg.push('<polygon class="area" points="' + L + "," + y(min) + " " + pts.join(" ") + " " + x(WPM.length - 1) + "," + y(min) + '" opacity="0.7"/>');
+    svg.push('<polyline class="line" points="' + pts.join(" ") + '"/>');
+    WPM.forEach(function (v, i) { svg.push('<circle class="pt" cx="' + x(i) + '" cy="' + y(v) + '" r="' + (i === WPM.length - 1 || i === 0 ? 5 : 3) + '"/>'); });
+    svg.push('<text class="lab" x="' + x(0) + '" y="' + (y(WPM[0]) - 10) + '" text-anchor="start">' + WPM[0] + "</text>");
+    svg.push('<text class="lab" x="' + x(WPM.length - 1) + '" y="' + (y(WPM[WPM.length - 1]) - 10) + '" text-anchor="end">' + WPM[WPM.length - 1] + "</text>");
+    $("chart").innerHTML = svg.join("");
+  }
+  $("fillers").innerHTML = FILLERS.map(function (f) {
+    return '<div class="bar"><span>' + f[0] + '</span><span class="b"><i style="width:' + (f[1] / 6) * 100 + '%"></i></span><span class="mono">' + f[1] + "</span></div>";
+  }).join("");
+  $("pauses").innerHTML = PAUSES.map(function (p) {
+    return '<tr><td class="mono">' + VA.fmt(p[0]) + '</td><td class="mono">' + p[1].toFixed(1) + ' s</td><td><span class="pill ' + (p[2] === "long" ? "warn" : "plain") + '">' + (p[2] === "long" ? "Long pause" : "Hesitation") + '</span></td><td><button class="btn" type="button" data-seek="' + p[0] + '">Play from here</button></td></tr>';
+  }).join("");
+  $("pauses").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-seek]");
+    if (b) { seek(Number(b.dataset.seek) - 2); playing = true; $("play").textContent = "Pause"; }
+  });
+  $("approx").addEventListener("change", function (e) { $("approx-banner").hidden = !e.target.checked; });
+
+  /* image review */
+  var file = $("file"), drop = $("drop");
+  function showFile(f) {
+    if (!f || f.type.indexOf("image/") !== 0) { VA.toast("Choose a PNG or JPEG image."); return; }
+    var rd = new FileReader();
+    rd.onload = function () { $("drop-inner").innerHTML = '<img alt="Selected image" src="' + rd.result + '"><br><span class="faint" style="font-size:0.8125rem">' + esc(f.name) + " (stays on this computer)</span>"; };
+    rd.readAsDataURL(f);
+  }
+  file.addEventListener("change", function () { showFile(file.files[0]); });
+  ["dragenter", "dragover"].forEach(function (n) { drop.addEventListener(n, function (e) { e.preventDefault(); drop.classList.add("over"); }); });
+  ["dragleave", "drop"].forEach(function (n) { drop.addEventListener(n, function (e) { e.preventDefault(); drop.classList.remove("over"); }); });
+  drop.addEventListener("drop", function (e) { showFile(e.dataTransfer.files[0]); });
+  $("send").addEventListener("click", function () {
+    var a = $("answer");
+    a.hidden = false;
+    a.textContent = "Reviewing the image…";
+    $("send").disabled = true;
+    setTimeout(function () {
+      a.innerHTML = "<b>Example answer.</b> This is canned text for the mockup.\n\nThe diagram shows five boxes, but the arrows between the cache and the database do not say which direction data moves. Add one label per arrow, such as \"read through\" and \"write behind\", and cut the monitoring box, which a two minute explanation will not reach.";
+      $("send").disabled = false;
+    }, VA.reduceMotion ? 300 : 1800);
+  });
+
+  addMarkers(); drawChart(); drawTurns(); paint(); showTab();
+})();
+</script>
+</body>
+</html>

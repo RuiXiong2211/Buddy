@@ -1,0 +1,222 @@
+{
+  "stamp": {
+    "timestamp": "20261209T141157+0800",
+    "macos": "ProductName: macOS ProductVersion: 27.0.1 BuildVersion: 26A434",
+    "machine": "arm64",
+    "python": "3.12.10",
+    "packages": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2",
+      "mlx-audio": "0.6.10",
+      "parakeet-mlx": "0.8.0",
+      "kokoro-onnx": "0.6.1",
+      "onnxruntime": "1.32.0",
+      "silero-vad": "5.1.2",
+      "huggingface-hub": "2.6.0",
+      "numpy": "2.5.5",
+      "psycopg": "3.3.10",
+      "soxr": "1.2.0"
+    },
+    "pmset_ps_source": "Now drawing from 'AC Power'",
+    "pmset_custom_ac_block": " Sleep On Power Button 1\n powermode            2\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         30\n womp                 0\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10"
+  },
+  "rows": [
+    {
+      "long_side": 512,
+      "size": [
+        512,
+        288
+      ],
+      "count": {
+        "question": "How many boxes are in this diagram?",
+        "text": "There are 5 boxes in this diagram.",
+        "passed": true,
+        "ttft_ms": {
+          "n": 3,
+          "mean": 196.64568065976104,
+          "p50": 196.33137504570186,
+          "p95": 197.46503750793636,
+          "p99": 197.56580750457942,
+          "max": 197.5910000037402
+        },
+        "mx_peak_gb": 21.086633924
+      },
+      "image_tokens": 144,
+      "preprocess_ms": 4.62833303026855,
+      "vision_ms": {
+        "n": 3,
+        "mean": 44.815833369890846,
+        "p50": 41.292249923571944,
+        "p95": 51.71833708882332,
+        "p99": 52.64510039240122,
+        "max": 52.87679121829569
+      },
+      "edges": {
+        "question": "Which two boxes does the API Server send requests to?",
+        "text": "Cache and Database",
+        "passed": true,
+        "ttft_ms": {
+          "n": 3,
+          "mean": 199.91661127035817,
+          "p50": 198.98183387704194,
+          "p95": 204.2713958537206,
+          "p99": 204.7415791405365,
+          "max": 204.85912496224046
+        },
+        "mx_peak_gb": 21.090176172
+      }
+    },
+    {
+      "long_side": 1024,
+      "size": [
+        1024,
+        576
+      ],
+      "count": {
+        "question": "How many boxes are in this diagram?",
+        "text": "There are 5 boxes in this diagram.",
+        "passed": true,
+        "ttft_ms": {
+          "n": 3,
+          "mean": 555.0685829948634,
+          "p50": 555.2911248523742,
+          "p95": 560.009974357672,
+          "p99": 560.4294276470318,
+          "max": 560.5342909693718
+        },
+        "mx_peak_gb": 21.490989416
+      },
+      "image_tokens": 576,
+      "preprocess_ms": 13.207915937528014,
+      "vision_ms": {
+        "n": 3,
+        "mean": 157.14187493237355,
+        "p50": 153.2936249859631,
+        "p95": 164.2574996687472,
+        "p99": 165.23206630721688,
+        "max": 165.4757079668343
+      },
+      "edges": {
+        "question": "Which two boxes does the API Server send requests to?",
+        "text": "Cache and Database",
+        "passed": true,
+        "ttft_ms": {
+          "n": 3,
+          "mean": 557.2323753343275,
+          "p50": 557.2062497958541,
+          "p95": 561.8259879061952,
+          "p99": 562.2366312937811,
+          "max": 562.3392921406776
+        },
+        "mx_peak_gb": 21.505155388
+      }
+    },
+    {
+      "long_side": 1568,
+      "size": [
+        1568,
+        882
+      ],
+      "count": {
+        "question": "How many boxes are in this diagram?",
+        "text": "There are 5 boxes in this diagram.",
+        "passed": true,
+        "ttft_ms": {
+          "n": 3,
+          "mean": 1186.2039857078344,
+          "p50": 1189.2047082073987,
+          "p95": 1190.2214831439778,
+          "p99": 1190.3118631383404,
+          "max": 1190.334458136931
+        },
+        "mx_peak_gb": 21.458666672
+      },
+      "image_tokens": 1372,
+      "preprocess_ms": 28.323624981567264,
+      "vision_ms": {
+        "n": 3,
+        "mean": 514.0134999528527,
+        "p50": 507.5666669290513,
+        "p95": 528.3382915891707,
+        "p99": 530.1846582256258,
+        "max": 530.6462498847395
+      },
+      "edges": {
+        "question": "Which two boxes does the API Server send requests to?",
+        "text": "Cache and Database",
+        "passed": true,
+        "ttft_ms": {
+          "n": 3,
+          "mean": 1187.6150413105886,
+          "p50": 1185.940874973312,
+          "p95": 1193.0886371992528,
+          "p99": 1193.7239938415587,
+          "max": 1193.8828330021352
+        },
+        "mx_peak_gb": 21.492407696
+      }
+    },
+    {
+      "long_side": 2048,
+      "size": [
+        2048,
+        1152
+      ],
+      "count": {
+        "question": "How many boxes are in this diagram?",
+        "text": "There are 5 boxes in this diagram.",
+        "passed": true,
+        "ttft_ms": {
+          "n": 3,
+          "mean": 2405.3463335925094,
+          "p50": 2404.6084999572486,
+          "p95": 2410.484525258653,
+          "p99": 2411.0068386187777,
+          "max": 2411.137416958809
+        },
+        "mx_peak_gb": 21.514437482
+      },
+      "image_tokens": 2304,
+      "preprocess_ms": 47.391084022819996,
+      "vision_ms": {
+        "n": 3,
+        "mean": 1197.2714999380212,
+        "p50": 1204.557458870113,
+        "p95": 1208.5893456125632,
+        "p99": 1208.9477355452254,
+        "max": 1209.037333028391
+      },
+      "edges": {
+        "question": "Which two boxes does the API Server send requests to?",
+        "text": "Cache and Database",
+        "passed": true,
+        "ttft_ms": {
+          "n": 3,
+          "mean": 2476.4360969420522,
+          "p50": 2479.934416944161,
+          "p95": 2506.1201789882034,
+          "p99": 2508.447802281007,
+          "max": 2509.029708104208
+        },
+        "mx_peak_gb": 21.571126154
+      }
+    }
+  ],
+  "ttft_budget_ms": 2000.0,
+  "cap": {
+    "long_side": 1568,
+    "image_tokens": 1372,
+    "ttft_ms": 1185.940874973312,
+    "passed": true
+  },
+  "cap_max_pixels": 1404928,
+  "task_s": 53.724705166881904,
+  "watchdog": {
+    "swapouts_delta_pages": 0,
+    "swapouts_delta_gb": 0.0,
+    "swapout_abort_pages": 65536,
+    "page_size": 16384,
+    "available_min_gb": 8.610725888,
+    "mx_peak_gb": 21.571126154
+  }
+}

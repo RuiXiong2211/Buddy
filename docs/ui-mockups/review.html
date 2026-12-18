@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review sessions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="mock.css">
+<style>
+  .tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .tabs a { padding: 10px 14px; text-decoration: none; color: var(--fg-dim); font-weight: 500; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tabs a[aria-current="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+  .tabs .n { font-family: var(--font-mono); font-size: 0.75rem; color: var(--fg-faint); margin-left: 6px; }
+  .sess { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; padding: 14px 16px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
+  .sess:last-child { border-bottom: 0; }
+  .sess:hover, .sess:focus-visible { background: var(--surface-2); }
+  .sess .title { font-weight: 500; }
+  .sess .stat { color: var(--fg-dim); font-size: 0.875rem; grid-column: 1; }
+  .sess .meta { grid-column: 1; font-size: 0.75rem; color: var(--fg-faint); font-family: var(--font-mono); }
+  .sess .side { grid-row: 1 / span 3; grid-column: 2; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 8px; }
+  .sess .go { color: var(--accent); font-size: 0.875rem; font-weight: 500; }
+  .list { padding: 0; overflow: hidden; }
+</style>
+</head>
+<body data-page="review.html">
+<div id="topbar"></div>
+<main class="wrap stack" style="gap:18px">
+
+  <div>
+    <h1>Review</h1>
+    <p class="dim" style="margin-top:6px">Pick a session to open its transcript, playback and report. Sessions are kept apart by type.</p>
+  </div>
+
+  <nav class="tabs" aria-label="Session type">
+    <a href="#system-design" data-t="system_design">System design<span class="n" id="n-sd"></span></a>
+    <a href="#toastmasters" data-t="toastmasters">Toastmasters<span class="n" id="n-tm"></span></a>
+  </nav>
+
+  <div class="row">
+    <input type="search" id="q" class="grow" placeholder="Search this list, for example “cache”" aria-label="Search sessions" style="min-width:220px">
+    <span class="faint" style="font-size:0.8125rem">Searches titles and everything said.</span>
+  </div>
+
+  <section class="card list" id="list" aria-live="polite"></section>
+  <p class="faint" style="font-size:0.8125rem">Example data for the mockup.</p>
+</main>
+<script src="mock.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var MODES = { "system-design": "system_design", "toastmasters": "toastmasters" };
+  var PAGES = { system_design: "review-system-design.html", toastmasters: "review-toastmasters.html" };
+
+  function current() { return MODES[location.hash.slice(1)] || "system_design"; }
+
+  function draw() {
+    var mode = current(), q = $("q").value.trim().toLowerCase();
+    document.querySelectorAll(".tabs a").forEach(function (a) { a.setAttribute("aria-current", String(a.dataset.t === mode)); });
+    $("n-sd").textContent = VA.SESSIONS.filter(function (s) { return s.mode === "system_design"; }).length;
+    $("n-tm").textContent = VA.SESSIONS.filter(function (s) { return s.mode === "toastmasters"; }).length;
+    var rows = VA.SESSIONS.filter(function (s) {
+      return s.mode === mode && (!q || (s.title + " " + s.snip).toLowerCase().indexOf(q) >= 0);
+    });
+    $("list").innerHTML = rows.map(function (s) {
+      var open = s.status === "paused" ? "Resume or review" : "Open";
+      return '<a class="sess" href="' + PAGES[mode] + '"><span class="title">' + esc(s.title) + '</span><span class="stat">' + esc(s.stat) +
+        '</span><span class="meta">' + s.when + " · " + s.dur + '</span><span class="side"><span class="pill ' + s.pill[0] + ' plain">' + s.pill[1] + '</span><span class="go">' + open + " →</span></span></a>";
+    }).join("") || '<p class="dim" style="padding:16px">' + (q ? "Nothing in this list matches. Try fewer words." : "No sessions of this type yet.") + "</p>";
+  }
+
+  window.addEventListener("hashchange", draw);
+  $("q").addEventListener("input", draw);
+  draw();
+})();
+</script>
+</body>
+</html>

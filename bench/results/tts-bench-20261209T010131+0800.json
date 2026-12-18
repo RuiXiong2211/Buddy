@@ -1,0 +1,83 @@
+{
+  "stamp": {
+    "timestamp": "20261209T010131+0800",
+    "macos": "ProductName: macOS ProductVersion: 27.0.1 BuildVersion: 26A434",
+    "machine": "arm64",
+    "python": "3.12.10",
+    "packages": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2",
+      "mlx-audio": "0.6.10",
+      "parakeet-mlx": "0.8.0",
+      "kokoro-onnx": "0.6.1",
+      "onnxruntime": "1.32.0",
+      "silero-vad": "5.1.2",
+      "huggingface-hub": "2.6.0",
+      "numpy": "2.5.5",
+      "psycopg": "3.3.10",
+      "soxr": "1.2.0"
+    },
+    "pmset_ps_source": "Now drawing from 'AC Power'",
+    "pmset_custom_ac_block": " Sleep On Power Button 1\n powermode            2\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         30\n womp                 0\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10"
+  },
+  "baseline": {
+    "mx_active_gb": 0.0,
+    "mx_peak_gb": 0.0,
+    "mx_cache_gb": 0.0,
+    "rss_gb": 0.0524288,
+    "process_pageins": 2,
+    "postgres_rss_gb": 0.013238272,
+    "vm": {
+      "page_size": 16384,
+      "pageouts": 15511,
+      "pageins": 973714649,
+      "swapins": 2784973,
+      "swapouts": 3845105,
+      "pages_free": 1162508
+    },
+    "swap_used_mb": 13177.5,
+    "free_percentage": 81
+  },
+  "silero": {
+    "windows": 10240,
+    "audio_s": 327.68,
+    "direct_ort_1thread_ms": {
+      "n": 10240,
+      "mean": 0.065431455078125,
+      "p50": 0.064208,
+      "p95": 0.069667,
+      "p99": 0.09036299000000027,
+      "max": 0.263417
+    },
+    "direct_voiced_fraction": 0.71357421875,
+    "silero_pip_wrapper_torch_ms": {
+      "n": 10240,
+      "mean": 0.07101339765625,
+      "p50": 0.069291,
+      "p95": 0.07670805,
+      "p99": 0.11292563000000005,
+      "max": 0.36225
+    },
+    "wrapper_voiced_fraction": 0.71357421875,
+    "over_1ms_direct": 0,
+    "over_1ms_wrapper": 0
+  },
+  "final": {
+    "mx_active_gb": 0.327775696,
+    "mx_peak_gb": 1.679856304,
+    "mx_cache_gb": 0.000524444,
+    "rss_gb": 0.883572736,
+    "process_pageins": 11,
+    "postgres_rss_gb": 0.013238272,
+    "vm": {
+      "page_size": 16384,
+      "pageouts": 15511,
+      "pageins": 973736734,
+      "swapins": 2784985,
+      "swapouts": 3845105,
+      "pages_free": 1089133
+    },
+    "swap_used_mb": 13177.5,
+    "free_percentage": 81
+  }
+}

@@ -1,0 +1,2521 @@
+{
+  "stamp": {
+    "timestamp": "20261209T235803+0800",
+    "macos": "ProductName: macOS ProductVersion: 27.0.1 BuildVersion: 26A434",
+    "machine": "arm64",
+    "python": "3.12.10",
+    "packages": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2",
+      "mlx-audio": "0.6.10",
+      "parakeet-mlx": "0.8.0",
+      "kokoro-onnx": "0.6.1",
+      "onnxruntime": "1.32.0",
+      "silero-vad": "5.1.2",
+      "huggingface-hub": "2.6.0",
+      "numpy": "2.5.5",
+      "psycopg": "3.3.10",
+      "soxr": "1.2.0"
+    },
+    "pmset_ps_source": "Now drawing from 'AC Power'",
+    "pmset_custom_ac_block": " Sleep On Power Button 1\n powermode            2\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         30\n womp                 0\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10"
+  },
+  "task": "filler",
+  "model": "mlx-community/parakeet-tdt-0.6b-v2",
+  "clip": "bench/fixtures/fillers-synthetic.wav",
+  "clip_seconds": 53.275,
+  "right_context_frames": 16,
+  "chunk_ms": 160,
+  "finalize_target_ms": [
+    50,
+    100
+  ],
+  "finalize": {
+    "count": 3,
+    "p50_ms": 97.62845793738961,
+    "p95_ms": 102.0876205759123,
+    "max_ms": 102.5830830913037
+  },
+  "streaming": {
+    "score": {
+      "um_uh": {
+        "reference": 10,
+        "recalled": 0,
+        "hypothesis": 0,
+        "correct": 0,
+        "recall": 0.0,
+        "precision": null
+      },
+      "by_kind": {
+        "um": {
+          "reference": 5,
+          "recalled": 0,
+          "recall": 0.0
+        },
+        "so": {
+          "reference": 2,
+          "recalled": 1,
+          "recall": 0.5
+        },
+        "uh": {
+          "reference": 5,
+          "recalled": 0,
+          "recall": 0.0
+        },
+        "you know": {
+          "reference": 2,
+          "recalled": 0,
+          "recall": 0.0
+        },
+        "like": {
+          "reference": 2,
+          "recalled": 0,
+          "recall": 0.0
+        }
+      },
+      "gate_pass": false,
+      "words_matched": 22,
+      "reference_words": 163,
+      "hypothesis_words": 87
+    },
+    "timing_monotonic": false,
+    "timing_violations": [
+      "word 4 'quiet': start before previous start",
+      "word 4 'quiet': end before previous end",
+      "word 6 'which': start before previous start",
+      "word 6 'which': end before previous end",
+      "word 13 'thing': start before previous start",
+      "word 13 'thing': end before previous end",
+      "word 14 'is': start before previous start",
+      "word 14 'is': end before previous end",
+      "word 23 'red': start before previous start",
+      "word 27 'your': start before previous start",
+      "word 27 'your': end before previous end",
+      "word 28 'eyes': start before previous start",
+      "word 28 'eyes': end before previous end",
+      "word 31 'a': start before previous start",
+      "word 31 'a': end before previous end",
+      "word 34 'coun': end before previous end",
+      "word 38 'they': start before previous start",
+      "word 39 'pass': end before previous end",
+      "word 40 'it': start before previous start",
+      "word 48 'cities': start before previous start",
+      "word 48 'cities': end before previous end",
+      "word 50 'case': start before previous start",
+      "word 51 'it': end before previous end",
+      "word 53 'be': end before previous end",
+      "word 54 'a': start before previous start",
+      "word 54 'a': end before previous end",
+      "word 58 't': start before previous start",
+      "word 58 't': end before previous end",
+      "word 62 'free': start before previous start",
+      "word 62 'free': end before previous end",
+      "word 65 'do': start before previous start",
+      "word 66 'accepts': end before start",
+      "word 66 'accepts': end before previous end",
+      "word 67 'literally': end before start",
+      "word 68 'he': start before previous start",
+      "word 69 'breathes': start before previous start",
+      "word 69 'breathes': end before previous end",
+      "word 71 'the': start before previous start",
+      "word 71 'the': end before previous end",
+      "word 75 'is': start before previous start",
+      "word 75 'is': end before previous end",
+      "word 78 'nerds': end before start",
+      "word 78 'nerds': end before previous end",
+      "word 80 \"we'll\": end before start",
+      "word 80 \"we'll\": end before previous end",
+      "word 81 'notice': end before start",
+      "word 82 'this': start before previous start",
+      "word 83 'problem': end before previous end",
+      "word 84 \"that's\": end before start",
+      "word 85 'the': start before previous start"
+    ],
+    "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated like nerds. So we'll notice this problem. That's the same.",
+    "chunk_latency": {
+      "count": 333,
+      "p50_ms": 101.67795815505087,
+      "p95_ms": 112.7037163823843,
+      "max_ms": 240.3822501655668
+    },
+    "partial_updates": 271,
+    "partials": [
+      {
+        "audio_ms": 160,
+        "text": "Yeah."
+      },
+      {
+        "audio_ms": 320,
+        "text": "Mm-hmm."
+      },
+      {
+        "audio_ms": 480,
+        "text": "Yeah."
+      },
+      {
+        "audio_ms": 640,
+        "text": "So"
+      },
+      {
+        "audio_ms": 800,
+        "text": "So let me."
+      },
+      {
+        "audio_ms": 960,
+        "text": "So let me"
+      },
+      {
+        "audio_ms": 1120,
+        "text": "So let me start."
+      },
+      {
+        "audio_ms": 1280,
+        "text": "So let me start with the"
+      },
+      {
+        "audio_ms": 1600,
+        "text": "So let me start with the request."
+      },
+      {
+        "audio_ms": 1760,
+        "text": ""
+      },
+      {
+        "audio_ms": 1920,
+        "text": "Let me start with the requirement."
+      },
+      {
+        "audio_ms": 2080,
+        "text": "Let me start with the requirements."
+      },
+      {
+        "audio_ms": 2400,
+        "text": "Let me start with the requirement for"
+      },
+      {
+        "audio_ms": 2560,
+        "text": "Let me start the requirement for"
+      },
+      {
+        "audio_ms": 2720,
+        "text": "Let me start the quiet."
+      },
+      {
+        "audio_ms": 2880,
+        "text": "Let me start the quieter man for"
+      },
+      {
+        "audio_ms": 3040,
+        "text": "Let me start the quiet. Mm."
+      },
+      {
+        "audio_ms": 3200,
+        "text": "Let me start the quiet."
+      },
+      {
+        "audio_ms": 3520,
+        "text": "Let me start the quiet. We are built."
+      },
+      {
+        "audio_ms": 3680,
+        "text": "Let me start the quiet. We are building"
+      },
+      {
+        "audio_ms": 3840,
+        "text": "Let me start the quiet. We are building a link."
+      },
+      {
+        "audio_ms": 4000,
+        "text": "Let me start the quiet We are building a link."
+      },
+      {
+        "audio_ms": 4160,
+        "text": "Let me start the quiet. We are building a link short."
+      },
+      {
+        "audio_ms": 4320,
+        "text": "Let me start the quiet. We are building a link shortener."
+      },
+      {
+        "audio_ms": 4480,
+        "text": "Let me start the quiet."
+      },
+      {
+        "audio_ms": 5600,
+        "text": "Let me start the quiet. And reads will outnumber."
+      },
+      {
+        "audio_ms": 5760,
+        "text": "Let me start the quiet."
+      },
+      {
+        "audio_ms": 5920,
+        "text": "Let me start the quiet. Reads will outnumber reads by."
+      },
+      {
+        "audio_ms": 6080,
+        "text": "Let me start the quiet. Reads will outnumber rights by."
+      },
+      {
+        "audio_ms": 6240,
+        "text": "Let me start the quiet. Re which will outnumber rights by a huge."
+      },
+      {
+        "audio_ms": 6400,
+        "text": "Let me start the quiet. Re which will outnumber rights by a huge market."
+      },
+      {
+        "audio_ms": 6560,
+        "text": "Let me start the quiet. Re which will outrights by a huge margin."
+      },
+      {
+        "audio_ms": 6880,
+        "text": "Let me start the quiet. Re which will outspeed huge margin."
+      },
+      {
+        "audio_ms": 7040,
+        "text": "Let me start the quiet. Re which will out a huge margin."
+      },
+      {
+        "audio_ms": 7200,
+        "text": "Let me start the quiet. Re which will outin."
+      },
+      {
+        "audio_ms": 7360,
+        "text": "Let me start the quiet. Re which will out huge margin."
+      },
+      {
+        "audio_ms": 7520,
+        "text": "Let me start the quiet. Re which will out h which margin. So"
+      },
+      {
+        "audio_ms": 7680,
+        "text": "Let me start the quiet. Re which will out h which run so the"
+      },
+      {
+        "audio_ms": 7840,
+        "text": "Let me start the quiet. Re which will out h which in so the first"
+      },
+      {
+        "audio_ms": 8000,
+        "text": "Let me start the quiet. Re which will out h which"
+      },
+      {
+        "audio_ms": 8160,
+        "text": "Let me start the quiet. Re which will out h which. So the first thing."
+      },
+      {
+        "audio_ms": 8320,
+        "text": "Let me start the quiet. Re which will out h which the first thing I would do."
+      },
+      {
+        "audio_ms": 8480,
+        "text": "Let me start the quiet. Re which will out h which so the first thing I would do."
+      },
+      {
+        "audio_ms": 8640,
+        "text": "Let me start the quiet. Re which will out h which the first thing I would do is"
+      },
+      {
+        "audio_ms": 8960,
+        "text": "Let me start the quiet. Re which will out h which the first thing I would do is separate."
+      },
+      {
+        "audio_ms": 9120,
+        "text": "Let me start the quiet. Re which will out h which the first thing I would do is separate the thing."
+      },
+      {
+        "audio_ms": 9280,
+        "text": "Let me start the quiet. Re which will out h which the first thing I would do is."
+      },
+      {
+        "audio_ms": 9440,
+        "text": "Let me start the quiet. Re which will out h which the first thing is."
+      },
+      {
+        "audio_ms": 9600,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good."
+      },
+      {
+        "audio_ms": 10080,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red path from the"
+      },
+      {
+        "audio_ms": 10240,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red path from the right path."
+      },
+      {
+        "audio_ms": 10400,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red penny from the red path."
+      },
+      {
+        "audio_ms": 10560,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red panth from the red path."
+      },
+      {
+        "audio_ms": 10720,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red path from the right path from the path."
+      },
+      {
+        "audio_ms": 10880,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from the right path from the"
+      },
+      {
+        "audio_ms": 11040,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from the right path."
+      },
+      {
+        "audio_ms": 11200,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from the right path. I'm the right path."
+      },
+      {
+        "audio_ms": 11360,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right path."
+      },
+      {
+        "audio_ms": 11520,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right path. All right."
+      },
+      {
+        "audio_ms": 11680,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right press all right."
+      },
+      {
+        "audio_ms": 11840,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right pounds. All right."
+      },
+      {
+        "audio_ms": 12000,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right pushed me to right."
+      },
+      {
+        "audio_ms": 12160,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right past."
+      },
+      {
+        "audio_ms": 12320,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p for rights."
+      },
+      {
+        "audio_ms": 12480,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your rights"
+      },
+      {
+        "audio_ms": 12640,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your right. I would jump."
+      },
+      {
+        "audio_ms": 12800,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your I would generate."
+      },
+      {
+        "audio_ms": 13120,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your I would generate a short."
+      },
+      {
+        "audio_ms": 13440,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes."
+      },
+      {
+        "audio_ms": 14720,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. Waiting."
+      },
+      {
+        "audio_ms": 14880,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. Wingy."
+      },
+      {
+        "audio_ms": 15040,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With me."
+      },
+      {
+        "audio_ms": 15200,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With my probable"
+      },
+      {
+        "audio_ms": 15360,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With um probably from"
+      },
+      {
+        "audio_ms": 15520,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With m probably from"
+      },
+      {
+        "audio_ms": 15680,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With thumb, probably from an ink."
+      },
+      {
+        "audio_ms": 15840,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a move probably from an increment."
+      },
+      {
+        "audio_ms": 16000,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a probably from an incrementing."
+      },
+      {
+        "audio_ms": 16320,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th af an incrementing count."
+      },
+      {
+        "audio_ms": 16480,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a leaf from an incrementing counter."
+      },
+      {
+        "audio_ms": 16640,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from an incrementing counter."
+      },
+      {
+        "audio_ms": 16800,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from"
+      },
+      {
+        "audio_ms": 17120,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from counter."
+      },
+      {
+        "audio_ms": 17440,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from counter for reap."
+      },
+      {
+        "audio_ms": 17600,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coup."
+      },
+      {
+        "audio_ms": 17760,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I for reeds you know."
+      },
+      {
+        "audio_ms": 17920,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I for re it's you know it's"
+      },
+      {
+        "audio_ms": 18080,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I for reads you know a smooth."
+      },
+      {
+        "audio_ms": 18240,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I for reads you know a small."
+      },
+      {
+        "audio_ms": 18400,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read small."
+      },
+      {
+        "audio_ms": 18560,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read you know a small set."
+      },
+      {
+        "audio_ms": 18720,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read small set of light."
+      },
+      {
+        "audio_ms": 18880,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read of links."
+      },
+      {
+        "audio_ms": 19040,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read a small set of links."
+      },
+      {
+        "audio_ms": 19200,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read small set of links is."
+      },
+      {
+        "audio_ms": 19360,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read or set of links is exhausted."
+      },
+      {
+        "audio_ms": 19520,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read of links as a"
+      },
+      {
+        "audio_ms": 19680,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read of links is extremely."
+      },
+      {
+        "audio_ms": 19840,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read of links as extremely"
+      },
+      {
+        "audio_ms": 20000,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read is extremely popular."
+      },
+      {
+        "audio_ms": 20160,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read."
+      },
+      {
+        "audio_ms": 20320,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as extremely popular."
+      },
+      {
+        "audio_ms": 20480,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as"
+      },
+      {
+        "audio_ms": 20800,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as popular."
+      },
+      {
+        "audio_ms": 20960,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they popular."
+      },
+      {
+        "audio_ms": 21120,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they"
+      },
+      {
+        "audio_ms": 21280,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pillar."
+      },
+      {
+        "audio_ms": 21440,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pursue."
+      },
+      {
+        "audio_ms": 21600,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass"
+      },
+      {
+        "audio_ms": 21760,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass. So I would put a career."
+      },
+      {
+        "audio_ms": 21920,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass, so I would put a camera."
+      },
+      {
+        "audio_ms": 22080,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass, so I would put a carrot."
+      },
+      {
+        "audio_ms": 22240,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I would put a carrot in front of it."
+      },
+      {
+        "audio_ms": 22400,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I would put a cameras in front of."
+      },
+      {
+        "audio_ms": 22560,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I would put a cameras in front of the dead."
+      },
+      {
+        "audio_ms": 22720,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a carrot in front of the data."
+      },
+      {
+        "audio_ms": 22880,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a carrot in front of the data page."
+      },
+      {
+        "audio_ms": 23040,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure base."
+      },
+      {
+        "audio_ms": 23200,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure."
+      },
+      {
+        "audio_ms": 23360,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure"
+      },
+      {
+        "audio_ms": 23520,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure base flick."
+      },
+      {
+        "audio_ms": 23840,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure data paint flick."
+      },
+      {
+        "audio_ms": 24000,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure dedicated flick, red"
+      },
+      {
+        "audio_ms": 24160,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure dedicate."
+      },
+      {
+        "audio_ms": 24320,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flick. Red east with a"
+      },
+      {
+        "audio_ms": 24480,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flint, ready to"
+      },
+      {
+        "audio_ms": 24640,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip ready's with a least."
+      },
+      {
+        "audio_ms": 24800,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip with a least."
+      },
+      {
+        "audio_ms": 24960,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities with the least recent."
+      },
+      {
+        "audio_ms": 25120,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities with a leased recently."
+      },
+      {
+        "audio_ms": 25280,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities with a least recently used."
+      },
+      {
+        "audio_ms": 25440,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities."
+      },
+      {
+        "audio_ms": 26080,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently used eviction polish."
+      },
+      {
+        "audio_ms": 26240,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently used eviction policy."
+      },
+      {
+        "audio_ms": 26400,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently policy."
+      },
+      {
+        "audio_ms": 27040,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently."
+      },
+      {
+        "audio_ms": 27200,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently,"
+      },
+      {
+        "audio_ms": 27360,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently."
+      },
+      {
+        "audio_ms": 27840,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, and that the damage."
+      },
+      {
+        "audio_ms": 28000,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently,"
+      },
+      {
+        "audio_ms": 28160,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, and the database."
+      },
+      {
+        "audio_ms": 28320,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, the database."
+      },
+      {
+        "audio_ms": 28480,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently,"
+      },
+      {
+        "audio_ms": 28640,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, the data base itself."
+      },
+      {
+        "audio_ms": 28800,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, the data base itself can be."
+      },
+      {
+        "audio_ms": 28960,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, can be a"
+      },
+      {
+        "audio_ms": 29280,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, a symptom."
+      },
+      {
+        "audio_ms": 29440,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case itself can be a simple case."
+      },
+      {
+        "audio_ms": 29600,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case itself can be a simple key."
+      },
+      {
+        "audio_ms": 29760,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it's simple keyboard."
+      },
+      {
+        "audio_ms": 29920,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simply can value."
+      },
+      {
+        "audio_ms": 30080,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple key value."
+      },
+      {
+        "audio_ms": 30240,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple key value store."
+      },
+      {
+        "audio_ms": 30560,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple store."
+      },
+      {
+        "audio_ms": 31040,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple. Um"
+      },
+      {
+        "audio_ms": 31200,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple You store. Um"
+      },
+      {
+        "audio_ms": 31360,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple Young."
+      },
+      {
+        "audio_ms": 31520,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple You."
+      },
+      {
+        "audio_ms": 31680,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple You M Part."
+      },
+      {
+        "audio_ms": 31840,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube mm partifer."
+      },
+      {
+        "audio_ms": 32000,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube M Part by."
+      },
+      {
+        "audio_ms": 32160,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube M Partition by a single."
+      },
+      {
+        "audio_ms": 32320,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube M Partitioned by a similar."
+      },
+      {
+        "audio_ms": 32480,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. Partitioned by a certain"
+      },
+      {
+        "audio_ms": 32640,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm."
+      },
+      {
+        "audio_ms": 32800,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. Tishned by a tinish of the king."
+      },
+      {
+        "audio_ms": 32960,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T send by a sendish of the key."
+      },
+      {
+        "audio_ms": 33120,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se of the key."
+      },
+      {
+        "audio_ms": 33440,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much of the key."
+      },
+      {
+        "audio_ms": 33600,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much of the king, the"
+      },
+      {
+        "audio_ms": 33760,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the key. The so"
+      },
+      {
+        "audio_ms": 33920,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much so."
+      },
+      {
+        "audio_ms": 34080,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much"
+      },
+      {
+        "audio_ms": 34240,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much."
+      },
+      {
+        "audio_ms": 34720,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much so the main trade-off."
+      },
+      {
+        "audio_ms": 34880,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much, the main tree."
+      },
+      {
+        "audio_ms": 35040,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the main trade-off is"
+      },
+      {
+        "audio_ms": 35200,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the main trade-off is confirmed."
+      },
+      {
+        "audio_ms": 35360,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the trade-off is confiscated."
+      },
+      {
+        "audio_ms": 35520,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the trade-off is consistency."
+      },
+      {
+        "audio_ms": 35680,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free is consistency."
+      },
+      {
+        "audio_ms": 35840,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free is consistency versus."
+      },
+      {
+        "audio_ms": 36000,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free is consistency versus consistent."
+      },
+      {
+        "audio_ms": 36160,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistency versus late."
+      },
+      {
+        "audio_ms": 36320,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistency of"
+      },
+      {
+        "audio_ms": 36480,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consider latency."
+      },
+      {
+        "audio_ms": 36800,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consist latency."
+      },
+      {
+        "audio_ms": 36960,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consus latency."
+      },
+      {
+        "audio_ms": 37120,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent latency."
+      },
+      {
+        "audio_ms": 37280,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistency."
+      },
+      {
+        "audio_ms": 37440,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consist. Em."
+      },
+      {
+        "audio_ms": 37600,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consist. Mm."
+      },
+      {
+        "audio_ms": 37760,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent."
+      },
+      {
+        "audio_ms": 37920,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent"
+      },
+      {
+        "audio_ms": 38080,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent. I would accept."
+      },
+      {
+        "audio_ms": 38400,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom. I would accept."
+      },
+      {
+        "audio_ms": 38720,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom. I would accept if lightly stood."
+      },
+      {
+        "audio_ms": 38880,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do it accept slightly stiff."
+      },
+      {
+        "audio_ms": 39040,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do it accept lightly stay hold."
+      },
+      {
+        "audio_ms": 39200,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accept slightly stale."
+      },
+      {
+        "audio_ms": 39360,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepted slightly stale reeds."
+      },
+      {
+        "audio_ms": 39520,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accept slightly stale reads from"
+      },
+      {
+        "audio_ms": 39680,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts lightly stale reads from reckless."
+      },
+      {
+        "audio_ms": 39840,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts list, reads from replicate."
+      },
+      {
+        "audio_ms": 40000,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts leaves from reckless."
+      },
+      {
+        "audio_ms": 40160,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He'll reads from Reichlatins. He knows."
+      },
+      {
+        "audio_ms": 40320,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from reckless, you know."
+      },
+      {
+        "audio_ms": 40480,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from recklicans, you know, because"
+      },
+      {
+        "audio_ms": 40640,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from replicas, you know, because of the rest of the world."
+      },
+      {
+        "audio_ms": 40800,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from"
+      },
+      {
+        "audio_ms": 40960,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from you know because of shortlist."
+      },
+      {
+        "audio_ms": 41120,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from short link."
+      },
+      {
+        "audio_ms": 41280,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from short link on."
+      },
+      {
+        "audio_ms": 41440,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from short link almost."
+      },
+      {
+        "audio_ms": 41600,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Because of short link almost never."
+      },
+      {
+        "audio_ms": 41760,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier."
+      },
+      {
+        "audio_ms": 41920,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Short link almost never train."
+      },
+      {
+        "audio_ms": 42080,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Short link, almost never changing."
+      },
+      {
+        "audio_ms": 42240,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something"
+      },
+      {
+        "audio_ms": 42400,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something never changes."
+      },
+      {
+        "audio_ms": 42720,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something"
+      },
+      {
+        "audio_ms": 42880,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something chances"
+      },
+      {
+        "audio_ms": 43040,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something changes."
+      },
+      {
+        "audio_ms": 43200,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change."
+      },
+      {
+        "audio_ms": 43360,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change for"
+      },
+      {
+        "audio_ms": 43520,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change."
+      },
+      {
+        "audio_ms": 43840,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change finally."
+      },
+      {
+        "audio_ms": 44000,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change."
+      },
+      {
+        "audio_ms": 44160,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change Oh finally I would add."
+      },
+      {
+        "audio_ms": 44320,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change I would add."
+      },
+      {
+        "audio_ms": 44480,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change I would add right."
+      },
+      {
+        "audio_ms": 44640,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change finally, I would add rate limit."
+      },
+      {
+        "audio_ms": 44800,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change I would add rate limiting."
+      },
+      {
+        "audio_ms": 44960,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change rate limiting."
+      },
+      {
+        "audio_ms": 45120,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is"
+      },
+      {
+        "audio_ms": 45280,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is."
+      },
+      {
+        "audio_ms": 45440,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rate limiting and monitoring."
+      },
+      {
+        "audio_ms": 45600,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated limiting and monitoring."
+      },
+      {
+        "audio_ms": 45760,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated limiting and monitoring like."
+      },
+      {
+        "audio_ms": 45920,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated and monitoring like"
+      },
+      {
+        "audio_ms": 46080,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated and monitoring. Like"
+      },
+      {
+        "audio_ms": 46240,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated monitoring like a"
+      },
+      {
+        "audio_ms": 46400,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated."
+      },
+      {
+        "audio_ms": 46560,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated, like alerts on."
+      },
+      {
+        "audio_ms": 46720,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated, like alerts on current."
+      },
+      {
+        "audio_ms": 46880,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated like alerts on camera."
+      },
+      {
+        "audio_ms": 47040,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated like alerts on catch."
+      },
+      {
+        "audio_ms": 47360,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated like alerts on counterfeit right."
+      },
+      {
+        "audio_ms": 47520,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated like nurse on couch at race."
+      },
+      {
+        "audio_ms": 47680,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated like nerds on counter at race from now."
+      },
+      {
+        "audio_ms": 47840,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated like nerds."
+      },
+      {
+        "audio_ms": 48320,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated like nerds. Hit race you know."
+      },
+      {
+        "audio_ms": 48480,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated like nerds."
+      },
+      {
+        "audio_ms": 49440,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated like nerds. So we notice"
+      },
+      {
+        "audio_ms": 49600,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated like nerds. So we notice problem."
+      },
+      {
+        "audio_ms": 49760,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated like nerds."
+      },
+      {
+        "audio_ms": 49920,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated like nerds. So we notice problems before."
+      },
+      {
+        "audio_ms": 50080,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated like nerds. So we notice problems before we."
+      },
+      {
+        "audio_ms": 50240,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated like nerds. So we'll notice problems before user."
+      },
+      {
+        "audio_ms": 50400,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated like nerds. So we'll notice this problems before users."
+      },
+      {
+        "audio_ms": 50560,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated like nerds. So we'll notice this problems before users do."
+      },
+      {
+        "audio_ms": 50880,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated like nerds. So we'll notice this problems do."
+      },
+      {
+        "audio_ms": 51200,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated like nerds. So we'll notice this problem users do."
+      },
+      {
+        "audio_ms": 51360,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated like nerds. So we'll notice this problem. Yes."
+      },
+      {
+        "audio_ms": 51520,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated like nerds. So we'll notice this problem. Mm."
+      },
+      {
+        "audio_ms": 51680,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated like nerds. So we'll notice this problem."
+      },
+      {
+        "audio_ms": 52320,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated like nerds. So we'll notice this problem. Mm. That is the ovula."
+      },
+      {
+        "audio_ms": 52480,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated like nerds. So we'll notice this problem that is the overling."
+      },
+      {
+        "audio_ms": 52640,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated like nerds. So we'll notice this problem."
+      },
+      {
+        "audio_ms": 52800,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated like nerds. So we'll notice this problem. That as the ovaling of shorty."
+      },
+      {
+        "audio_ms": 52960,
+        "text": "Let me start the quiet. Re which will out h which the first thing is to be a very good red pan. A red from right p your eyes. With th a l from coun I read as they pass it. So I put a sure ded flip cities. Recently, case it can be a simple YouTube Mm. T se much the free consistent boom do accepts literally. He breathes from the barrier. Something change is rated like nerds. So we'll notice this problem. That's the same."
+      }
+    ],
+    "words": [
+      {
+        "w": "let",
+        "s_ms": 80,
+        "e_ms": 80
+      },
+      {
+        "w": "me",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "start",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "the",
+        "s_ms": 160,
+        "e_ms": 240
+      },
+      {
+        "w": "quiet",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "re",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "which",
+        "s_ms": 0,
+        "e_ms": 0
+      },
+      {
+        "w": "will",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "out",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "h",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "which",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "the",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "first",
+        "s_ms": 160,
+        "e_ms": 320
+      },
+      {
+        "w": "thing",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "is",
+        "s_ms": 0,
+        "e_ms": 0
+      },
+      {
+        "w": "to",
+        "s_ms": 0,
+        "e_ms": 0
+      },
+      {
+        "w": "be",
+        "s_ms": 0,
+        "e_ms": 0
+      },
+      {
+        "w": "a",
+        "s_ms": 0,
+        "e_ms": 0
+      },
+      {
+        "w": "very",
+        "s_ms": 0,
+        "e_ms": 0
+      },
+      {
+        "w": "good",
+        "s_ms": 0,
+        "e_ms": 0
+      },
+      {
+        "w": "red",
+        "s_ms": 0,
+        "e_ms": 0
+      },
+      {
+        "w": "pan",
+        "s_ms": 0,
+        "e_ms": 0
+      },
+      {
+        "w": "a",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "red",
+        "s_ms": 0,
+        "e_ms": 160
+      },
+      {
+        "w": "from",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "right",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "p",
+        "s_ms": 160,
+        "e_ms": 320
+      },
+      {
+        "w": "your",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "eyes",
+        "s_ms": 0,
+        "e_ms": 0
+      },
+      {
+        "w": "with",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "th",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "a",
+        "s_ms": 0,
+        "e_ms": 80
+      },
+      {
+        "w": "l",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "from",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "coun",
+        "s_ms": 80,
+        "e_ms": 80
+      },
+      {
+        "w": "i",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "read",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "as",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "they",
+        "s_ms": 0,
+        "e_ms": 160
+      },
+      {
+        "w": "pass",
+        "s_ms": 80,
+        "e_ms": 80
+      },
+      {
+        "w": "it",
+        "s_ms": 0,
+        "e_ms": 80
+      },
+      {
+        "w": "so",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "i",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "put",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "a",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "sure",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "ded",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "flip",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "cities",
+        "s_ms": 0,
+        "e_ms": 0
+      },
+      {
+        "w": "recently",
+        "s_ms": 80,
+        "e_ms": 80
+      },
+      {
+        "w": "case",
+        "s_ms": 0,
+        "e_ms": 240
+      },
+      {
+        "w": "it",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "can",
+        "s_ms": 80,
+        "e_ms": 240
+      },
+      {
+        "w": "be",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "a",
+        "s_ms": 0,
+        "e_ms": 0
+      },
+      {
+        "w": "simple",
+        "s_ms": 80,
+        "e_ms": 80
+      },
+      {
+        "w": "youtube",
+        "s_ms": 80,
+        "e_ms": 80
+      },
+      {
+        "w": "mm",
+        "s_ms": 160,
+        "e_ms": 240
+      },
+      {
+        "w": "t",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "se",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "much",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "the",
+        "s_ms": 80,
+        "e_ms": 240
+      },
+      {
+        "w": "free",
+        "s_ms": 0,
+        "e_ms": 160
+      },
+      {
+        "w": "consistent",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "boom",
+        "s_ms": 160,
+        "e_ms": 160
+      },
+      {
+        "w": "do",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "accepts",
+        "s_ms": 80,
+        "e_ms": 0
+      },
+      {
+        "w": "literally",
+        "s_ms": 160,
+        "e_ms": 80
+      },
+      {
+        "w": "he",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "breathes",
+        "s_ms": 0,
+        "e_ms": 0
+      },
+      {
+        "w": "from",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "the",
+        "s_ms": 0,
+        "e_ms": 0
+      },
+      {
+        "w": "barrier",
+        "s_ms": 0,
+        "e_ms": 0
+      },
+      {
+        "w": "something",
+        "s_ms": 80,
+        "e_ms": 80
+      },
+      {
+        "w": "change",
+        "s_ms": 80,
+        "e_ms": 80
+      },
+      {
+        "w": "is",
+        "s_ms": 0,
+        "e_ms": 0
+      },
+      {
+        "w": "rated",
+        "s_ms": 0,
+        "e_ms": 0
+      },
+      {
+        "w": "like",
+        "s_ms": 80,
+        "e_ms": 240
+      },
+      {
+        "w": "nerds",
+        "s_ms": 80,
+        "e_ms": 0
+      },
+      {
+        "w": "so",
+        "s_ms": 80,
+        "e_ms": 160
+      },
+      {
+        "w": "we'll",
+        "s_ms": 80,
+        "e_ms": 0
+      },
+      {
+        "w": "notice",
+        "s_ms": 80,
+        "e_ms": 0
+      },
+      {
+        "w": "this",
+        "s_ms": 0,
+        "e_ms": 80
+      },
+      {
+        "w": "problem",
+        "s_ms": 0,
+        "e_ms": 0
+      },
+      {
+        "w": "that's",
+        "s_ms": 80,
+        "e_ms": 0
+      },
+      {
+        "w": "the",
+        "s_ms": 0,
+        "e_ms": 0
+      },
+      {
+        "w": "same",
+        "s_ms": 0,
+        "e_ms": 0
+      }
+    ]
+  },
+  "offline": {
+    "score": {
+      "um_uh": {
+        "reference": 10,
+        "recalled": 10,
+        "hypothesis": 10,
+        "correct": 10,
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "by_kind": {
+        "um": {
+          "reference": 5,
+          "recalled": 5,
+          "recall": 1.0
+        },
+        "so": {
+          "reference": 2,
+          "recalled": 2,
+          "recall": 1.0
+        },
+        "uh": {
+          "reference": 5,
+          "recalled": 5,
+          "recall": 1.0
+        },
+        "you know": {
+          "reference": 2,
+          "recalled": 2,
+          "recall": 1.0
+        },
+        "like": {
+          "reference": 2,
+          "recalled": 2,
+          "recall": 1.0
+        }
+      },
+      "gate_pass": true,
+      "words_matched": 157,
+      "reference_words": 163,
+      "hypothesis_words": 161
+    },
+    "timing_monotonic": true,
+    "timing_violations": [],
+    "text": "So let me start with the requirements. Um, we are building a link shortener and reads will outnumber writes by a huge margin. So the first thing I would do is separate the red path from the write path. For writes, uh, I would generate a short unique key, um, probably from an incrementing counter. For reads, you know, a small set of links is extremely popular. Uh, so I would put a cache in front of the database, like, readies, with a least recently used eviction policy. Uh, the database itself can be a simple key value store, um, partitioned by a hash of the key. So, the main trade-off is consistency versus latency. Um, I would accept slightly stale reads from replicas, you know, because a short link almost never changes. Uh, finally, I would add rate limiting and monitoring, like, alerts on cache-hit ratio, um, so we notice problems before users do. Uh, that is the overall shape.",
+    "decode_ms": 493.20245906710625,
+    "words": [
+      {
+        "w": "so",
+        "s_ms": 160,
+        "e_ms": 400
+      },
+      {
+        "w": "let",
+        "s_ms": 480,
+        "e_ms": 720
+      },
+      {
+        "w": "me",
+        "s_ms": 720,
+        "e_ms": 880
+      },
+      {
+        "w": "start",
+        "s_ms": 880,
+        "e_ms": 1040
+      },
+      {
+        "w": "with",
+        "s_ms": 1040,
+        "e_ms": 1200
+      },
+      {
+        "w": "the",
+        "s_ms": 1200,
+        "e_ms": 1360
+      },
+      {
+        "w": "requirements",
+        "s_ms": 1360,
+        "e_ms": 2480
+      },
+      {
+        "w": "um",
+        "s_ms": 2480,
+        "e_ms": 3040
+      },
+      {
+        "w": "we",
+        "s_ms": 3040,
+        "e_ms": 3120
+      },
+      {
+        "w": "are",
+        "s_ms": 3120,
+        "e_ms": 3280
+      },
+      {
+        "w": "building",
+        "s_ms": 3280,
+        "e_ms": 3520
+      },
+      {
+        "w": "a",
+        "s_ms": 3520,
+        "e_ms": 3600
+      },
+      {
+        "w": "link",
+        "s_ms": 3600,
+        "e_ms": 3920
+      },
+      {
+        "w": "shortener",
+        "s_ms": 3920,
+        "e_ms": 4320
+      },
+      {
+        "w": "and",
+        "s_ms": 4400,
+        "e_ms": 4560
+      },
+      {
+        "w": "reads",
+        "s_ms": 4560,
+        "e_ms": 4880
+      },
+      {
+        "w": "will",
+        "s_ms": 4880,
+        "e_ms": 4960
+      },
+      {
+        "w": "outnumber",
+        "s_ms": 4960,
+        "e_ms": 5440
+      },
+      {
+        "w": "writes",
+        "s_ms": 5440,
+        "e_ms": 5760
+      },
+      {
+        "w": "by",
+        "s_ms": 5760,
+        "e_ms": 5920
+      },
+      {
+        "w": "a",
+        "s_ms": 5920,
+        "e_ms": 6000
+      },
+      {
+        "w": "huge",
+        "s_ms": 6000,
+        "e_ms": 6320
+      },
+      {
+        "w": "margin",
+        "s_ms": 6320,
+        "e_ms": 7120
+      },
+      {
+        "w": "so",
+        "s_ms": 7120,
+        "e_ms": 7280
+      },
+      {
+        "w": "the",
+        "s_ms": 7440,
+        "e_ms": 7600
+      },
+      {
+        "w": "first",
+        "s_ms": 7600,
+        "e_ms": 7840
+      },
+      {
+        "w": "thing",
+        "s_ms": 7840,
+        "e_ms": 8000
+      },
+      {
+        "w": "i",
+        "s_ms": 8000,
+        "e_ms": 8080
+      },
+      {
+        "w": "would",
+        "s_ms": 8080,
+        "e_ms": 8240
+      },
+      {
+        "w": "do",
+        "s_ms": 8240,
+        "e_ms": 8400
+      },
+      {
+        "w": "is",
+        "s_ms": 8400,
+        "e_ms": 8560
+      },
+      {
+        "w": "separate",
+        "s_ms": 8560,
+        "e_ms": 8960
+      },
+      {
+        "w": "the",
+        "s_ms": 8960,
+        "e_ms": 9120
+      },
+      {
+        "w": "red",
+        "s_ms": 9120,
+        "e_ms": 9440
+      },
+      {
+        "w": "path",
+        "s_ms": 9440,
+        "e_ms": 9680
+      },
+      {
+        "w": "from",
+        "s_ms": 9680,
+        "e_ms": 9840
+      },
+      {
+        "w": "the",
+        "s_ms": 9840,
+        "e_ms": 10000
+      },
+      {
+        "w": "write",
+        "s_ms": 10000,
+        "e_ms": 10240
+      },
+      {
+        "w": "path",
+        "s_ms": 10240,
+        "e_ms": 10880
+      },
+      {
+        "w": "for",
+        "s_ms": 10880,
+        "e_ms": 11120
+      },
+      {
+        "w": "writes",
+        "s_ms": 11120,
+        "e_ms": 11760
+      },
+      {
+        "w": "uh",
+        "s_ms": 11760,
+        "e_ms": 12160
+      },
+      {
+        "w": "i",
+        "s_ms": 12160,
+        "e_ms": 12240
+      },
+      {
+        "w": "would",
+        "s_ms": 12240,
+        "e_ms": 12400
+      },
+      {
+        "w": "generate",
+        "s_ms": 12400,
+        "e_ms": 12720
+      },
+      {
+        "w": "a",
+        "s_ms": 12720,
+        "e_ms": 12880
+      },
+      {
+        "w": "short",
+        "s_ms": 12880,
+        "e_ms": 13280
+      },
+      {
+        "w": "unique",
+        "s_ms": 13280,
+        "e_ms": 13600
+      },
+      {
+        "w": "key",
+        "s_ms": 13600,
+        "e_ms": 14160
+      },
+      {
+        "w": "um",
+        "s_ms": 14160,
+        "e_ms": 14880
+      },
+      {
+        "w": "probably",
+        "s_ms": 14880,
+        "e_ms": 15120
+      },
+      {
+        "w": "from",
+        "s_ms": 15120,
+        "e_ms": 15280
+      },
+      {
+        "w": "an",
+        "s_ms": 15280,
+        "e_ms": 15440
+      },
+      {
+        "w": "incrementing",
+        "s_ms": 15440,
+        "e_ms": 16080
+      },
+      {
+        "w": "counter",
+        "s_ms": 16080,
+        "e_ms": 16880
+      },
+      {
+        "w": "for",
+        "s_ms": 16880,
+        "e_ms": 17120
+      },
+      {
+        "w": "reads",
+        "s_ms": 17120,
+        "e_ms": 17600
+      },
+      {
+        "w": "you",
+        "s_ms": 17600,
+        "e_ms": 17680
+      },
+      {
+        "w": "know",
+        "s_ms": 17680,
+        "e_ms": 17920
+      },
+      {
+        "w": "a",
+        "s_ms": 17920,
+        "e_ms": 18000
+      },
+      {
+        "w": "small",
+        "s_ms": 18000,
+        "e_ms": 18240
+      },
+      {
+        "w": "set",
+        "s_ms": 18240,
+        "e_ms": 18400
+      },
+      {
+        "w": "of",
+        "s_ms": 18400,
+        "e_ms": 18560
+      },
+      {
+        "w": "links",
+        "s_ms": 18560,
+        "e_ms": 18960
+      },
+      {
+        "w": "is",
+        "s_ms": 18960,
+        "e_ms": 19120
+      },
+      {
+        "w": "extremely",
+        "s_ms": 19120,
+        "e_ms": 19680
+      },
+      {
+        "w": "popular",
+        "s_ms": 19680,
+        "e_ms": 20560
+      },
+      {
+        "w": "uh",
+        "s_ms": 20560,
+        "e_ms": 20960
+      },
+      {
+        "w": "so",
+        "s_ms": 20960,
+        "e_ms": 21120
+      },
+      {
+        "w": "i",
+        "s_ms": 21120,
+        "e_ms": 21200
+      },
+      {
+        "w": "would",
+        "s_ms": 21200,
+        "e_ms": 21360
+      },
+      {
+        "w": "put",
+        "s_ms": 21360,
+        "e_ms": 21440
+      },
+      {
+        "w": "a",
+        "s_ms": 21440,
+        "e_ms": 21600
+      },
+      {
+        "w": "cache",
+        "s_ms": 21600,
+        "e_ms": 22000
+      },
+      {
+        "w": "in",
+        "s_ms": 22000,
+        "e_ms": 22080
+      },
+      {
+        "w": "front",
+        "s_ms": 22080,
+        "e_ms": 22240
+      },
+      {
+        "w": "of",
+        "s_ms": 22240,
+        "e_ms": 22320
+      },
+      {
+        "w": "the",
+        "s_ms": 22320,
+        "e_ms": 22400
+      },
+      {
+        "w": "database",
+        "s_ms": 22400,
+        "e_ms": 23040
+      },
+      {
+        "w": "like",
+        "s_ms": 23040,
+        "e_ms": 23360
+      },
+      {
+        "w": "readies",
+        "s_ms": 23360,
+        "e_ms": 24080
+      },
+      {
+        "w": "with",
+        "s_ms": 24080,
+        "e_ms": 24240
+      },
+      {
+        "w": "a",
+        "s_ms": 24240,
+        "e_ms": 24320
+      },
+      {
+        "w": "least",
+        "s_ms": 24320,
+        "e_ms": 24640
+      },
+      {
+        "w": "recently",
+        "s_ms": 24640,
+        "e_ms": 25120
+      },
+      {
+        "w": "used",
+        "s_ms": 25120,
+        "e_ms": 25360
+      },
+      {
+        "w": "eviction",
+        "s_ms": 25360,
+        "e_ms": 25920
+      },
+      {
+        "w": "policy",
+        "s_ms": 25920,
+        "e_ms": 27040
+      },
+      {
+        "w": "uh",
+        "s_ms": 27040,
+        "e_ms": 27360
+      },
+      {
+        "w": "the",
+        "s_ms": 27520,
+        "e_ms": 27680
+      },
+      {
+        "w": "database",
+        "s_ms": 27680,
+        "e_ms": 28160
+      },
+      {
+        "w": "itself",
+        "s_ms": 28160,
+        "e_ms": 28560
+      },
+      {
+        "w": "can",
+        "s_ms": 28560,
+        "e_ms": 28720
+      },
+      {
+        "w": "be",
+        "s_ms": 28720,
+        "e_ms": 28800
+      },
+      {
+        "w": "a",
+        "s_ms": 28800,
+        "e_ms": 28880
+      },
+      {
+        "w": "simple",
+        "s_ms": 28880,
+        "e_ms": 29280
+      },
+      {
+        "w": "key",
+        "s_ms": 29280,
+        "e_ms": 29600
+      },
+      {
+        "w": "value",
+        "s_ms": 29600,
+        "e_ms": 30000
+      },
+      {
+        "w": "store",
+        "s_ms": 30000,
+        "e_ms": 30560
+      },
+      {
+        "w": "um",
+        "s_ms": 30560,
+        "e_ms": 31200
+      },
+      {
+        "w": "partitioned",
+        "s_ms": 31200,
+        "e_ms": 31840
+      },
+      {
+        "w": "by",
+        "s_ms": 31840,
+        "e_ms": 31920
+      },
+      {
+        "w": "a",
+        "s_ms": 31920,
+        "e_ms": 32080
+      },
+      {
+        "w": "hash",
+        "s_ms": 32080,
+        "e_ms": 32320
+      },
+      {
+        "w": "of",
+        "s_ms": 32320,
+        "e_ms": 32480
+      },
+      {
+        "w": "the",
+        "s_ms": 32480,
+        "e_ms": 32640
+      },
+      {
+        "w": "key",
+        "s_ms": 32640,
+        "e_ms": 33360
+      },
+      {
+        "w": "so",
+        "s_ms": 33360,
+        "e_ms": 33680
+      },
+      {
+        "w": "the",
+        "s_ms": 33680,
+        "e_ms": 33840
+      },
+      {
+        "w": "main",
+        "s_ms": 33840,
+        "e_ms": 34160
+      },
+      {
+        "w": "trade off",
+        "s_ms": 34160,
+        "e_ms": 34720
+      },
+      {
+        "w": "is",
+        "s_ms": 34720,
+        "e_ms": 34880
+      },
+      {
+        "w": "consistency",
+        "s_ms": 34880,
+        "e_ms": 35520
+      },
+      {
+        "w": "versus",
+        "s_ms": 35520,
+        "e_ms": 35920
+      },
+      {
+        "w": "latency",
+        "s_ms": 35920,
+        "e_ms": 36960
+      },
+      {
+        "w": "um",
+        "s_ms": 36960,
+        "e_ms": 37600
+      },
+      {
+        "w": "i",
+        "s_ms": 37600,
+        "e_ms": 37680
+      },
+      {
+        "w": "would",
+        "s_ms": 37680,
+        "e_ms": 37840
+      },
+      {
+        "w": "accept",
+        "s_ms": 37840,
+        "e_ms": 38160
+      },
+      {
+        "w": "slightly",
+        "s_ms": 38160,
+        "e_ms": 38560
+      },
+      {
+        "w": "stale",
+        "s_ms": 38560,
+        "e_ms": 38960
+      },
+      {
+        "w": "reads",
+        "s_ms": 38960,
+        "e_ms": 39280
+      },
+      {
+        "w": "from",
+        "s_ms": 39280,
+        "e_ms": 39440
+      },
+      {
+        "w": "replicas",
+        "s_ms": 39440,
+        "e_ms": 40000
+      },
+      {
+        "w": "you",
+        "s_ms": 40000,
+        "e_ms": 40080
+      },
+      {
+        "w": "know",
+        "s_ms": 40080,
+        "e_ms": 40320
+      },
+      {
+        "w": "because",
+        "s_ms": 40320,
+        "e_ms": 40480
+      },
+      {
+        "w": "a",
+        "s_ms": 40480,
+        "e_ms": 40560
+      },
+      {
+        "w": "short",
+        "s_ms": 40560,
+        "e_ms": 40880
+      },
+      {
+        "w": "link",
+        "s_ms": 40880,
+        "e_ms": 41200
+      },
+      {
+        "w": "almost",
+        "s_ms": 41200,
+        "e_ms": 41440
+      },
+      {
+        "w": "never",
+        "s_ms": 41440,
+        "e_ms": 41680
+      },
+      {
+        "w": "changes",
+        "s_ms": 41680,
+        "e_ms": 42720
+      },
+      {
+        "w": "uh",
+        "s_ms": 42720,
+        "e_ms": 43280
+      },
+      {
+        "w": "finally",
+        "s_ms": 43280,
+        "e_ms": 43680
+      },
+      {
+        "w": "i",
+        "s_ms": 43680,
+        "e_ms": 43760
+      },
+      {
+        "w": "would",
+        "s_ms": 43760,
+        "e_ms": 43920
+      },
+      {
+        "w": "add",
+        "s_ms": 43920,
+        "e_ms": 44080
+      },
+      {
+        "w": "rate",
+        "s_ms": 44080,
+        "e_ms": 44480
+      },
+      {
+        "w": "limiting",
+        "s_ms": 44480,
+        "e_ms": 44880
+      },
+      {
+        "w": "and",
+        "s_ms": 44880,
+        "e_ms": 44960
+      },
+      {
+        "w": "monitoring",
+        "s_ms": 44960,
+        "e_ms": 45680
+      },
+      {
+        "w": "like",
+        "s_ms": 45680,
+        "e_ms": 46000
+      },
+      {
+        "w": "alerts",
+        "s_ms": 46000,
+        "e_ms": 46480
+      },
+      {
+        "w": "on",
+        "s_ms": 46480,
+        "e_ms": 46640
+      },
+      {
+        "w": "cache hit",
+        "s_ms": 46640,
+        "e_ms": 47280
+      },
+      {
+        "w": "ratio",
+        "s_ms": 47280,
+        "e_ms": 48000
+      },
+      {
+        "w": "um",
+        "s_ms": 48000,
+        "e_ms": 48560
+      },
+      {
+        "w": "so",
+        "s_ms": 48560,
+        "e_ms": 48720
+      },
+      {
+        "w": "we",
+        "s_ms": 48720,
+        "e_ms": 48880
+      },
+      {
+        "w": "notice",
+        "s_ms": 48880,
+        "e_ms": 49280
+      },
+      {
+        "w": "problems",
+        "s_ms": 49280,
+        "e_ms": 49760
+      },
+      {
+        "w": "before",
+        "s_ms": 49760,
+        "e_ms": 50000
+      },
+      {
+        "w": "users",
+        "s_ms": 50000,
+        "e_ms": 50480
+      },
+      {
+        "w": "do",
+        "s_ms": 50480,
+        "e_ms": 51040
+      },
+      {
+        "w": "uh",
+        "s_ms": 51040,
+        "e_ms": 51520
+      },
+      {
+        "w": "that",
+        "s_ms": 51520,
+        "e_ms": 51680
+      },
+      {
+        "w": "is",
+        "s_ms": 51680,
+        "e_ms": 51840
+      },
+      {
+        "w": "the",
+        "s_ms": 51840,
+        "e_ms": 52000
+      },
+      {
+        "w": "overall",
+        "s_ms": 52000,
+        "e_ms": 52480
+      },
+      {
+        "w": "shape",
+        "s_ms": 52480,
+        "e_ms": 53040
+      }
+    ]
+  },
+  "gate_pass": false
+}

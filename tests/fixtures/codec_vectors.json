@@ -1,0 +1,74 @@
+{
+  "valid": [
+    {
+      "name": "audio_up_16k_samples",
+      "frame": {
+        "msg_type": 1,
+        "flags": 0,
+        "seq": 1,
+        "turn_id": 0,
+        "ts_ms": 20,
+        "pcm_hex": "00000100ffffff7f0080"
+      },
+      "wire_hex": "a101000000000001000000000000001400000100ffffff7f0080"
+    },
+    {
+      "name": "audio_down_24k_end_of_turn",
+      "frame": {
+        "msg_type": 2,
+        "flags": 3,
+        "seq": 42,
+        "turn_id": 7,
+        "ts_ms": 1500,
+        "pcm_hex": "3412cdab"
+      },
+      "wire_hex": "a10200030000002a00000007000005dc3412cdab"
+    },
+    {
+      "name": "empty_pcm_end_of_turn",
+      "frame": {
+        "msg_type": 2,
+        "flags": 2,
+        "seq": 0,
+        "turn_id": 3,
+        "ts_ms": 0,
+        "pcm_hex": ""
+      },
+      "wire_hex": "a1020002000000000000000300000000"
+    },
+    {
+      "name": "max_uint32_fields",
+      "frame": {
+        "msg_type": 1,
+        "flags": 1,
+        "seq": 4294967295,
+        "turn_id": 4294967295,
+        "ts_ms": 4294967295,
+        "pcm_hex": "0102"
+      },
+      "wire_hex": "a1010001ffffffffffffffffffffffff0102"
+    }
+  ],
+  "invalid": [
+    {
+      "name": "truncated_header",
+      "wire_hex": "a101000000000001"
+    },
+    {
+      "name": "bad_magic",
+      "wire_hex": "a0010000000000010000000000000000"
+    },
+    {
+      "name": "unknown_msg_type",
+      "wire_hex": "a1030000000000010000000000000000"
+    },
+    {
+      "name": "unknown_flag_bit",
+      "wire_hex": "a1010004000000010000000000000000"
+    },
+    {
+      "name": "odd_pcm_length",
+      "wire_hex": "a1010000000000010000000000000000ff"
+    }
+  ]
+}

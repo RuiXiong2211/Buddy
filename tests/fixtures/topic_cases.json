@@ -1,0 +1,118 @@
+{
+  "normalize_cases": [
+    {
+      "input": "Design a distributed rate limiter",
+      "expected": "design a distributed rate limiter"
+    },
+    {
+      "input": "Table Topics: A place I'd go back to!",
+      "expected": "a place i d go back to"
+    },
+    {
+      "input": "  Topic:   Design a URL shortener?!  ",
+      "expected": "design a url shortener"
+    },
+    {
+      "input": "TOPIC:   Why\tfailure   builds\nresilience...",
+      "expected": "why failure builds resilience"
+    },
+    {
+      "input": "   ",
+      "expected": ""
+    }
+  ],
+  "repeat_cases": [
+    {
+      "name": "exact_match",
+      "candidate": "Design a distributed rate limiter",
+      "existing": "Design a distributed rate limiter",
+      "expected": true
+    },
+    {
+      "name": "punctuation_and_case_only",
+      "candidate": "design a distributed rate limiter?!",
+      "existing": "Design a distributed rate limiter.",
+      "expected": true
+    },
+    {
+      "name": "reordered_words",
+      "candidate": "limiter rate distributed a design",
+      "existing": "Design a distributed rate limiter",
+      "expected": true
+    },
+    {
+      "name": "overlap_exact_80_percent",
+      "candidate": "Design distributed rate limiter",
+      "existing": "Design a distributed rate limiter",
+      "expected": true
+    },
+    {
+      "name": "overlap_below_80_percent_3_of_4",
+      "candidate": "Design distributed cache",
+      "existing": "Design a distributed cache",
+      "expected": false
+    },
+    {
+      "name": "overlap_below_80_percent_4_of_6",
+      "candidate": "Design a fast distributed cache",
+      "existing": "Design a fast distributed store",
+      "expected": false
+    },
+    {
+      "name": "distinct_topics",
+      "candidate": "Design a global payment ledger",
+      "existing": "Design a distributed rate limiter",
+      "expected": false
+    },
+    {
+      "name": "strip_table_topics_prefix",
+      "candidate": "A place I'd go back to",
+      "existing": "Table Topics: a place I'd go back to",
+      "expected": true
+    },
+    {
+      "name": "strip_topic_prefix",
+      "candidate": "Topic: Design a link shortener",
+      "existing": "Design a link shortener",
+      "expected": true
+    },
+    {
+      "name": "empty_candidate",
+      "candidate": "   ",
+      "existing": "Design a link shortener",
+      "expected": false
+    },
+    {
+      "name": "empty_existing",
+      "candidate": "Design a link shortener",
+      "existing": "Topic:   ",
+      "expected": false
+    }
+  ],
+  "mode_isolation_cases": [
+    {
+      "name": "same_mode_blocks",
+      "used": [
+        {
+          "mode": "system_design",
+          "title": "Design a distributed rate limiter"
+        }
+      ],
+      "query_mode": "system_design",
+      "query_topic": "Design distributed rate limiter",
+      "expected_repeat": true
+    },
+    {
+      "name": "other_mode_allowed",
+      "used": [
+        {
+          "mode": "system_design",
+          "title": "Design a distributed rate limiter"
+        }
+      ],
+      "query_mode": "toastmasters",
+      "query_topic": "Design a distributed rate limiter",
+      "expected_repeat": false
+    }
+  ]
+}

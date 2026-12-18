@@ -1,0 +1,640 @@
+{
+  "stamp": {
+    "timestamp": "20261209T213534+0800",
+    "macos": "ProductName: macOS ProductVersion: 27.0.1 BuildVersion: 26A434",
+    "machine": "arm64",
+    "python": "3.12.10",
+    "packages": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2",
+      "mlx-audio": "0.6.10",
+      "parakeet-mlx": "0.8.0",
+      "kokoro-onnx": "0.6.1",
+      "onnxruntime": "1.32.0",
+      "silero-vad": "5.1.2",
+      "huggingface-hub": "2.6.0",
+      "numpy": "2.5.5",
+      "psycopg": "3.3.10",
+      "soxr": "1.2.0"
+    },
+    "pmset_ps_source": "Now drawing from 'AC Power'",
+    "pmset_custom_ac_block": " Sleep On Power Button 1\n powermode            2\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         30\n womp                 0\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10"
+  },
+  "task": "chunking",
+  "audio": "full",
+  "audio_s": 2161.9626875,
+  "vad_wall_s": 4.528315208153799,
+  "vad_x_real_time": 477.4320223130923,
+  "rule": {
+    "max_chunk_s": 30.0,
+    "min_tail_s": 10.0,
+    "speech_threshold": 0.5,
+    "pause_tiers_s": [
+      0.3,
+      0.1
+    ],
+    "min_cut_from_start_s": 5.0,
+    "overlap": "none",
+    "tail_over_30s_rule": "re-split previous chunk plus tail at the pause nearest their midpoint, so no chunk exceeds 30 s"
+  },
+  "chunk_count": 96,
+  "cuts_by_kind": {
+    "pause_0.3s": 24,
+    "pause_0.1s": 52,
+    "quietest_window": 20
+  },
+  "length_s": {
+    "n": 96,
+    "mean": 22.520444661458328,
+    "p50": 25.224000000000046,
+    "p95": 29.63599999999998,
+    "p99": 29.842399999999923,
+    "max": 29.888000000000005,
+    "min": 5.600000000000023,
+    "histogram_5s": {
+      "5-10s": 5,
+      "10-15s": 15,
+      "15-20s": 11,
+      "20-25s": 16,
+      "25-30s": 49
+    }
+  },
+  "chunks": [
+    {
+      "idx": 0,
+      "start_s": 0.0,
+      "end_s": 23.696,
+      "voiced_s": 17.312
+    },
+    {
+      "idx": 1,
+      "start_s": 23.696,
+      "end_s": 52.016,
+      "voiced_s": 22.176000000000002
+    },
+    {
+      "idx": 2,
+      "start_s": 52.016,
+      "end_s": 65.856,
+      "voiced_s": 12.0
+    },
+    {
+      "idx": 3,
+      "start_s": 65.856,
+      "end_s": 90.24,
+      "voiced_s": 23.936
+    },
+    {
+      "idx": 4,
+      "start_s": 90.24,
+      "end_s": 118.49600000000001,
+      "voiced_s": 27.168
+    },
+    {
+      "idx": 5,
+      "start_s": 118.49600000000001,
+      "end_s": 132.352,
+      "voiced_s": 13.536
+    },
+    {
+      "idx": 6,
+      "start_s": 132.352,
+      "end_s": 154.96,
+      "voiced_s": 22.464000000000002
+    },
+    {
+      "idx": 7,
+      "start_s": 154.96,
+      "end_s": 184.848,
+      "voiced_s": 29.568
+    },
+    {
+      "idx": 8,
+      "start_s": 184.848,
+      "end_s": 193.84,
+      "voiced_s": 8.736
+    },
+    {
+      "idx": 9,
+      "start_s": 193.84,
+      "end_s": 223.072,
+      "voiced_s": 28.832
+    },
+    {
+      "idx": 10,
+      "start_s": 223.072,
+      "end_s": 249.952,
+      "voiced_s": 26.240000000000002
+    },
+    {
+      "idx": 11,
+      "start_s": 249.952,
+      "end_s": 269.728,
+      "voiced_s": 19.296
+    },
+    {
+      "idx": 12,
+      "start_s": 269.728,
+      "end_s": 299.424,
+      "voiced_s": 29.216
+    },
+    {
+      "idx": 13,
+      "start_s": 299.424,
+      "end_s": 329.008,
+      "voiced_s": 29.152
+    },
+    {
+      "idx": 14,
+      "start_s": 329.008,
+      "end_s": 348.432,
+      "voiced_s": 18.976
+    },
+    {
+      "idx": 15,
+      "start_s": 348.432,
+      "end_s": 376.752,
+      "voiced_s": 27.84
+    },
+    {
+      "idx": 16,
+      "start_s": 376.752,
+      "end_s": 398.88,
+      "voiced_s": 21.664
+    },
+    {
+      "idx": 17,
+      "start_s": 398.88,
+      "end_s": 422.512,
+      "voiced_s": 23.136
+    },
+    {
+      "idx": 18,
+      "start_s": 422.512,
+      "end_s": 448.86400000000003,
+      "voiced_s": 25.376
+    },
+    {
+      "idx": 19,
+      "start_s": 448.86400000000003,
+      "end_s": 463.088,
+      "voiced_s": 13.632
+    },
+    {
+      "idx": 20,
+      "start_s": 463.088,
+      "end_s": 490.752,
+      "voiced_s": 26.944
+    },
+    {
+      "idx": 21,
+      "start_s": 490.752,
+      "end_s": 519.472,
+      "voiced_s": 27.744
+    },
+    {
+      "idx": 22,
+      "start_s": 519.472,
+      "end_s": 525.072,
+      "voiced_s": 5.408
+    },
+    {
+      "idx": 23,
+      "start_s": 525.072,
+      "end_s": 550.64,
+      "voiced_s": 24.928
+    },
+    {
+      "idx": 24,
+      "start_s": 550.64,
+      "end_s": 578.032,
+      "voiced_s": 27.264
+    },
+    {
+      "idx": 25,
+      "start_s": 578.032,
+      "end_s": 589.216,
+      "voiced_s": 11.040000000000001
+    },
+    {
+      "idx": 26,
+      "start_s": 589.216,
+      "end_s": 616.88,
+      "voiced_s": 27.392
+    },
+    {
+      "idx": 27,
+      "start_s": 616.88,
+      "end_s": 643.8240000000001,
+      "voiced_s": 26.560000000000002
+    },
+    {
+      "idx": 28,
+      "start_s": 643.8240000000001,
+      "end_s": 666.336,
+      "voiced_s": 21.824
+    },
+    {
+      "idx": 29,
+      "start_s": 666.336,
+      "end_s": 677.6,
+      "voiced_s": 10.784
+    },
+    {
+      "idx": 30,
+      "start_s": 677.6,
+      "end_s": 700.64,
+      "voiced_s": 22.240000000000002
+    },
+    {
+      "idx": 31,
+      "start_s": 700.64,
+      "end_s": 730.432,
+      "voiced_s": 29.024
+    },
+    {
+      "idx": 32,
+      "start_s": 730.432,
+      "end_s": 753.888,
+      "voiced_s": 22.464000000000002
+    },
+    {
+      "idx": 33,
+      "start_s": 753.888,
+      "end_s": 778.048,
+      "voiced_s": 22.816
+    },
+    {
+      "idx": 34,
+      "start_s": 778.048,
+      "end_s": 807.312,
+      "voiced_s": 28.448
+    },
+    {
+      "idx": 35,
+      "start_s": 807.312,
+      "end_s": 833.952,
+      "voiced_s": 26.208000000000002
+    },
+    {
+      "idx": 36,
+      "start_s": 833.952,
+      "end_s": 852.72,
+      "voiced_s": 18.432000000000002
+    },
+    {
+      "idx": 37,
+      "start_s": 852.72,
+      "end_s": 870.016,
+      "voiced_s": 16.832
+    },
+    {
+      "idx": 38,
+      "start_s": 870.016,
+      "end_s": 899.44,
+      "voiced_s": 28.256
+    },
+    {
+      "idx": 39,
+      "start_s": 899.44,
+      "end_s": 927.696,
+      "voiced_s": 27.488
+    },
+    {
+      "idx": 40,
+      "start_s": 927.696,
+      "end_s": 950.352,
+      "voiced_s": 22.048000000000002
+    },
+    {
+      "idx": 41,
+      "start_s": 950.352,
+      "end_s": 977.6320000000001,
+      "voiced_s": 26.752
+    },
+    {
+      "idx": 42,
+      "start_s": 977.6320000000001,
+      "end_s": 1006.48,
+      "voiced_s": 27.936
+    },
+    {
+      "idx": 43,
+      "start_s": 1006.48,
+      "end_s": 1029.792,
+      "voiced_s": 22.656
+    },
+    {
+      "idx": 44,
+      "start_s": 1029.792,
+      "end_s": 1055.92,
+      "voiced_s": 25.536
+    },
+    {
+      "idx": 45,
+      "start_s": 1055.92,
+      "end_s": 1067.856,
+      "voiced_s": 11.040000000000001
+    },
+    {
+      "idx": 46,
+      "start_s": 1067.856,
+      "end_s": 1076.384,
+      "voiced_s": 7.5200000000000005
+    },
+    {
+      "idx": 47,
+      "start_s": 1076.384,
+      "end_s": 1104.848,
+      "voiced_s": 28.0
+    },
+    {
+      "idx": 48,
+      "start_s": 1104.848,
+      "end_s": 1119.76,
+      "voiced_s": 13.76
+    },
+    {
+      "idx": 49,
+      "start_s": 1119.76,
+      "end_s": 1145.824,
+      "voiced_s": 25.408
+    },
+    {
+      "idx": 50,
+      "start_s": 1145.824,
+      "end_s": 1172.992,
+      "voiced_s": 26.624000000000002
+    },
+    {
+      "idx": 51,
+      "start_s": 1172.992,
+      "end_s": 1187.184,
+      "voiced_s": 12.992
+    },
+    {
+      "idx": 52,
+      "start_s": 1187.184,
+      "end_s": 1214.624,
+      "voiced_s": 26.688
+    },
+    {
+      "idx": 53,
+      "start_s": 1214.624,
+      "end_s": 1244.144,
+      "voiced_s": 28.384
+    },
+    {
+      "idx": 54,
+      "start_s": 1244.144,
+      "end_s": 1263.712,
+      "voiced_s": 19.104
+    },
+    {
+      "idx": 55,
+      "start_s": 1263.712,
+      "end_s": 1291.712,
+      "voiced_s": 27.488
+    },
+    {
+      "idx": 56,
+      "start_s": 1291.712,
+      "end_s": 1313.2160000000001,
+      "voiced_s": 21.056
+    },
+    {
+      "idx": 57,
+      "start_s": 1313.2160000000001,
+      "end_s": 1338.832,
+      "voiced_s": 25.184
+    },
+    {
+      "idx": 58,
+      "start_s": 1338.832,
+      "end_s": 1368.448,
+      "voiced_s": 29.12
+    },
+    {
+      "idx": 59,
+      "start_s": 1368.448,
+      "end_s": 1394.384,
+      "voiced_s": 25.664
+    },
+    {
+      "idx": 60,
+      "start_s": 1394.384,
+      "end_s": 1419.824,
+      "voiced_s": 24.608
+    },
+    {
+      "idx": 61,
+      "start_s": 1419.824,
+      "end_s": 1445.6480000000001,
+      "voiced_s": 25.216
+    },
+    {
+      "idx": 62,
+      "start_s": 1445.6480000000001,
+      "end_s": 1460.16,
+      "voiced_s": 14.048
+    },
+    {
+      "idx": 63,
+      "start_s": 1460.16,
+      "end_s": 1485.136,
+      "voiced_s": 24.512
+    },
+    {
+      "idx": 64,
+      "start_s": 1485.136,
+      "end_s": 1495.2640000000001,
+      "voiced_s": 9.728
+    },
+    {
+      "idx": 65,
+      "start_s": 1495.2640000000001,
+      "end_s": 1518.288,
+      "voiced_s": 22.496000000000002
+    },
+    {
+      "idx": 66,
+      "start_s": 1518.288,
+      "end_s": 1540.496,
+      "voiced_s": 21.952
+    },
+    {
+      "idx": 67,
+      "start_s": 1540.496,
+      "end_s": 1568.048,
+      "voiced_s": 27.2
+    },
+    {
+      "idx": 68,
+      "start_s": 1568.048,
+      "end_s": 1590.288,
+      "voiced_s": 21.728
+    },
+    {
+      "idx": 69,
+      "start_s": 1590.288,
+      "end_s": 1620.128,
+      "voiced_s": 29.12
+    },
+    {
+      "idx": 70,
+      "start_s": 1620.128,
+      "end_s": 1649.904,
+      "voiced_s": 28.864
+    },
+    {
+      "idx": 71,
+      "start_s": 1649.904,
+      "end_s": 1676.72,
+      "voiced_s": 26.528000000000002
+    },
+    {
+      "idx": 72,
+      "start_s": 1676.72,
+      "end_s": 1685.76,
+      "voiced_s": 8.352
+    },
+    {
+      "idx": 73,
+      "start_s": 1685.76,
+      "end_s": 1710.768,
+      "voiced_s": 24.928
+    },
+    {
+      "idx": 74,
+      "start_s": 1710.768,
+      "end_s": 1730.448,
+      "voiced_s": 18.88
+    },
+    {
+      "idx": 75,
+      "start_s": 1730.448,
+      "end_s": 1748.368,
+      "voiced_s": 17.024
+    },
+    {
+      "idx": 76,
+      "start_s": 1748.368,
+      "end_s": 1767.9360000000001,
+      "voiced_s": 18.528
+    },
+    {
+      "idx": 77,
+      "start_s": 1767.9360000000001,
+      "end_s": 1796.736,
+      "voiced_s": 27.296
+    },
+    {
+      "idx": 78,
+      "start_s": 1796.736,
+      "end_s": 1807.584,
+      "voiced_s": 10.24
+    },
+    {
+      "idx": 79,
+      "start_s": 1807.584,
+      "end_s": 1835.1200000000001,
+      "voiced_s": 27.232
+    },
+    {
+      "idx": 80,
+      "start_s": 1835.1200000000001,
+      "end_s": 1852.208,
+      "voiced_s": 16.544
+    },
+    {
+      "idx": 81,
+      "start_s": 1852.208,
+      "end_s": 1880.672,
+      "voiced_s": 27.616
+    },
+    {
+      "idx": 82,
+      "start_s": 1880.672,
+      "end_s": 1893.296,
+      "voiced_s": 12.32
+    },
+    {
+      "idx": 83,
+      "start_s": 1893.296,
+      "end_s": 1918.928,
+      "voiced_s": 25.184
+    },
+    {
+      "idx": 84,
+      "start_s": 1918.928,
+      "end_s": 1946.704,
+      "voiced_s": 26.592000000000002
+    },
+    {
+      "idx": 85,
+      "start_s": 1946.704,
+      "end_s": 1956.72,
+      "voiced_s": 8.608
+    },
+    {
+      "idx": 86,
+      "start_s": 1956.72,
+      "end_s": 1964.816,
+      "voiced_s": 7.232
+    },
+    {
+      "idx": 87,
+      "start_s": 1964.816,
+      "end_s": 1994.0320000000002,
+      "voiced_s": 28.96
+    },
+    {
+      "idx": 88,
+      "start_s": 1994.0320000000002,
+      "end_s": 2005.9840000000002,
+      "voiced_s": 11.616
+    },
+    {
+      "idx": 89,
+      "start_s": 2005.9840000000002,
+      "end_s": 2033.776,
+      "voiced_s": 27.104
+    },
+    {
+      "idx": 90,
+      "start_s": 2033.776,
+      "end_s": 2061.12,
+      "voiced_s": 26.368000000000002
+    },
+    {
+      "idx": 91,
+      "start_s": 2061.12,
+      "end_s": 2089.872,
+      "voiced_s": 27.84
+    },
+    {
+      "idx": 92,
+      "start_s": 2089.872,
+      "end_s": 2102.1440000000002,
+      "voiced_s": 10.656
+    },
+    {
+      "idx": 93,
+      "start_s": 2102.1440000000002,
+      "end_s": 2130.288,
+      "voiced_s": 27.104
+    },
+    {
+      "idx": 94,
+      "start_s": 2130.288,
+      "end_s": 2146.192,
+      "voiced_s": 15.488
+    },
+    {
+      "idx": 95,
+      "start_s": 2146.192,
+      "end_s": 2161.9626875,
+      "voiced_s": 5.824
+    }
+  ]
+}

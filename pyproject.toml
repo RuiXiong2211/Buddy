@@ -1,0 +1,75 @@
+[project]
+name = "voice-agent"
+version = "0.1.0"
+description = "Local cascaded speech-to-speech voice agent"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy",
+    "psutil",
+    "psycopg[binary,pool]",
+    "soxr",
+    "huggingface_hub",
+    "fastapi>=0.166.0",
+    "uvicorn>=0.56.0",
+    "httpx>=0.29.0",
+    "pyyaml>=6.0.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "ruff",
+    "pyright",
+]
+bench = [
+    "mlx",
+    "mlx-lm",
+    "mlx-audio",
+    "parakeet-mlx",
+    "kokoro-onnx",
+    "onnxruntime",
+    "silero-vad==5.1.2",
+    "misaki[en]>=0.9.4",
+    "en-core-web-sm",
+    "mlx-vlm>=0.8.4",
+    "torchvision>=0.29.2",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.7,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[tool.uv.sources]
+en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" }
+
+[tool.uv]
+default-groups = ["dev", "bench"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+
+[tool.pyright]
+include = ["voice_agent", "tests", "bench"]
+typeCheckingMode = "basic"
+venvPath = "."
+venv = ".venv"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "--strict-markers"
+testpaths = ["tests"]
+markers = [
+    "unit: pure logic, no I/O",
+    "db: needs the local Postgres",
+    "fault: fault injection and crash tests",
+    "hardware: needs models, Metal or audio hardware",
+]

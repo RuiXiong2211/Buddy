@@ -1,0 +1,288 @@
+{
+  "stamp": {
+    "timestamp": "20261209T220403+0800",
+    "macos": "ProductName: macOS ProductVersion: 27.0.1 BuildVersion: 26A434",
+    "machine": "arm64",
+    "python": "3.12.10",
+    "packages": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2",
+      "mlx-audio": "0.6.10",
+      "parakeet-mlx": "0.8.0",
+      "kokoro-onnx": "0.6.1",
+      "onnxruntime": "1.32.0",
+      "silero-vad": "5.1.2",
+      "huggingface-hub": "2.6.0",
+      "numpy": "2.5.5",
+      "psycopg": "3.3.10",
+      "soxr": "1.2.0"
+    },
+    "pmset_ps_source": "Now drawing from 'AC Power'",
+    "pmset_custom_ac_block": " Sleep On Power Button 1\n powermode            2\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         30\n womp                 0\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10"
+  },
+  "3min": {
+    "audio": "3min",
+    "chunks": 8,
+    "empty_for_voiced_audio": [],
+    "empty_text_any": 0,
+    "repeat_loop_chunks": [],
+    "hit_512_token_cap": [],
+    "words_per_s": {
+      "n": 8,
+      "mean": 3.4327632570590283,
+      "p50": 3.3226732611784637,
+      "p95": 4.370765129768617,
+      "p99": 4.586189021454288,
+      "max": 4.640044994375707,
+      "min": 2.7800658978583193
+    },
+    "highest_words_per_s": [
+      {
+        "idx": 6,
+        "start_s": 148.864,
+        "words_per_s": 4.640044994375707
+      },
+      {
+        "idx": 5,
+        "start_s": 122.512,
+        "words_per_s": 3.870673952641165
+      },
+      {
+        "idx": 4,
+        "start_s": 98.88,
+        "words_per_s": 3.385240352064996
+      },
+      {
+        "idx": 7,
+        "start_s": 163.088,
+        "words_per_s": 3.3703878902554387
+      },
+      {
+        "idx": 0,
+        "start_s": 0.0,
+        "words_per_s": 3.274958632101489
+      }
+    ],
+    "thresholds": {
+      "loop_min_repeats": 4,
+      "loop_max_ngram": 8,
+      "voiced_empty_min_s": 1.0
+    }
+  },
+  "10min": {
+    "audio": "10min",
+    "chunks": 26,
+    "empty_for_voiced_audio": [],
+    "empty_text_any": 0,
+    "repeat_loop_chunks": [
+      {
+        "idx": 18,
+        "n": 2,
+        "repeats": 4,
+        "ngram": "i see"
+      },
+      {
+        "idx": 20,
+        "n": 1,
+        "repeats": 4,
+        "ngram": "no"
+      },
+      {
+        "idx": 21,
+        "n": 1,
+        "repeats": 4,
+        "ngram": "ya"
+      }
+    ],
+    "hit_512_token_cap": [],
+    "words_per_s": {
+      "n": 26,
+      "mean": 3.389564753439226,
+      "p50": 3.3200139931391828,
+      "p95": 4.296858829069379,
+      "p99": 4.5897638594181425,
+      "max": 4.640044994375707,
+      "min": 2.734791889007467
+    },
+    "highest_words_per_s": [
+      {
+        "idx": 6,
+        "start_s": 148.864,
+        "words_per_s": 4.640044994375707
+      },
+      {
+        "idx": 16,
+        "start_s": 366.336,
+        "words_per_s": 4.438920454545451
+      },
+      {
+        "idx": 5,
+        "start_s": 122.512,
+        "words_per_s": 3.870673952641165
+      },
+      {
+        "idx": 10,
+        "start_s": 225.072,
+        "words_per_s": 3.7938047559449295
+      },
+      {
+        "idx": 17,
+        "start_s": 377.6,
+        "words_per_s": 3.7326388888888946
+      }
+    ],
+    "thresholds": {
+      "loop_min_repeats": 4,
+      "loop_max_ngram": 8,
+      "voiced_empty_min_s": 1.0
+    }
+  },
+  "full": {
+    "audio": "full",
+    "chunks": 96,
+    "empty_for_voiced_audio": [],
+    "empty_text_any": 0,
+    "repeat_loop_chunks": [
+      {
+        "idx": 31,
+        "n": 2,
+        "repeats": 4,
+        "ngram": "i see"
+      },
+      {
+        "idx": 33,
+        "n": 1,
+        "repeats": 4,
+        "ngram": "no"
+      },
+      {
+        "idx": 34,
+        "n": 1,
+        "repeats": 4,
+        "ngram": "ya"
+      },
+      {
+        "idx": 57,
+        "n": 1,
+        "repeats": 6,
+        "ngram": "okay"
+      },
+      {
+        "idx": 65,
+        "n": 1,
+        "repeats": 4,
+        "ngram": "the"
+      },
+      {
+        "idx": 80,
+        "n": 1,
+        "repeats": 4,
+        "ngram": "see"
+      }
+    ],
+    "hit_512_token_cap": [],
+    "words_per_s": {
+      "n": 96,
+      "mean": 3.4318640973432353,
+      "p50": 3.3976097547540043,
+      "p95": 4.405927987716458,
+      "p99": 4.9406612960385194,
+      "max": 5.099228224917329,
+      "min": 1.1413579782111667
+    },
+    "highest_words_per_s": [
+      {
+        "idx": 62,
+        "start_s": 1445.6480000000001,
+        "words_per_s": 5.099228224917329
+      },
+      {
+        "idx": 84,
+        "start_s": 1918.928,
+        "words_per_s": 4.9323156682027935
+      },
+      {
+        "idx": 19,
+        "start_s": 448.86400000000003,
+        "words_per_s": 4.640044994375707
+      },
+      {
+        "idx": 7,
+        "start_s": 154.96,
+        "words_per_s": 4.48340471092077
+      },
+      {
+        "idx": 29,
+        "start_s": 666.336,
+        "words_per_s": 4.438920454545451
+      }
+    ],
+    "thresholds": {
+      "loop_min_repeats": 4,
+      "loop_max_ngram": 8,
+      "voiced_empty_min_s": 1.0
+    }
+  },
+  "10min-opus": {
+    "audio": "10min-opus",
+    "chunks": 26,
+    "empty_for_voiced_audio": [],
+    "empty_text_any": 0,
+    "repeat_loop_chunks": [
+      {
+        "idx": 20,
+        "n": 1,
+        "repeats": 4,
+        "ngram": "no"
+      },
+      {
+        "idx": 21,
+        "n": 1,
+        "repeats": 4,
+        "ngram": "ya"
+      }
+    ],
+    "hit_512_token_cap": [],
+    "words_per_s": {
+      "n": 26,
+      "mean": 3.3707139914567845,
+      "p50": 3.294805723923899,
+      "p95": 4.289518881861081,
+      "p99": 4.436473805476018,
+      "max": 4.438920454545451,
+      "min": 2.7800658978583193
+    },
+    "highest_words_per_s": [
+      {
+        "idx": 16,
+        "start_s": 366.336,
+        "words_per_s": 4.438920454545451
+      },
+      {
+        "idx": 6,
+        "start_s": 148.864,
+        "words_per_s": 4.42913385826772
+      },
+      {
+        "idx": 5,
+        "start_s": 122.512,
+        "words_per_s": 3.870673952641165
+      },
+      {
+        "idx": 10,
+        "start_s": 225.072,
+        "words_per_s": 3.7938047559449295
+      },
+      {
+        "idx": 17,
+        "start_s": 377.6,
+        "words_per_s": 3.689236111111117
+      }
+    ],
+    "thresholds": {
+      "loop_min_repeats": 4,
+      "loop_max_ngram": 8,
+      "voiced_empty_min_s": 1.0
+    }
+  }
+}
