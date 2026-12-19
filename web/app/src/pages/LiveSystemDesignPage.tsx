@@ -1,28 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useApi } from "../api";
-import {
-  DEFAULT_PERSONA_ID,
-  isPersonaId,
-  personaLabel,
-  type PersonaId,
-} from "../api/personas";
-import {
-  listMicDevices,
-  startMicCapture,
-  type MicCaptureHandle,
-  type MicDeviceInfo,
-} from "../audio/capture";
-import {
-  InlineLoadModelsButton,
-  useModelsLoadedRetry,
-} from "../components/InlineLoadModelsButton";
+import { DEFAULT_PERSONA_ID, isPersonaId, personaLabel, type PersonaId } from "../api/personas";
+import { listMicDevices, startMicCapture, type MicDeviceInfo } from "../audio/capture";
+import { InlineLoadModelsButton, useModelsLoadedRetry } from "../components/InlineLoadModelsButton";
 import { InterviewClock } from "../components/InterviewClock";
+import { ConversationLog } from "../components/live/ConversationLog";
+import { LowPowerBanner } from "../components/LowPowerBanner";
 import { MicMeter, createMicLevelBus } from "../components/MicMeter";
 import { PersonaAvatar } from "../components/PersonaAvatar";
-import { Select } from "../components/Select";
 import { SplitView } from "../components/resize";
+import { Select } from "../components/Select";
 import { WorkspacePanel, type WorkspacePanelHandle } from "../components/WorkspacePanel";
+import { useLiveSession } from "../hooks/useLiveSession";
 import { useResumeRestore } from "../hooks/useResumeRestore";
 import { useSmoothReveal } from "../hooks/useSmoothReveal";
 import { useToast } from "../hooks/useToast";
@@ -33,8 +23,8 @@ import {
 } from "../protocol/messages";
 import { SessionClient, type SessionSnapshot } from "../protocol/session-client";
 import { errorMessage } from "../utils/errors";
+import { defaultWsUrl } from "../utils/format";
 import { restoredTranscript } from "../utils/restore";
-import { copyText, defaultWsUrl, formatClock } from "../utils/format";
 
 interface LiveRouteState {
   topic?: string;
@@ -45,74 +35,58 @@ interface LiveRouteState {
   autoStart?: boolean;
 }
 
-const STATE_UI: Record<
-  string,
-  { pill: string; cls: string; main: string; sub: string; meter: boolean; wave: boolean }
-> = {
-  idle: {
-    pill: "Ready",
-    cls: "",
-    main: "Ready",
-    sub: "Connect microphone to begin.",
-    meter: false,
-    wave: false,
-  },
+interface StateUi {
+  pill: string;
+  cls: string;
+  main: string;
+  sub: string;
+  meter?: boolean;
+  wave?: boolean;
+}
+
+const STATE_UI: Record<string, StateUi> = {
+  idle: { pill: "Ready", cls: "", main: "Ready", sub: "Connect microphone to begin." },
   active_listening: {
     pill: "Listening",
     cls: "accent",
     main: "Listening",
     sub: "Speak when you're ready.",
     meter: true,
-    wave: false,
   },
-  active_thinking: {
-    pill: "Thinking",
-    cls: "",
-    main: "Thinking",
-    sub: "Working on a reply.",
-    meter: false,
-    wave: false,
-  },
+  active_thinking: { pill: "Thinking", cls: "", main: "Thinking", sub: "Working on a reply." },
   active_speaking: {
     pill: "Speaking",
     cls: "accent",
     main: "Speaking",
     sub: "Start talking to interrupt.",
-    meter: false,
     wave: true,
   },
-  paused: {
-    pill: "Paused",
-    cls: "warn",
-    main: "Paused",
-    sub: "Nothing is being recorded.",
-    meter: false,
-    wave: false,
-  },
+  paused: { pill: "Paused", cls: "warn", main: "Paused", sub: "Nothing is being recorded." },
   disconnected_grace: {
     pill: "Reconnecting",
     cls: "warn",
     main: "Reconnecting",
     sub: "Your speech is kept for up to 30 s.",
-    meter: false,
-    wave: false,
   },
-  ended: {
-    pill: "Ended",
-    cls: "ok",
-    main: "Ended",
-    sub: "Session finished.",
-    meter: false,
-    wave: false,
-  },
+  ended: { pill: "Ended", cls: "ok", main: "Ended", sub: "Session finished." },
 };
+
+const WAVE_BARS = Array.from({ length: 18 }, (_, index) => 25 + ((index * 17) % 65));
 
 function isActiveState(state: SessionStateName): boolean {
   return (
-    state === "active_listening" ||
-    state === "active_thinking" ||
-    state === "active_speaking"
+    state === "active_listening" || state === "active_thinking" || state === "active_speaking"
   );
+}
+
+function isReconnecting(session: SessionSnapshot): boolean {
+  return session.connection === "reconnecting" && session.closeCode !== WS_CLOSE_WARMING_UP;
+}
+
+function emptyLogMessage(isIdle: boolean, openingFailed: boolean): string {
+  if (isIdle) return "Press Connect to start the interview.";
+  if (openingFailed) return "The agent didn't start speaking. Try again.";
+  return "Waiting for speech. Start talking whenever you're ready.";
 }
 
 export function LiveSystemDesignPage() {
@@ -142,82 +116,44 @@ export function LiveSystemDesignPage() {
   const [startedAt] = useState(() =>
     new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
   );
-  const [sessionState, setSessionState] = useState<SessionSnapshot>({
-    connection: "idle",
-    sessionId: routeState?.sessionId ?? null,
+  const live = useLiveSession({
     mode: "system_design",
-    state: "idle",
-    sessionMs: 0,
-    turnId: 0,
-    transcript: [],
-    partial: null,
-    timerSignals: [],
-    warnings: [],
-    lowPowerWarning: false,
-    lastError: null,
-    lastInfo: null,
-    closeCode: null,
-    graceRemainingS: 10,
-    reconnectAttempt: 0,
-    droppedAudioFrames: 0,
-    speechEnded: false,
-    speechEvalDelivered: false,
+    sessionId: routeState?.sessionId,
+    onMount: () => {
+      if (shouldAutoStart && !routeState?.sessionId && !live.clientRef.current) startSession();
+    },
   });
+  const { sessionState, clientRef, captureRef, mountedRef } = live;
 
-  const clientRef = useRef<SessionClient | null>(null);
-  const captureRef = useRef<MicCaptureHandle | null>(null);
   const workspaceRef = useRef<WorkspacePanelHandle | null>(null);
-  const logRef = useRef<HTMLDivElement | null>(null);
   const confirmRef = useRef<HTMLDivElement | null>(null);
-  const unmountTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const mountedRef = useRef(true);
-  const captureGenRef = useRef(0);
-  const pinnedToBottomRef = useRef(true);
   const micBusRef = useRef(createMicLevelBus());
 
   useEffect(() => {
     let cancelled = false;
     void listMicDevices().then((devices) => {
-      if (cancelled || devices.length === 0) return;
-      setMics(devices);
+      if (!cancelled && devices.length > 0) setMics(devices);
     });
     return () => {
       cancelled = true;
     };
   }, []);
 
-  const isAgentPartial = sessionState.partial?.speaker === "agent";
+  const partial = sessionState.partial;
+  const isAgentPartial = partial?.speaker === "agent";
   const agentReveal = useSmoothReveal({
-    text: isAgentPartial ? sessionState.partial!.text : null,
-    clauseMs: isAgentPartial ? sessionState.partial!.clauseMs : undefined,
+    text: isAgentPartial ? partial.text : null,
+    clauseMs: isAgentPartial ? partial.clauseMs : undefined,
     active: isAgentPartial,
-    turnKey: isAgentPartial ? sessionState.partial!.turnId : undefined,
+    turnKey: isAgentPartial ? partial.turnId : undefined,
   });
 
   useEffect(() => {
-    const node = logRef.current;
-    if (!node || !pinnedToBottomRef.current) return;
-    const rafId = window.requestAnimationFrame(() => {
-      if (pinnedToBottomRef.current) {
-        node.scrollTop = node.scrollHeight;
-      }
-    });
-    return () => window.cancelAnimationFrame(rafId);
-  }, [sessionState.transcript, sessionState.partial, sessionState.state, agentReveal.fullText]);
-
-  useEffect(() => {
-    if (!confirmEnd) return;
-    confirmRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
+    if (confirmEnd) confirmRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
   }, [confirmEnd]);
 
-  function handleLogScroll() {
-    const node = logRef.current;
-    if (!node) return;
-    pinnedToBottomRef.current = node.scrollHeight - node.scrollTop - node.clientHeight < 48;
-  }
-
   async function beginCapture(client: SessionClient, deviceId?: string) {
-    const gen = ++captureGenRef.current;
+    const gen = live.nextCaptureGen();
     if (captureRef.current) {
       const prev = captureRef.current;
       captureRef.current = null;
@@ -238,22 +174,18 @@ export function LiveSystemDesignPage() {
         },
         onEnded() {
           client.pause();
-          if (mountedRef.current) {
-            setMicError("Microphone disconnected. Session paused.");
-          }
+          if (mountedRef.current) setMicError("Microphone disconnected. Session paused.");
         },
       });
-      if (!mountedRef.current || captureGenRef.current !== gen || clientRef.current !== client) {
+      if (!live.isCurrentCapture(gen, client)) {
         await handle.stop();
         return;
       }
-      if (client.getState().state === "paused") {
-        handle.setPaused(true);
-      }
+      if (client.getState().state === "paused") handle.setPaused(true);
       captureRef.current = handle;
       setMicError(null);
     } catch {
-      if (mountedRef.current && captureGenRef.current === gen) {
+      if (live.isCurrentCapture(gen)) {
         setMicError("Microphone unavailable. Connected without live mic capture.");
       }
     }
@@ -277,57 +209,21 @@ export function LiveSystemDesignPage() {
           }
         : {}),
     });
-    clientRef.current = client;
-    client.subscribe((snap) => setSessionState(snap));
-    client.connect();
+    live.attach(client);
     void beginCapture(client, selectedMic);
   }
 
   useEffect(() => {
-    mountedRef.current = true;
-    if (unmountTimerRef.current !== null) {
-      clearTimeout(unmountTimerRef.current);
-      unmountTimerRef.current = null;
-    }
-    if (shouldAutoStart && !routeState?.sessionId && !clientRef.current) {
-      startSession();
-    }
-    return () => {
-      unmountTimerRef.current = setTimeout(() => {
-        unmountTimerRef.current = null;
-        mountedRef.current = false;
-        captureGenRef.current += 1;
-        const capture = captureRef.current;
-        captureRef.current = null;
-        if (capture) void capture.stop();
-        const client = clientRef.current;
-        clientRef.current = null;
-        if (client) void client.endAndClose();
-      }, 0);
-    };
-  }, []);
-
-  useEffect(() => {
     if (restore.status !== "ready") return;
-    setSessionState((prev) =>
-      prev.connection === "idle"
-        ? {
-            ...prev,
-            transcript: restoredTranscript(restore.info),
-            sessionMs: restore.info.activeDurationMs,
-          }
-        : prev,
-    );
-    if (shouldAutoStart && !clientRef.current) {
-      startSession();
-    }
+    live.seedFromRestore(restore.info);
+    if (shouldAutoStart && !clientRef.current) startSession();
   }, [restore.status]);
 
   function handlePause() {
     captureRef.current?.setPaused(true);
     clientRef.current?.pause();
     if (!clientRef.current) {
-      setSessionState((prev) => ({ ...prev, state: "paused" }));
+      live.setSessionState((prev) => ({ ...prev, state: "paused" }));
     }
   }
 
@@ -340,36 +236,33 @@ export function LiveSystemDesignPage() {
     clientRef.current.resume();
   }
 
+  function handleConnect() {
+    const client = clientRef.current;
+    if (!client) {
+      startSession();
+      return;
+    }
+    client.takeOver();
+    if (!captureRef.current) void beginCapture(client, selectedMic);
+  }
+
   async function handleConfirmEnd() {
     if (ending) return;
     setEnding(true);
     setConfirmEnd(false);
     try {
-      captureGenRef.current += 1;
-      if (captureRef.current) {
-        const capture = captureRef.current;
-        captureRef.current = null;
-        await capture.stop();
+      await live.stopCapture();
+      const workspace = workspaceRef.current;
+      const knownSessionId = clientRef.current?.getState().sessionId ?? sessionState.sessionId;
+      if (knownSessionId && workspace) {
+        await workspace.flushSave(await workspace.exportDiagramPng());
       }
-      const liveSessionId = clientRef.current?.getState().sessionId ?? sessionState.sessionId;
-      if (liveSessionId && workspaceRef.current) {
-        const diagramPng = await workspaceRef.current.exportDiagramPng();
-        await workspaceRef.current.flushSave(diagramPng);
-      }
-      if (clientRef.current) {
-        await clientRef.current.endAndWait();
-        await clientRef.current.close();
-        clientRef.current = null;
-      }
+      const liveSessionId = await live.finishClient();
       navigate(liveSessionId ? `/review/system-design/${liveSessionId}` : "/review/system-design");
     } catch (err) {
-      if (mountedRef.current) {
-        showToast(errorMessage(err, "Could not end session. Try again."));
-      }
+      if (mountedRef.current) showToast(errorMessage(err, "Could not end session. Try again."));
     } finally {
-      if (mountedRef.current) {
-        setEnding(false);
-      }
+      if (mountedRef.current) setEnding(false);
     }
   }
 
@@ -377,27 +270,12 @@ export function LiveSystemDesignPage() {
     if (retryingOpening || ending) return;
     setRetryingOpening(true);
     try {
-      captureGenRef.current += 1;
-      if (captureRef.current) {
-        const capture = captureRef.current;
-        captureRef.current = null;
-        await capture.stop();
-      }
-      const failedSessionId = clientRef.current?.getState().sessionId ?? sessionState.sessionId;
-      if (clientRef.current) {
-        await clientRef.current.endAndWait();
-        await clientRef.current.close();
-        clientRef.current = null;
-      }
-      if (failedSessionId) {
-        await api.deleteSession(failedSessionId).catch(() => undefined);
-      }
-      if (!mountedRef.current) return;
-      startSession();
+      await live.stopCapture();
+      const failedSessionId = await live.finishClient();
+      if (failedSessionId) await api.deleteSession(failedSessionId).catch(() => undefined);
+      if (mountedRef.current) startSession();
     } finally {
-      if (mountedRef.current) {
-        setRetryingOpening(false);
-      }
+      if (mountedRef.current) setRetryingOpening(false);
     }
   }
 
@@ -408,26 +286,16 @@ export function LiveSystemDesignPage() {
 
   function handleMicChange(nextDeviceId: string) {
     setSelectedMic(nextDeviceId);
-    if (clientRef.current) {
-      void beginCapture(clientRef.current, nextDeviceId);
-    }
+    if (clientRef.current) void beginCapture(clientRef.current, nextDeviceId);
   }
 
-  const isModelsUnloadedError =
-    sessionState.lastError?.code === "models_unloaded" && sessionState.connection === "closed";
-
-  useModelsLoadedRetry(isModelsUnloadedError, () => {
-    const prev = clientRef.current;
-    clientRef.current = null;
-    if (prev) void prev.close();
+  useModelsLoadedRetry(live.isModelsUnloadedError, () => {
+    live.dropClient();
     startSession();
   });
 
-  const displayKey =
-    sessionState.connection === "reconnecting" && sessionState.closeCode !== WS_CLOSE_WARMING_UP
-      ? "disconnected_grace"
-      : sessionState.state;
-  const ui = STATE_UI[displayKey] ?? STATE_UI.idle;
+  const reconnecting = isReconnecting(sessionState);
+  const ui = STATE_UI[reconnecting ? "disconnected_grace" : sessionState.state] ?? STATE_UI.idle;
   const isPaused = sessionState.state === "paused";
   const isSpeaking = sessionState.state === "active_speaking";
   const isIdle =
@@ -437,47 +305,22 @@ export function LiveSystemDesignPage() {
   const clockActive =
     sessionState.connection !== "reconnecting" && isActiveState(sessionState.state);
   const headphonesLocked = sessionState.connection === "connected";
-
-  const waveBars = Array.from({ length: 18 }, (_, index) => {
-    const height = ui.wave ? 25 + ((index * 17) % 65) : 30;
-    return height;
-  });
-
   const workspaceSessionId = sessionState.sessionId ?? routeState?.sessionId ?? null;
   const hasAgentLine =
     sessionState.transcript.some((item) => item.speaker === "agent") || isAgentPartial;
   const openingFailed =
     !routeState?.sessionId &&
     !hasAgentLine &&
-    sessionState.lastError !== null &&
-    sessionState.lastError.recoverable &&
+    Boolean(sessionState.lastError?.recoverable) &&
     sessionState.connection === "connected";
+  const canGoBack = Boolean(routeState?.sessionId) && sessionState.connection === "closed";
 
   return (
     <main className="wrap">
       <div>
-        {sessionState.lowPowerWarning && (
-          <div className="banner bad" role="alert">
-            <div className="grow">
-              <b>Low Power Mode is on.</b> Replies will be too slow for a conversation. Turn it
-              off while plugged in: <code>sudo pmset -c lowpowermode 0</code>
-            </div>
-            <button
-              className="btn"
-              type="button"
-              onClick={() => {
-                void copyText("sudo pmset -c lowpowermode 0").then((ok) =>
-                  showToast(ok ? "Copied" : "Select the text and copy it"),
-                );
-              }}
-            >
-              Copy command
-            </button>
-          </div>
-        )}
+        {sessionState.lowPowerWarning && <LowPowerBanner onToast={showToast} />}
 
-        {sessionState.connection === "reconnecting" &&
-          sessionState.closeCode !== WS_CLOSE_WARMING_UP && (
+        {reconnecting && (
           <div className="banner warn" role="status" data-testid="reconnecting-banner">
             <div className="grow">
               <b>Reconnecting…</b> Holding the session for{" "}
@@ -506,7 +349,7 @@ export function LiveSystemDesignPage() {
           </div>
         )}
 
-        {openingFailed ? (
+        {openingFailed && (
           <div className="banner bad" role="alert" data-testid="opening-failed-banner">
             <div className="grow">The agent didn&apos;t start speaking. Try again.</div>
             <button
@@ -518,18 +361,18 @@ export function LiveSystemDesignPage() {
               {retryingOpening ? "Retrying…" : "Try again"}
             </button>
           </div>
-        ) : (
-          sessionState.lastError && (
-            <div className="banner bad" role="alert">
-              <div className="grow">{formatSessionError(sessionState.lastError)}</div>
-              {isModelsUnloadedError && <InlineLoadModelsButton />}
-              {routeState?.sessionId && sessionState.connection === "closed" && (
-                <button className="btn" type="button" onClick={() => navigate("/review")}>
-                  Back to sessions
-                </button>
-              )}
-            </div>
-          )
+        )}
+
+        {!openingFailed && sessionState.lastError && (
+          <div className="banner bad" role="alert">
+            <div className="grow">{formatSessionError(sessionState.lastError)}</div>
+            {live.isModelsUnloadedError && <InlineLoadModelsButton />}
+            {canGoBack && (
+              <button className="btn" type="button" onClick={() => navigate("/review")}>
+                Back to sessions
+              </button>
+            )}
+          </div>
         )}
 
         {micError && (
@@ -566,7 +409,7 @@ export function LiveSystemDesignPage() {
             <section className="card" aria-label="Conversation">
               <div className="head">
                 <div className="grow">
-                  <div className="row" style={{ gap: 8 }}>
+                  <div className="row gap-8">
                     <div className="eyebrow">System design interview</div>
                     <span className="tag persona-badge" data-testid="live-persona">
                       <PersonaAvatar
@@ -578,7 +421,7 @@ export function LiveSystemDesignPage() {
                       <span>Interviewer: {personaLabel(persona)}</span>
                     </span>
                   </div>
-                  <h1 style={{ fontSize: "1.25rem" }}>{topic}</h1>
+                  <h1 className="live-topic">{topic}</h1>
                 </div>
                 <span className={`pill ${ui.cls}`} data-testid="state-pill">
                   {ui.pill}
@@ -591,129 +434,19 @@ export function LiveSystemDesignPage() {
                 timerSignals={sessionState.timerSignals}
               />
 
-              <div
-                className="log"
-                ref={logRef}
-                onScroll={handleLogScroll}
-                role="log"
-                aria-live="polite"
-                aria-label="Transcript"
-                tabIndex={0}
-              >
-                {sessionState.transcript.length === 0 &&
-                  !sessionState.partial &&
-                  sessionState.state !== "active_thinking" && (
-                  <p className="dim" style={{ padding: "14px 0" }}>
-                    {isIdle
-                      ? "Press Connect to start the interview."
-                      : openingFailed
-                        ? "The agent didn't start speaking. Try again."
-                        : "Waiting for speech. Start talking whenever you're ready."}
-                  </p>
-                )}
-
-                {sessionState.transcript.map((turn, idx) => {
-                  const isAgent = turn.speaker === "agent";
-                  const isLatestFinalAgent =
-                    isAgent &&
-                    turn.status === "final" &&
-                    idx === sessionState.transcript.length - 1;
-                  return (
-                    <div
-                      key={turn.id}
-                      className={`turn${isAgent ? " agent has-avatar" : ""}${
-                        turn.status === "interrupted" ? " cut" : ""
-                      }${isLatestFinalAgent ? " final-snap" : ""}`}
-                    >
-                      <div className="who">{isAgent ? "Agent" : "You"}</div>
-                      {isAgent && (
-                        <div className="turn-avatar">
-                          <PersonaAvatar
-                            persona={persona}
-                            size={32}
-                            speaking={isSpeaking && !sessionState.partial && isLatestFinalAgent}
-                          />
-                        </div>
-                      )}
-                      <div className="body">{turn.text}</div>
-                      <div className="time">{formatClock(turn.sessionStartMs / 1000)}</div>
-                      {turn.status === "interrupted" && (
-                        <div className="meta">
-                          <span className="pill warn plain">
-                            Interrupted
-                            {turn.playedMs !== undefined
-                              ? `, you heard ${(turn.playedMs / 1000).toFixed(1)} s`
-                              : ""}
-                          </span>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-
-                {sessionState.partial && (
-                  <div
-                    className={`turn partial${isAgentPartial ? " agent has-avatar" : ""}`}
-                    data-testid="live-partial"
-                  >
-                    <div className="who">
-                      {isAgentPartial ? "Agent" : "You"}
-                    </div>
-                    {isAgentPartial && (
-                      <div className="turn-avatar">
-                        <PersonaAvatar persona={persona} size={32} speaking={isSpeaking} />
-                      </div>
-                    )}
-                    <div className="body">
-                      {isAgentPartial ? (
-                        <>
-                          {agentReveal.settledText}
-                          {agentReveal.newestWord && (
-                            <span className="reveal-word">{agentReveal.newestWord}</span>
-                          )}
-                          {agentReveal.isRevealing && (
-                            <span className="agent-caret" aria-hidden="true" />
-                          )}
-                        </>
-                      ) : (
-                        <>
-                          {sessionState.partial.text}
-                          {sessionState.state === "active_listening" && <span className="caret" />}
-                        </>
-                      )}
-                    </div>
-                    <div className="time">live</div>
-                    <div className="meta">
-                      <span className="tag">Partial</span>
-                    </div>
-                  </div>
-                )}
-
-                {sessionState.state === "active_thinking" && (
-                  <div className="turn agent has-avatar" data-testid="live-thinking">
-                    <div className="who">Agent</div>
-                    <div className="turn-avatar">
-                      <PersonaAvatar persona={persona} size={32} />
-                    </div>
-                    <div className="body">
-                      <span className="dots">
-                        <span />
-                        <span />
-                        <span />
-                      </span>
-                    </div>
-                  </div>
-                )}
-              </div>
+              <ConversationLog
+                session={sessionState}
+                persona={persona}
+                agentReveal={agentReveal}
+                emptyMessage={emptyLogMessage(isIdle, openingFailed)}
+              />
 
               {confirmEnd && (
                 <div
                   className="confirm"
                   ref={confirmRef}
                   onKeyDown={(event) => {
-                    if (event.key === "Escape" && !ending) {
-                      setConfirmEnd(false);
-                    }
+                    if (event.key === "Escape" && !ending) setConfirmEnd(false);
                   }}
                 >
                   <span className="grow">
@@ -740,43 +473,30 @@ export function LiveSystemDesignPage() {
 
               <div className="dock">
                 <div className="status">
-                  {ui.meter && <MicMeter bus={micBusRef.current} active={ui.meter} />}
+                  {ui.meter && <MicMeter bus={micBusRef.current} active />}
                   {ui.wave && (
                     <div className="wave" aria-hidden="true">
-                      {waveBars.map((height, index) => (
+                      {WAVE_BARS.map((height, index) => (
                         <i key={index} style={{ height: `${height}%` }} />
                       ))}
                     </div>
                   )}
                   <div>
-                    <div style={{ fontWeight: 500 }}>{ui.main}</div>
-                    <div className="dim" style={{ fontSize: "0.8125rem" }}>
-                      {ui.sub}
-                    </div>
+                    <div className="dock-main">{ui.main}</div>
+                    <div className="dim small">{ui.sub}</div>
                   </div>
                 </div>
-                {isIdle ? (
-                  <button
-                    className="btn primary"
-                    type="button"
-                    onClick={() => {
-                      if (clientRef.current) {
-                        clientRef.current.takeOver();
-                        if (!captureRef.current) {
-                          void beginCapture(clientRef.current, selectedMic);
-                        }
-                      } else {
-                        startSession();
-                      }
-                    }}
-                  >
+                {isIdle && (
+                  <button className="btn primary" type="button" onClick={handleConnect}>
                     Connect
                   </button>
-                ) : isPaused ? (
+                )}
+                {!isIdle && isPaused && (
                   <button className="btn primary" type="button" onClick={handleResume}>
                     Resume
                   </button>
-                ) : (
+                )}
+                {!isIdle && !isPaused && (
                   <button className="btn" type="button" onClick={handlePause}>
                     Pause
                   </button>
@@ -797,7 +517,7 @@ export function LiveSystemDesignPage() {
 
           <aside className="below">
             <section className="card">
-              <h3 style={{ marginBottom: 12 }}>This session</h3>
+              <h3 className="kv-title">This session</h3>
               <dl className="kv">
                 <dt>Mode</dt>
                 <dd>System design</dd>
@@ -812,10 +532,8 @@ export function LiveSystemDesignPage() {
 
             <section className="card stack">
               <h3>Audio</h3>
-              <label className="stack" style={{ gap: 6 }}>
-                <span className="dim" style={{ fontSize: "0.8125rem" }}>
-                  Microphone
-                </span>
+              <label className="stack gap-6">
+                <span className="dim small">Microphone</span>
                 <Select
                   label="Microphone"
                   value={selectedMic}
@@ -830,11 +548,9 @@ export function LiveSystemDesignPage() {
                   disabled={headphonesLocked}
                   onChange={(event) => handleHeadphonesChange(event.target.checked)}
                 />
-                {headphonesLocked
-                  ? "Headphones mode (applies on reconnect)"
-                  : "Headphones mode"}
+                {headphonesLocked ? "Headphones mode (applies on reconnect)" : "Headphones mode"}
               </label>
-              <p className="faint" style={{ fontSize: "0.8125rem" }}>
+              <p className="faint small">
                 Off: the agent filters its own voice, so interrupting takes about 200 ms of speech.
                 On: interrupts in about 100 ms. Use it only with headphones.
               </p>

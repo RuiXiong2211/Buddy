@@ -90,6 +90,34 @@ export interface SessionSnapshot {
   restoringTurns?: number;
 }
 
+export function initialSnapshot(
+  mode: SessionMode,
+  seed: { sessionId?: string | null; sessionMs?: number; transcript?: TranscriptEntry[] } = {},
+): SessionSnapshot {
+  return {
+    connection: "idle",
+    sessionId: seed.sessionId ?? null,
+    mode,
+    state: "idle",
+    sessionMs: seed.sessionMs ?? 0,
+    turnId: 0,
+    transcript: seed.transcript ?? [],
+    partial: null,
+    timerSignals: [],
+    warnings: [],
+    lowPowerWarning: false,
+    lastError: null,
+    lastInfo: null,
+    closeCode: null,
+    graceRemainingS: Math.round(GRACE_DURATION_MS / 1000),
+    reconnectAttempt: 0,
+    droppedAudioFrames: 0,
+    speechEnded: false,
+    speechEvalDelivered: false,
+    speechMetrics: null,
+  };
+}
+
 export interface SessionClientOptions {
   url: string;
   mode: SessionMode;
@@ -251,28 +279,11 @@ export class SessionClient {
     this.onAudioDown = options.onAudioDown;
     this.onServerMessage = options.onServerMessage;
 
-    this.snapshot = {
-      connection: "idle",
-      sessionId: options.sessionId ?? null,
-      mode: options.mode,
-      state: "idle",
-      sessionMs: options.initialSessionMs ?? 0,
-      turnId: 0,
-      transcript: options.initialTranscript ?? [],
-      partial: null,
-      timerSignals: [],
-      warnings: [],
-      lowPowerWarning: false,
-      lastError: null,
-      lastInfo: null,
-      closeCode: null,
-      graceRemainingS: Math.round(GRACE_DURATION_MS / 1000),
-      reconnectAttempt: 0,
-      droppedAudioFrames: 0,
-      speechEnded: false,
-      speechEvalDelivered: false,
-      speechMetrics: null,
-    };
+    this.snapshot = initialSnapshot(options.mode, {
+      sessionId: options.sessionId,
+      sessionMs: options.initialSessionMs,
+      transcript: options.initialTranscript,
+    });
 
     this.playback.setOnTurnComplete((result) => {
       this.sendJson({

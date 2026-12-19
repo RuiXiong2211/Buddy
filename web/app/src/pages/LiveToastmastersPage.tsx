@@ -1,24 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import {
-  DEFAULT_PERSONA_ID,
-  isPersonaId,
-  personaLabel,
-  type PersonaId,
-} from "../api/personas";
+import { DEFAULT_PERSONA_ID, isPersonaId, personaLabel, type PersonaId } from "../api/personas";
 import type { ToastmastersPreset } from "../api/types";
-import { startMicCapture, type MicCaptureHandle } from "../audio/capture";
-import {
-  CHIME_WARNING_TEXT,
-  TOASTMASTERS_PRESETS,
-  TimingChimePlayer,
-} from "../audio/chimes";
-import {
-  InlineLoadModelsButton,
-  useModelsLoadedRetry,
-} from "../components/InlineLoadModelsButton";
+import { startMicCapture } from "../audio/capture";
+import { CHIME_WARNING_TEXT, TOASTMASTERS_PRESETS, TimingChimePlayer } from "../audio/chimes";
+import { InlineLoadModelsButton, useModelsLoadedRetry } from "../components/InlineLoadModelsButton";
+import { RevealText } from "../components/live/ConversationLog";
+import { DeliveryTiles, SpeechTrack } from "../components/live/ToastmastersPanels";
+import { LowPowerBanner } from "../components/LowPowerBanner";
 import { PersonaAvatar } from "../components/PersonaAvatar";
 import { TimingLight, type TimingSignal } from "../components/TimingLight";
+import { useLiveSession } from "../hooks/useLiveSession";
 import { useResumeRestore } from "../hooks/useResumeRestore";
 import { useSmoothReveal } from "../hooks/useSmoothReveal";
 import { useToast } from "../hooks/useToast";
@@ -40,22 +32,33 @@ interface ToastmastersRouteState {
 }
 
 const PRESETS = TOASTMASTERS_PRESETS;
+const SIGNAL_ORDER: Array<Exclude<TimingSignal, "none">> = ["overtime", "red", "yellow", "green"];
+const EVAL_WAVE_BARS = Array.from({ length: 14 }, (_, index) => 25 + ((index * 19) % 65));
 
 export function signalForElapsed(
   elapsedSeconds: number,
   preset: ToastmastersPreset,
   serverSignals: string[],
 ): TimingSignal {
-  if (serverSignals.includes("overtime")) return "overtime";
-  if (serverSignals.includes("red")) return "red";
-  if (serverSignals.includes("yellow")) return "yellow";
-  if (serverSignals.includes("green")) return "green";
+  const fromServer = SIGNAL_ORDER.find((signal) => serverSignals.includes(signal));
+  if (fromServer) return fromServer;
   const cfg = PRESETS[preset];
-  if (elapsedSeconds >= cfg.over) return "overtime";
-  if (elapsedSeconds >= cfg.red) return "red";
-  if (elapsedSeconds >= cfg.yellow) return "yellow";
-  if (elapsedSeconds >= cfg.green) return "green";
-  return "none";
+  const thresholds: Record<Exclude<TimingSignal, "none">, number> = {
+    overtime: cfg.over,
+    red: cfg.red,
+    yellow: cfg.yellow,
+    green: cfg.green,
+  };
+  return SIGNAL_ORDER.find((signal) => elapsedSeconds >= thresholds[signal]) ?? "none";
+}
+
+function EvaluatorBadge({ persona, speaking }: { persona: PersonaId; speaking?: boolean }) {
+  return (
+    <span className="tag persona-badge" data-testid="live-persona">
+      <PersonaAvatar persona={persona} size={28} decorative speaking={speaking} />
+      <span>Evaluator: {personaLabel(persona)}</span>
+    </span>
+  );
 }
 
 export function LiveToastmastersPage() {
@@ -80,39 +83,20 @@ export function LiveToastmastersPage() {
   const [ending, setEnding] = useState(false);
   const [micError, setMicError] = useState<string | null>(null);
   const { toast, showToast } = useToast();
-  const [sessionState, setSessionState] = useState<SessionSnapshot>({
-    connection: "idle",
-    sessionId: null,
-    mode: "toastmasters",
-    state: "idle",
-    sessionMs: 0,
-    turnId: 0,
-    transcript: [],
-    partial: null,
-    timerSignals: [],
-    warnings: [],
-    lowPowerWarning: false,
-    lastError: null,
-    lastInfo: null,
-    closeCode: null,
-    graceRemainingS: 10,
-    reconnectAttempt: 0,
-    droppedAudioFrames: 0,
-    speechEnded: false,
-    speechEvalDelivered: false,
-    speechMetrics: null,
-  });
-
-  const clientRef = useRef<SessionClient | null>(null);
-  const captureRef = useRef<MicCaptureHandle | null>(null);
   const chimesRef = useRef<TimingChimePlayer | null>(null);
-  const unmountTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const mountedRef = useRef(true);
-  const captureGenRef = useRef(0);
+  if (!chimesRef.current) chimesRef.current = new TimingChimePlayer();
 
-  if (!chimesRef.current) {
-    chimesRef.current = new TimingChimePlayer();
-  }
+  const live = useLiveSession({
+    mode: "toastmasters",
+    onMount: () => {
+      if (shouldAutoStart && !routeState?.sessionId && !live.clientRef.current) connectSession();
+    },
+    onTeardown: () => {
+      chimesRef.current?.close();
+      chimesRef.current = null;
+    },
+  });
+  const { sessionState, clientRef, captureRef, mountedRef } = live;
 
   function connectSession() {
     if (clientRef.current) return;
@@ -140,12 +124,8 @@ export function LiveToastmastersPage() {
         timing_chimes: timingChimes,
       },
     });
-    clientRef.current = client;
-    client.subscribe((snap) => {
-      setSessionState(snap);
-    });
-    client.connect();
-    const gen = ++captureGenRef.current;
+    live.attach(client);
+    const gen = live.nextCaptureGen();
     void startMicCapture({
       deviceId: routeState?.deviceId,
       onFrame(pcm16k, tsMs) {
@@ -153,7 +133,7 @@ export function LiveToastmastersPage() {
       },
     })
       .then((handle) => {
-        if (!mountedRef.current || captureGenRef.current !== gen || clientRef.current !== client) {
+        if (!live.isCurrentCapture(gen, client)) {
           void handle.stop();
           return;
         }
@@ -161,235 +141,125 @@ export function LiveToastmastersPage() {
         setMicError(null);
       })
       .catch(() => {
-        if (mountedRef.current && captureGenRef.current === gen) {
+        if (live.isCurrentCapture(gen)) {
           setMicError("Microphone unavailable. Connected without live mic capture.");
         }
       });
   }
 
   useEffect(() => {
-    mountedRef.current = true;
-    if (unmountTimerRef.current !== null) {
-      clearTimeout(unmountTimerRef.current);
-      unmountTimerRef.current = null;
-    }
-    if (shouldAutoStart && !routeState?.sessionId && !clientRef.current) {
-      connectSession();
-    }
-    return () => {
-      unmountTimerRef.current = setTimeout(() => {
-        unmountTimerRef.current = null;
-        mountedRef.current = false;
-        captureGenRef.current += 1;
-        const capture = captureRef.current;
-        captureRef.current = null;
-        if (capture) void capture.stop();
-        chimesRef.current?.close();
-        chimesRef.current = null;
-        const client = clientRef.current;
-        clientRef.current = null;
-        if (client) void client.endAndClose();
-      }, 0);
-    };
-  }, []);
-
-  useEffect(() => {
     if (restore.status !== "ready") return;
     const { info } = restore;
-    const nextPreset = info.preset ?? preset;
     if (info.preset) setPreset(info.preset);
     if (typeof info.timingChimes === "boolean") setTimingChimes(info.timingChimes);
     const restoredSec = Math.floor(info.activeDurationMs / 1000);
     setElapsedSeconds(restoredSec);
     chimesRef.current?.reset();
-    chimesRef.current?.seedElapsed(restoredSec, nextPreset);
-    setSessionState((prev) =>
-      prev.connection === "idle"
-        ? {
-            ...prev,
-            transcript: restoredTranscript(info),
-            sessionMs: info.activeDurationMs,
-          }
-        : prev,
-    );
-    if (shouldAutoStart && !clientRef.current) {
-      connectSession();
-    }
+    chimesRef.current?.seedElapsed(restoredSec, info.preset ?? preset);
+    live.seedFromRestore(info);
+    if (shouldAutoStart && !clientRef.current) connectSession();
   }, [restore.status]);
 
   useEffect(() => {
     if (sessionState.speechEnded) setSpeechFinished(true);
   }, [sessionState.speechEnded]);
 
+  const timerRunning = !speechFinished && !paused && sessionState.connection === "connected";
+
   useEffect(() => {
-    if (speechFinished || paused || sessionState.connection !== "connected") return;
-    const timer = setInterval(() => {
-      setElapsedSeconds((prev) => prev + 1);
-    }, 1000);
+    if (!timerRunning) return;
+    const timer = setInterval(() => setElapsedSeconds((prev) => prev + 1), 1000);
     return () => clearInterval(timer);
-  }, [speechFinished, paused, sessionState.connection]);
+  }, [timerRunning]);
 
   useEffect(() => {
     chimesRef.current?.checkAndPlay({
       elapsedSeconds,
       preset,
       enabled: timingChimes,
-      active: !paused && !speechFinished && sessionState.connection === "connected",
+      active: timerRunning,
       serverSignals: sessionState.timerSignals,
     });
-  }, [
-    elapsedSeconds,
-    preset,
-    timingChimes,
-    paused,
-    speechFinished,
-    sessionState.connection,
-    sessionState.timerSignals,
-  ]);
+  }, [elapsedSeconds, preset, timingChimes, timerRunning, sessionState.timerSignals]);
 
-  function handleFinishSpeech() {
-    if (speechFinished) return;
+  function requestEvaluation() {
     setPaused(true);
     captureRef.current?.setPaused(true);
     setSpeechFinished(true);
     clientRef.current?.finishSpeech();
   }
 
-  function handleRetryEvaluation() {
-    setPaused(true);
-    captureRef.current?.setPaused(true);
-    setSpeechFinished(true);
-    clientRef.current?.finishSpeech();
+  function handleFinishSpeech() {
+    if (!speechFinished) requestEvaluation();
   }
 
   function handleTogglePause() {
     const nextPaused = !paused;
     setPaused(nextPaused);
     captureRef.current?.setPaused(nextPaused);
-    if (nextPaused) {
-      clientRef.current?.pause();
-    } else if (clientRef.current) {
-      clientRef.current.resume();
-    } else {
-      connectSession();
-    }
+    if (nextPaused) clientRef.current?.pause();
+    else if (clientRef.current) clientRef.current.resume();
+    else connectSession();
   }
 
   async function handleEndSession() {
     if (ending) return;
     setEnding(true);
     try {
-      captureGenRef.current += 1;
-      if (captureRef.current) {
-        const capture = captureRef.current;
-        captureRef.current = null;
-        await capture.stop();
-      }
-      const liveSessionId = clientRef.current?.getState().sessionId ?? sessionState.sessionId;
-      if (clientRef.current) {
-        await clientRef.current.endAndWait();
-        await clientRef.current.close();
-        clientRef.current = null;
-      }
+      await live.stopCapture();
+      const liveSessionId = await live.finishClient();
       navigate(liveSessionId ? `/review/toastmasters/${liveSessionId}` : "/review/toastmasters");
     } catch (err) {
-      if (mountedRef.current) {
-        showToast(errorMessage(err, "Could not end session. Try again."));
-      }
+      if (mountedRef.current) showToast(errorMessage(err, "Could not end session. Try again."));
     } finally {
-      if (mountedRef.current) {
-        setEnding(false);
-      }
+      if (mountedRef.current) setEnding(false);
     }
   }
 
-  const isModelsUnloadedError =
-    sessionState.lastError?.code === "models_unloaded" && sessionState.connection === "closed";
-
-  useModelsLoadedRetry(isModelsUnloadedError, () => {
-    const prev = clientRef.current;
-    clientRef.current = null;
-    if (prev) void prev.close();
+  useModelsLoadedRetry(live.isModelsUnloadedError, () => {
+    live.dropClient();
     connectSession();
   });
 
   const cfg = PRESETS[preset];
-  const parts = [cfg.green, cfg.yellow - cfg.green, cfg.red - cfg.yellow, cfg.over - cfg.red, cfg.end - cfg.over];
-  const marks: Array<[number, string]> = [
-    [cfg.green, "Green"],
-    [cfg.yellow, "Yellow"],
-    [cfg.red, "Red"],
-    [cfg.over, "Over"],
-  ];
   const signal = signalForElapsed(elapsedSeconds, preset, sessionState.timerSignals);
-  const markerLeft = Math.min(100, (elapsedSeconds / cfg.end) * 100);
   const evalTurns = sessionState.transcript.filter((item) => item.speaker === "agent");
-  const isAgentPartial = sessionState.partial?.speaker === "agent";
+  const partial = sessionState.partial;
+  const isAgentPartial = partial?.speaker === "agent";
   const agentReveal = useSmoothReveal({
-    text: isAgentPartial ? sessionState.partial!.text : null,
-    clauseMs: isAgentPartial ? sessionState.partial!.clauseMs : undefined,
+    text: isAgentPartial ? partial.text : null,
+    clauseMs: isAgentPartial ? partial.clauseMs : undefined,
     active: isAgentPartial,
-    turnKey: isAgentPartial ? sessionState.partial!.turnId : undefined,
+    turnKey: isAgentPartial ? partial.turnId : undefined,
   });
   const isEvaluating =
     sessionState.state === "evaluating" ||
     (speechFinished && sessionState.state === "active_thinking");
   const isSpeaking = sessionState.state === "active_speaking";
   const speechMetrics = sessionState.speechMetrics ?? null;
+  const hasEvaluation = evalTurns.length > 0 || isAgentPartial;
   const showEvaluationCard =
     !isEvaluating &&
     (speechFinished || isSpeaking || evalTurns.length > 0 || sessionState.lastInfo !== null);
   const showSpeechPhase = !isEvaluating && !showEvaluationCard;
   const setupLocked = sessionState.connection !== "idle";
-
-  const metricsTiles = (
-    <div className="tiles" data-testid="delivery-tiles">
-      <div className="tile">
-        <span className="v" data-testid="tile-wpm">
-          {speechMetrics ? String(Math.round(speechMetrics.words_per_minute)) : "—"}
-        </span>
-        <span className="l">Words per minute</span>
-      </div>
-      <div className="tile">
-        <span className="v" data-testid="tile-fillers">
-          {speechMetrics ? String(speechMetrics.filler_total) : "—"}
-        </span>
-        <span className="l">
-          {speechMetrics ? `Fillers (${speechMetrics.filler_per_minute}/min)` : "Fillers"}
-        </span>
-      </div>
-      <div className="tile">
-        <span className="v" data-testid="tile-pauses">
-          {speechMetrics
-            ? speechMetrics.pauses_measured && speechMetrics.long_pauses !== null
-              ? String(speechMetrics.long_pauses)
-              : "Not measured"
-            : "—"}
-        </span>
-        <span className="l">Long pauses</span>
-      </div>
-    </div>
-  );
+  const errorShownInCard =
+    showEvaluationCard && !hasEvaluation && sessionState.lastInfo === null;
+  const canGoBack = Boolean(routeState?.sessionId) && sessionState.connection === "closed";
+  const tiles = speechMetrics && <DeliveryTiles metrics={speechMetrics} />;
 
   return (
     <main className="wrap stack">
-      {sessionState.lowPowerWarning && (
-        <div className="banner bad" role="alert">
-          <div className="grow">
-            <b>Low Power Mode is on.</b> Replies will be too slow for a conversation. Turn it off
-            while plugged in: <code>sudo pmset -c lowpowermode 0</code>
-          </div>
-        </div>
-      )}
+      {sessionState.lowPowerWarning && <LowPowerBanner onToast={showToast} />}
 
       {sessionState.connection === "reconnecting" &&
         sessionState.closeCode !== WS_CLOSE_WARMING_UP && (
-        <div className="banner warn" role="status">
-          <div className="grow">
-            <b>Reconnecting…</b> Your speech audio is buffered locally up to 30 s.
+          <div className="banner warn" role="status">
+            <div className="grow">
+              <b>Reconnecting…</b> Your speech audio is buffered locally up to 30 s.
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
       {sessionState.restoring && (
         <div className="banner warn" role="status" data-testid="restoring-banner">
@@ -409,17 +279,11 @@ export function LiveToastmastersPage() {
         </div>
       )}
 
-      {sessionState.lastError &&
-        !(
-          showEvaluationCard &&
-          evalTurns.length === 0 &&
-          !isAgentPartial &&
-          sessionState.lastInfo === null
-        ) && (
+      {sessionState.lastError && !errorShownInCard && (
         <div className="banner bad" role="alert">
           <div className="grow">{formatSessionError(sessionState.lastError)}</div>
-          {isModelsUnloadedError && <InlineLoadModelsButton />}
-          {routeState?.sessionId && sessionState.connection === "closed" && (
+          {live.isModelsUnloadedError && <InlineLoadModelsButton />}
+          {canGoBack && (
             <button className="btn" type="button" onClick={() => navigate("/review")}>
               Back to sessions
             </button>
@@ -451,12 +315,9 @@ export function LiveToastmastersPage() {
 
       {showSpeechPhase && (
         <section className="card setup" aria-label="Speech setup">
-          <div className="row" style={{ gap: 8, width: "100%" }}>
+          <div className="row gap-8 full-width">
             <span className="eyebrow">Toastmasters speech</span>
-            <span className="tag persona-badge" data-testid="live-persona">
-              <PersonaAvatar persona={persona} size={28} decorative />
-              <span>Evaluator: {personaLabel(persona)}</span>
-            </span>
+            <EvaluatorBadge persona={persona} />
           </div>
           <input
             type="text"
@@ -484,16 +345,12 @@ export function LiveToastmastersPage() {
               Table Topics 1 to 2 min
             </button>
           </div>
-          <div className="stack" style={{ gap: 4 }} data-testid="live-timing-chimes">
+          <div className="stack gap-4" data-testid="live-timing-chimes">
             <label className="switch">
               <input type="checkbox" checked={timingChimes} disabled readOnly />
               Timing chimes: {timingChimes ? "On" : "Off"}
             </label>
-            {timingChimes && (
-              <span className="faint" style={{ fontSize: "0.8125rem" }}>
-                {CHIME_WARNING_TEXT}
-              </span>
-            )}
+            {timingChimes && <span className="faint small">{CHIME_WARNING_TEXT}</span>}
           </div>
         </section>
       )}
@@ -501,37 +358,10 @@ export function LiveToastmastersPage() {
       {showSpeechPhase && (
         <section className="card stack" aria-label="Timer">
           <TimingLight signal={signal} elapsedSeconds={elapsedSeconds} cfg={cfg} />
-
-          <div>
-            <div className="track" aria-hidden="true">
-              <i className="seg-under" style={{ width: `${(parts[0] / cfg.end) * 100}%` }} />
-              <i className="seg-green" style={{ width: `${(parts[1] / cfg.end) * 100}%` }} />
-              <i className="seg-yellow" style={{ width: `${(parts[2] / cfg.end) * 100}%` }} />
-              <i className="seg-red" style={{ width: `${(parts[3] / cfg.end) * 100}%` }} />
-              <i className="seg-over" style={{ width: `${(parts[4] / cfg.end) * 100}%` }} />
-              <div className="head-marker" style={{ left: `calc(${markerLeft}% - 1px)` }} />
-            </div>
-            <div className="ticks" aria-hidden="true">
-              {marks.map(([sec, label]) => (
-                <span
-                  key={sec}
-                  className={label === "Over" ? "tick-over" : undefined}
-                  style={{ left: `${(sec / cfg.end) * 100}%` }}
-                >
-                  {formatMmSs(sec).replace(/^0/, "")}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {speechMetrics && metricsTiles}
-
+          <SpeechTrack cfg={cfg} elapsedSeconds={elapsedSeconds} />
+          {tiles}
           <div className="row">
-            <button
-              className="btn primary big"
-              type="button"
-              onClick={handleFinishSpeech}
-            >
+            <button className="btn primary big" type="button" onClick={handleFinishSpeech}>
               Finish speech
             </button>
             <button className="btn" type="button" onClick={handleTogglePause}>
@@ -545,7 +375,7 @@ export function LiveToastmastersPage() {
             >
               {ending ? "Ending…" : "End session"}
             </button>
-            <label className="switch" style={{ marginLeft: "auto" }}>
+            <label className="switch push-right">
               <input
                 type="checkbox"
                 checked={showCaptions}
@@ -554,11 +384,9 @@ export function LiveToastmastersPage() {
               Show live captions
             </label>
           </div>
-
           {showCaptions && (
             <div className="captions" aria-live="off">
-              {sessionState.partial?.text ||
-                "Listening for speech… captions appear here as live partials."}
+              {partial?.text || "Listening for speech… captions appear here as live partials."}
               <span className="caret" />
             </div>
           )}
@@ -569,16 +397,12 @@ export function LiveToastmastersPage() {
         <section className="card stack" aria-live="polite">
           <div className="row">
             <h2>Evaluating…</h2>
-            <span className="tag persona-badge" data-testid="live-persona">
-              <PersonaAvatar persona={persona} size={28} decorative />
-              <span>Evaluator: {personaLabel(persona)}</span>
-            </span>
+            <EvaluatorBadge persona={persona} />
             <span className="pill accent">
-              {Math.floor(elapsedSeconds / 60)}:{String(elapsedSeconds % 60).padStart(2, "0")}{" "}
-              recorded
+              {formatMmSs(elapsedSeconds).replace(/^0/, "")} recorded
             </span>
           </div>
-          {speechMetrics && metricsTiles}
+          {tiles}
           <p className="dim">Preparing your spoken Commend, Recommend, Commend evaluation.</p>
         </section>
       )}
@@ -587,21 +411,18 @@ export function LiveToastmastersPage() {
         <section className="card stack">
           <div className="row">
             <h2>Spoken evaluation</h2>
-            <span className="tag persona-badge" data-testid="live-persona">
-              <PersonaAvatar persona={persona} size={28} decorative speaking={isSpeaking} />
-              <span>Evaluator: {personaLabel(persona)}</span>
-            </span>
+            <EvaluatorBadge persona={persona} speaking={isSpeaking} />
             {isSpeaking && <span className="pill accent">Speaking</span>}
             {isSpeaking && (
-              <div className="wave" aria-hidden="true" style={{ marginLeft: "auto" }}>
-                {Array.from({ length: 14 }, (_, index) => (
-                  <i key={index} style={{ height: `${25 + ((index * 19) % 65)}%` }} />
+              <div className="wave push-right" aria-hidden="true">
+                {EVAL_WAVE_BARS.map((height, index) => (
+                  <i key={index} style={{ height: `${height}%` }} />
                 ))}
               </div>
             )}
           </div>
-          {speechMetrics && metricsTiles}
-          {evalTurns.length > 0 || isAgentPartial ? (
+          {tiles}
+          {hasEvaluation ? (
             <div className="crc">
               {evalTurns.map((turn, idx) => (
                 <div key={turn.id} className="crc-turn">
@@ -617,23 +438,13 @@ export function LiveToastmastersPage() {
                 <div className="crc-turn">
                   <PersonaAvatar persona={persona} size={32} speaking={isSpeaking} />
                   <p data-testid="live-partial">
-                    {agentReveal.settledText}
-                    {agentReveal.newestWord && (
-                      <span className="reveal-word">{agentReveal.newestWord}</span>
-                    )}
-                    {agentReveal.isRevealing && <span className="agent-caret" aria-hidden="true" />}
+                    <RevealText reveal={agentReveal} />
                   </p>
                 </div>
               )}
             </div>
-          ) : sessionState.lastInfo ? (
-            <p>{sessionState.lastInfo.message}</p>
-          ) : sessionState.lastError ? (
-            <p role="alert">{formatSessionError(sessionState.lastError)}</p>
-          ) : !clientRef.current ? (
-            <p className="dim">No active session. Start a session to record a speech.</p>
           ) : (
-            <p className="dim">Waiting for server response…</p>
+            <EvaluationPlaceholder session={sessionState} hasClient={Boolean(clientRef.current)} />
           )}
           <div className="row">
             {sessionState.lastError &&
@@ -643,7 +454,7 @@ export function LiveToastmastersPage() {
                   className="btn"
                   type="button"
                   disabled={ending}
-                  onClick={handleRetryEvaluation}
+                  onClick={requestEvaluation}
                 >
                   Try the evaluation again
                 </button>
@@ -667,4 +478,17 @@ export function LiveToastmastersPage() {
       )}
     </main>
   );
+}
+
+function EvaluationPlaceholder({
+  session,
+  hasClient,
+}: {
+  session: SessionSnapshot;
+  hasClient: boolean;
+}) {
+  if (session.lastInfo) return <p>{session.lastInfo.message}</p>;
+  if (session.lastError) return <p role="alert">{formatSessionError(session.lastError)}</p>;
+  if (!hasClient) return <p className="dim">No active session. Start a session to record a speech.</p>;
+  return <p className="dim">Waiting for server response…</p>;
 }
