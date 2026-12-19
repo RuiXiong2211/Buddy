@@ -60,6 +60,14 @@ localStorage.setItem("va.api", "mock");
 
 Remove it with `localStorage.removeItem("va.api")` to return to real server sessions.
 
+## Source layout
+
+- `src/pages/`: one page per route (Home, Live and Review for each mode, Review list), kept thin.
+- `src/hooks/`: page state and side effects (`useHomeData`, `useHomeTopic`, `useLiveSession`, `useReviewSession`, `useSessionJob`, `useToast`, ...).
+- `src/components/`: shared components, including `Select` (accessible dropdown used instead of native `<select>`); `components/{home,live,review}/` hold the pieces of each page.
+- `src/protocol/`: WebSocket session client and message types. `src/api/`: `HttpApi` and `MockApi`. `src/audio/`: capture, playback and chimes.
+- `tests/`: Vitest component and hook tests. `e2e/`: Playwright flows.
+
 ## Check scripts
 
 From the repo root:
