@@ -10,7 +10,7 @@ import pytest
 from starlette.testclient import TestClient
 from starlette.websockets import WebSocketDisconnect
 
-from tests.unit.test_ws import (
+from tests.integration.test_ws import (
     BASE_URL,
     WS_HEADERS,
     make_bundle,
@@ -35,8 +35,6 @@ from voice_agent.session.conversation import Conversation
 from voice_agent.session.rehydrate import history_start_for_cap, restored_elapsed_ms
 from voice_agent.session.turn_context import OPENING_USER_PROMPT as OPENING
 from voice_agent.storage import SessionStore
-
-pytestmark = pytest.mark.unit
 
 SGOOD = "20261210T080000Z-aaa111"
 ORIGIN = {"Origin": BASE_URL, "Cookie": "va_session=tok"}

@@ -1,8 +1,4 @@
-import pytest
-
 from voice_agent.session.splitter import ClauseSplitter
-
-pytestmark = pytest.mark.unit
 
 
 def split_all(chunks: list[str]) -> list[str]:

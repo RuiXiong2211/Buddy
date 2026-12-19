@@ -1,5 +1,4 @@
 import numpy as np
-import pytest
 
 from bench.echo_analyze import (
     FRAME_MS,
@@ -16,8 +15,6 @@ from bench.echo_analyze import (
     runs,
     speech_segments,
 )
-
-pytestmark = pytest.mark.unit
 
 RULE = {r.name: r for r in RULES}
 

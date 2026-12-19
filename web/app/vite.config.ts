@@ -14,5 +14,13 @@ export default defineConfig({
     setupFiles: ["./tests/setup.ts"],
     include: ["tests/**/*.test.{ts,tsx}"],
     globals: false,
+    coverage: {
+      provider: "v8",
+      include: ["src/**/*.{ts,tsx}"],
+      exclude: ["src/**/*.d.ts", "src/main.tsx"],
+      reporter: ["text-summary", "text"],
+      skipFull: true,
+      thresholds: { lines: 80, statements: 77, branches: 72, functions: 76 },
+    },
   },
 });

@@ -8,8 +8,6 @@ from starlette.websockets import WebSocketDisconnect
 from voice_agent.http import SESSION_COOKIE_NAME, create_app
 from voice_agent.http.app import STUB_INDEX_HTML
 
-pytestmark = pytest.mark.unit
-
 BASE_URL = "http://127.0.0.1:8765"
 
 

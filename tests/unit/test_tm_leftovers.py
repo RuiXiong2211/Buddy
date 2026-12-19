@@ -9,7 +9,6 @@ import urllib.request
 from pathlib import Path
 
 import numpy as np
-import pytest
 from starlette.testclient import TestClient
 from websockets.sync.client import connect
 
@@ -121,7 +120,6 @@ def _receive_eval_turn(
     return events, frames
 
 
-@pytest.mark.unit
 def test_pause_measurement_between_utterances_and_separate_lead_in_trailing() -> None:
     utterances = [
         Utterance(
@@ -154,7 +152,6 @@ def test_pause_measurement_between_utterances_and_separate_lead_in_trailing() ->
     assert metrics["words_per_minute"] == round(20 / (48.0 / 60.0), 1)
 
 
-@pytest.mark.unit
 def test_pause_measurement_within_utterance_reliable_vs_unreliable_word_timings() -> None:
     reliable = (
         WordTiming(w="one", s_ms=1000, e_ms=1300),
@@ -190,7 +187,6 @@ def test_pause_measurement_within_utterance_reliable_vs_unreliable_word_timings(
     assert metrics["pause_positions_ms"] == [1300]
 
 
-@pytest.mark.unit
 def test_pause_measurement_backward_compatible_with_old_records_without_end_ms() -> None:
     old_transcript = [
         {"speaker": "user", "text": "Older session entry without end_ms.", "at_ms": 1000},
@@ -204,7 +200,6 @@ def test_pause_measurement_backward_compatible_with_old_records_without_end_ms()
     assert metrics["trailing_s"] is None
 
 
-@pytest.mark.unit
 def test_conversation_restore_preserves_utterance_timings() -> None:
     async def noop(_ev: dict) -> None:
         return None
@@ -233,7 +228,6 @@ def test_conversation_restore_preserves_utterance_timings() -> None:
     assert len(utt.word_timings) == 2
 
 
-@pytest.mark.unit
 def test_preset_windows_and_timekeeper_thresholds_agree() -> None:
     modes = load_modes()
     tm_defaults = modes["toastmasters"].default_mode_config
@@ -300,7 +294,6 @@ def test_preset_windows_and_timekeeper_thresholds_agree() -> None:
     assert tk_resumed.poll() == [TimerSignal(signal="red", elapsed_ms=120_000)]
 
 
-@pytest.mark.unit
 def test_finish_speech_while_paused_resumes_and_delivers_evaluation(tmp_path: Path) -> None:
     store = SessionStore(tmp_path)
     with GpuWorker() as worker:
@@ -351,7 +344,6 @@ def test_finish_speech_while_paused_resumes_and_delivers_evaluation(tmp_path: Pa
         assert rec["transcript"][0]["end_ms"] >= rec["transcript"][0]["at_ms"]
 
 
-@pytest.mark.unit
 def test_eval_failure_allows_retry_and_keeps_delivered_false_until_retry_succeeds(
     tmp_path: Path,
 ) -> None:
@@ -414,7 +406,6 @@ def test_eval_failure_allows_retry_and_keeps_delivered_false_until_retry_succeed
         assert rec_final["speech_eval_delivered"] is True
 
 
-@pytest.mark.unit
 def test_disconnect_mid_eval_in_memory_reconnect_reruns_eval_once(tmp_path: Path) -> None:
     store = SessionStore(tmp_path)
     with GpuWorker() as worker:
@@ -478,7 +469,6 @@ def test_disconnect_mid_eval_in_memory_reconnect_reruns_eval_once(tmp_path: Path
         assert rec["speech_eval_delivered"] is True
 
 
-@pytest.mark.unit
 def test_end_session_mid_eval_commits_heard_prefix_and_produces_written_eval(
     tmp_path: Path,
 ) -> None:
@@ -561,7 +551,6 @@ def test_end_session_mid_eval_commits_heard_prefix_and_produces_written_eval(
             assert written["written_evaluation"]["status"] == "done"
 
 
-@pytest.mark.unit
 def test_very_long_speech_trims_middle_with_ephemeral_note() -> None:
     long_history = [
         {"role": "user", "content": f"Segment {i}: " + ("word " * 120)} for i in range(60)
@@ -638,7 +627,6 @@ def _send_pcm(ws, pcm: bytes, seq_start: int) -> int:
     return seq
 
 
-@pytest.mark.unit
 def test_fake_models_cross_process_toastmasters_long_pause_counted(tmp_path: Path) -> None:
     port = _pick_free_port()
     env = {**os.environ, "VOICE_AGENT_DATA_DIR": str(tmp_path)}

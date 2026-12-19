@@ -4,7 +4,6 @@ import json
 import time
 from typing import Any
 
-import pytest
 from starlette.testclient import TestClient
 
 from voice_agent.app_main import ModelBundle, create_server_app
@@ -22,8 +21,6 @@ from voice_agent.storage import (
     SessionStore,
     default_diagram_analysis,
 )
-
-pytestmark = pytest.mark.unit
 
 BASE_URL = "http://127.0.0.1:8765"
 ORIGIN_HEADERS = {"Origin": BASE_URL}

@@ -28,8 +28,6 @@ from voice_agent.session.echo_guard import EchoGuard
 from voice_agent.session.state import InvalidTransitionError, SessionState
 from voice_agent.session.timekeeper import Timekeeper
 
-pytestmark = pytest.mark.unit
-
 
 class FakeClock:
     def __init__(self, now: float = 0.0) -> None:

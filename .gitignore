@@ -18,3 +18,8 @@ bench/fixtures/podcast/
 bench/envs/
 node_modules/
 web/app/dist/
+web/app/test-results/
+web/app/playwright-report/
+web/app/coverage/
+.coverage
+.coverage.*

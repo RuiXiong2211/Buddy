@@ -97,7 +97,6 @@ def _make_scoring_llm(worker: GpuWorker, events: list[str]) -> FakeLLM:
     return FakeLLM(worker, chat_answer=_answer)
 
 
-@pytest.mark.unit
 async def test_pipeline_order_diagram_then_rebuild_then_scorecard_with_readiness(
     tmp_path: Path,
 ) -> None:
@@ -173,7 +172,6 @@ async def test_pipeline_order_diagram_then_rebuild_then_scorecard_with_readiness
         await coord.shutdown()
 
 
-@pytest.mark.unit
 async def test_pipeline_skip_delete_recovery_and_failure_restores_readiness(
     tmp_path: Path,
 ) -> None:
@@ -243,7 +241,6 @@ async def test_pipeline_skip_delete_recovery_and_failure_restores_readiness(
         await coord.shutdown()
 
 
-@pytest.mark.unit
 def test_retry_endpoints_auth_status_codes_and_toastmasters_written_eval(tmp_path: Path) -> None:
     store = SessionStore(tmp_path / "data")
     live_id: list[str | None] = [None]

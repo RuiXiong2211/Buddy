@@ -6,8 +6,6 @@ from voice_agent.session.state import (
     SessionStateMachine,
 )
 
-pytestmark = pytest.mark.unit
-
 
 def test_valid_lifecycle_transitions():
     sm = SessionStateMachine()

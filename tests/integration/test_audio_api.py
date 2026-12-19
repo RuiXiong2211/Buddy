@@ -12,8 +12,6 @@ from voice_agent.audio.session_audio import SessionAudioWriter
 from voice_agent.http.app import create_app
 from voice_agent.storage import SCHEMA_VERSION, SessionStore
 
-pytestmark = pytest.mark.unit
-
 BASE_URL = "http://127.0.0.1:8765"
 SID = "20261210T100000Z-abc123"
 OTHER = "20261210T110000Z-zzz999"

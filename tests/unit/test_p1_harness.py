@@ -3,7 +3,6 @@ import wave
 from pathlib import Path
 
 import numpy as np
-import pytest
 
 from bench.p1_harness import (
     FRAME_BYTES,
@@ -12,8 +11,6 @@ from bench.p1_harness import (
     run_in_process_fakes,
 )
 from voice_agent.session.playback import WatchdogConfig
-
-pytestmark = pytest.mark.unit
 
 
 def write_test_wav(path: Path, *, sample_rate: int = 16000, duration_s: float = 0.32) -> Path:

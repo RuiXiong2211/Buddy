@@ -20,8 +20,6 @@ from voice_agent.models.kokoro_tts import KokoroTTS
 from voice_agent.protocol.codec import MSG_AUDIO_UP, AudioFrame, decode_frame, encode_frame
 from voice_agent.storage.sessions import SessionStore
 
-pytestmark = pytest.mark.unit
-
 ORIGIN = "http://127.0.0.1:8765"
 HOST = "127.0.0.1:8765"
 TOKEN = "test-persona-token"

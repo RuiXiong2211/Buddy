@@ -15,8 +15,6 @@ import pytest
 from bench.p1_harness import HarnessConfig, run_live_ws
 from voice_agent.storage import DATA_DIR_ENV
 
-pytestmark = pytest.mark.unit
-
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 

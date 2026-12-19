@@ -1,8 +1,4 @@
-import pytest
-
 from bench.filler_run import chunk_bounds, latency_stats, parse_args, preflight, read_clip
-
-pytestmark = pytest.mark.unit
 
 
 def test_chunk_bounds_cover_all_samples_with_short_tail():

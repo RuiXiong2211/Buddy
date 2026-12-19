@@ -27,8 +27,6 @@ from voice_agent.models.devfakes import (
     EnergyVAD,
 )
 
-pytestmark = pytest.mark.unit
-
 
 def _sine_window_16k(freq_hz: float = 440.0, amplitude: float = 6000.0) -> bytes:
     t = np.arange(VAD_WINDOW_SAMPLES, dtype=np.float64) / 16000.0

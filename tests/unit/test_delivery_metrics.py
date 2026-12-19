@@ -1,5 +1,3 @@
-import pytest
-
 from voice_agent.metrics.delivery import (
     classify_window,
     compute_delivery_metrics,
@@ -12,7 +10,6 @@ from voice_agent.models.protocols import WordTiming
 from voice_agent.session.conversation import Utterance
 
 
-@pytest.mark.unit
 def test_resolve_target_window_uses_explicit_preset_or_default() -> None:
     assert resolve_target_window({"target_min_s": 90, "target_max_s": 180}) == {
         "min_s": 90,
@@ -27,7 +24,6 @@ def test_resolve_target_window_uses_explicit_preset_or_default() -> None:
     assert resolve_target_window(None, None) == {"min_s": 300, "max_s": 420}
 
 
-@pytest.mark.unit
 def test_classify_window_under_within_over() -> None:
     window = {"min_s": 60, "max_s": 120}
     assert classify_window(59.9, window) == "under"
@@ -36,7 +32,6 @@ def test_classify_window_under_within_over() -> None:
     assert classify_window(120.1, window) == "over"
 
 
-@pytest.mark.unit
 def test_count_words_and_fillers_ignore_like_so_and_substrings() -> None:
     text = (
         "Um, I like umbrellas, so basically you know we kind of sort of literally "
@@ -62,7 +57,6 @@ def test_count_words_and_fillers_ignore_like_so_and_substrings() -> None:
     assert "so" not in counts
 
 
-@pytest.mark.unit
 def test_count_long_pauses_measures_only_when_timings_present() -> None:
     assert count_long_pauses(None) == (None, False)
     assert count_long_pauses([]) == (None, False)
@@ -75,7 +69,6 @@ def test_count_long_pauses_measures_only_when_timings_present() -> None:
     assert count_long_pauses(timings) == (2, True)
 
 
-@pytest.mark.unit
 def test_compute_delivery_metrics_filters_user_utterances_and_computes_rates() -> None:
     utterances = [
         Utterance(turn_id=0, speaker="user", status="final", text="Uh good evening everyone."),
@@ -104,7 +97,6 @@ def test_compute_delivery_metrics_filters_user_utterances_and_computes_rates() -
     assert metrics["pauses_measured"] is False
 
 
-@pytest.mark.unit
 def test_compute_delivery_metrics_zero_speech_and_zero_duration() -> None:
     metrics = compute_delivery_metrics([], 0, mode_config={"preset": "tm_standard"})
     assert metrics["duration_s"] == 0.0

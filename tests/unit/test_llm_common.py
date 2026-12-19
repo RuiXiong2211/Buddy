@@ -2,8 +2,6 @@ import pytest
 
 from bench import llm_common as lc
 
-pytestmark = pytest.mark.unit
-
 VM_STAT = """Mach Virtual Memory Statistics: (page size of 16384 bytes)
 Pages free:                                  1689396.
 "Translation faults":                   157937390610.

@@ -52,7 +52,6 @@ def _make_session(
     }
 
 
-@pytest.mark.unit
 def test_prompt_includes_system_transcript_notes_and_excludes_prior_thinking() -> None:
     session = _make_session(
         notes="API: POST /check\nNFR: 100k RPS, p99 < 10ms",
@@ -109,7 +108,6 @@ def test_prompt_includes_system_transcript_notes_and_excludes_prior_thinking() -
     assert all("SECRET_INTERNAL_THINKING_NEVER_SEND" not in m["content"] for m in result.messages)
 
 
-@pytest.mark.unit
 @pytest.mark.parametrize(
     ("analysis", "expected_phrase"),
     [
@@ -135,7 +133,6 @@ def test_prompt_diagram_analysis_states_and_empty_notes(
     assert expected_phrase in ctx
 
 
-@pytest.mark.unit
 def test_prompt_trims_oldest_thread_first_then_middle_transcript_turns() -> None:
     transcript = [
         {

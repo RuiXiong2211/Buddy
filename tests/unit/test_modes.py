@@ -5,8 +5,6 @@ import pytest
 
 from voice_agent.config import DEFAULT_MODES_PATH, load_modes
 
-pytestmark = pytest.mark.unit
-
 
 def test_shipped_modes_yaml_loads_system_design_and_toastmasters():
     modes = load_modes(DEFAULT_MODES_PATH)

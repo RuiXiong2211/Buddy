@@ -1,11 +1,7 @@
 import json
 
-import pytest
-
 from bench.stt3_measure import main as stt3_main
 from bench.stt3_measure import run_measurement
-
-pytestmark = pytest.mark.unit
 
 
 async def test_stt3_measure_fake_dry_run_produces_all_sections(tmp_path):

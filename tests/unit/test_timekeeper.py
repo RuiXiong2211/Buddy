@@ -1,8 +1,4 @@
-import pytest
-
 from voice_agent.session.timekeeper import Timekeeper, TimerSignal
-
-pytestmark = pytest.mark.unit
 
 
 class FakeClock:

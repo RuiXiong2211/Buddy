@@ -25,8 +25,6 @@ from voice_agent.session.controller import (
 from voice_agent.session.state import SessionState
 from voice_agent.session.timekeeper import Timekeeper
 
-pytestmark = pytest.mark.unit
-
 
 class FakeClock:
     def __init__(self, now: float = 0.0) -> None:

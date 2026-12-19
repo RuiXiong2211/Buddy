@@ -97,7 +97,6 @@ def _sample_scorecard_dict() -> dict:
     }
 
 
-@pytest.mark.unit
 def test_extract_json_handles_fenced_and_prose() -> None:
     fenced = 'Here is your score:\n```json\n{"a": 1}\n```\nDone.'
     assert extract_json_object(fenced) == {"a": 1}
@@ -107,7 +106,6 @@ def test_extract_json_handles_fenced_and_prose() -> None:
         extract_json_object("no json here")
 
 
-@pytest.mark.unit
 def test_parse_scorecard_verifies_quotes_drops_hallucinated_and_computes_mean() -> None:
     transcript = [
         {
@@ -130,7 +128,6 @@ def test_parse_scorecard_verifies_quotes_drops_hallucinated_and_computes_mean() 
     assert len(parsed["drills"]) == 3
 
 
-@pytest.mark.unit
 def test_parse_scorecard_rejects_bad_axes_scores_and_drills() -> None:
     transcript = [{"speaker": "user", "text": "stateless API servers Redis cache PostgreSQL"}]
 
@@ -155,7 +152,6 @@ def test_parse_scorecard_rejects_bad_axes_scores_and_drills() -> None:
         parse_and_validate_scorecard(json.dumps(bad_drills), transcript=transcript)
 
 
-@pytest.mark.unit
 def test_prompts_include_transcript_notes_diagram_and_metrics() -> None:
     sd_session = {
         "mode": "system_design",
@@ -188,7 +184,6 @@ def test_prompts_include_transcript_notes_diagram_and_metrics() -> None:
     assert "Great opening and steady pace." in tm_msgs[1]["content"]
 
 
-@pytest.mark.unit
 def test_parse_written_eval_verifies_quotes_and_strips_unverified() -> None:
     transcript = [{"speaker": "user", "text": "Night buses keep cities moving every single night."}]
     payload = {
@@ -204,7 +199,6 @@ def test_parse_written_eval_verifies_quotes_and_strips_unverified() -> None:
     assert "invented phrase not spoken" in parsed["recommend"]
 
 
-@pytest.mark.unit
 async def test_scorecard_and_written_eval_one_repair_retry_then_fail() -> None:
     long_text = " ".join(["stateless API servers Redis cache PostgreSQL shard by tenant id"] * 6)
     session = {
@@ -253,7 +247,6 @@ async def test_scorecard_and_written_eval_one_repair_retry_then_fail() -> None:
         assert len(llm_tm.chat_calls) == 2
 
 
-@pytest.mark.unit
 def test_scorecard_evidence_turn_is_resolved_to_matching_transcript_line() -> None:
     transcript = [
         {"speaker": "agent", "text": "Please design a link shortener."},

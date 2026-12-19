@@ -2,8 +2,6 @@ import pytest
 
 from voice_agent.models.filler import CANONICAL_FILLED_PAUSE, normalize_filled_pauses
 
-pytestmark = pytest.mark.unit
-
 
 @pytest.mark.parametrize("variant", ["ah", "ahh", "ahhh", "uh", "uhh", "uhhh", "er", "err", "errr"])
 def test_maps_standalone_ah_uh_er_and_elongated_variants_to_canonical_uh(variant):

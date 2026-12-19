@@ -21,8 +21,6 @@ from voice_agent.storage import (
     resolve_data_dir,
 )
 
-pytestmark = pytest.mark.unit
-
 
 def _make_record(
     session_id: str,

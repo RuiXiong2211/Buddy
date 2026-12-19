@@ -1,11 +1,8 @@
-import pytest
 from fastapi import Request
 from starlette.testclient import TestClient
 
 from voice_agent.http import create_app
 from voice_agent.http.middleware import MAX_REQUEST_BODY_BYTES
-
-pytestmark = pytest.mark.unit
 
 BASE_URL = "http://127.0.0.1:8765"
 HEADERS = {"Origin": BASE_URL, "Cookie": "va_session=test-token"}

@@ -7,4 +7,4 @@ uv run ruff format --check .
 uv run ruff check .
 uv run pyright
 node --test web/tests/
-uv run pytest -m "not hardware"
+uv run pytest -m "not hardware" --cov --cov-report=term

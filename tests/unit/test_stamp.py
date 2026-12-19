@@ -1,10 +1,6 @@
 import json
 
-import pytest
-
 from voice_agent.ops import stamp as stamp_module
-
-pytestmark = pytest.mark.unit
 
 
 def test_stamp_has_required_fields(monkeypatch):

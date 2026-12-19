@@ -3,15 +3,11 @@ import logging
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
-import pytest
-
 from voice_agent.config import load_modes
 from voice_agent.gpu_worker import GpuWorker
 from voice_agent.models.fakes import FakeFinalSTT, FakeLLM, FakeStreamingSTT, FakeTTS, FakeVAD
 from voice_agent.session.controller import OPENING_USER_PROMPT, TurnController
 from voice_agent.storage import SessionRecorder, SessionStore
-
-pytestmark = pytest.mark.unit
 
 
 class FakeClock:

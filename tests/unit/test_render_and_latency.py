@@ -17,8 +17,6 @@ from voice_agent.session.controller import WRAP_UP_INSTRUCTION, TurnController
 from voice_agent.session.latency import TurnLatencyLogger
 from voice_agent.session.timekeeper import Timekeeper
 
-pytestmark = pytest.mark.unit
-
 
 class FakeClock:
     def __init__(self, start: float = 100.0) -> None:

@@ -2,9 +2,7 @@ import asyncio
 import logging
 from typing import Any
 
-import pytest
-
-from tests.unit.test_resume import (
+from tests.integration.test_resume import (
     SGOOD,
     chat_bundle,
     hello_resume,
@@ -14,7 +12,7 @@ from tests.unit.test_resume import (
     receive_json_until,
     wait_released,
 )
-from tests.unit.test_ws import receive_until_state
+from tests.integration.test_ws import receive_until_state
 from voice_agent.chat.prompt import build_chat_prompt
 from voice_agent.config import load_modes
 from voice_agent.gpu_worker import GpuWorker
@@ -30,8 +28,6 @@ from voice_agent.session.summary import (
     summarize_turns,
 )
 from voice_agent.storage import SessionStore
-
-pytestmark = pytest.mark.unit
 
 
 def _long_turns(count: int = 20) -> list[dict[str, Any]]:

@@ -17,7 +17,6 @@ def _png_bytes() -> bytes:
     return buf.getvalue()
 
 
-@pytest.mark.unit
 def test_resolve_stop_ids_handles_list_set_int_and_none() -> None:
     assert resolve_stop_ids(SimpleNamespace(eos_token_ids=[1, 2], eos_token_id=3)) == (
         set(QWEN_STOP_IDS) | {1, 2, 3}
@@ -33,14 +32,12 @@ def test_resolve_stop_ids_handles_list_set_int_and_none() -> None:
     )
 
 
-@pytest.mark.unit
 def test_resolve_stop_ids_survives_int_qwen_stop_ids(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(qwen_cache, "QWEN_STOP_IDS", 248046)
     tok = SimpleNamespace(eos_token_ids=None, eos_token_id=151645)
     assert resolve_stop_ids(tok) == frozenset({248046, 151645})
 
 
-@pytest.mark.unit
 def test_vlm_analyse_sync_resolves_processor_tokenizer_stop_ids() -> None:
     class FakeProcessorTokenizer:
         eos_token_id = 151645

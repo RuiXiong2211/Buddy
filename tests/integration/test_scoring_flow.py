@@ -9,7 +9,6 @@ import urllib.request
 from pathlib import Path
 
 import numpy as np
-import pytest
 from websockets.sync.client import connect
 
 from voice_agent.protocol.codec import (
@@ -122,7 +121,6 @@ def _drain_agent_turn(ws, *, ctrl_seq: int) -> tuple[list[dict], int]:
     return events, audio_count
 
 
-@pytest.mark.unit
 def test_cross_process_fake_models_scorecard_and_toastmasters_eval(tmp_path: Path) -> None:
     port = _pick_free_port()
     data_dir = tmp_path / "data"

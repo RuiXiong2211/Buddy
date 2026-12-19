@@ -1,5 +1,3 @@
-import pytest
-
 from voice_agent.chat.prompt import build_chat_prompt
 from voice_agent.metrics.format import (
     METRICS_PLAIN_LANGUAGE_RULE,
@@ -49,7 +47,6 @@ def _assert_no_raw_metric_keys(text: str) -> None:
         assert key not in text, f"raw metric key leaked: {key}"
 
 
-@pytest.mark.unit
 def test_format_delivery_metrics_plain_labels_and_units() -> None:
     text = format_delivery_metrics_for_prompt(_sample_metrics())
     assert "Speaking time: 1:22 (within target 1:00 to 2:00)" in text
@@ -68,7 +65,6 @@ def test_format_delivery_metrics_plain_labels_and_units() -> None:
     _assert_no_raw_metric_keys(text)
 
 
-@pytest.mark.unit
 def test_format_delivery_metrics_handles_empty_and_unmeasured_pauses() -> None:
     assert format_delivery_metrics_for_prompt(None) == "No delivery metrics recorded."
     assert format_delivery_metrics_for_prompt({}) == "No delivery metrics recorded."
@@ -90,7 +86,6 @@ def test_format_delivery_metrics_handles_empty_and_unmeasured_pauses() -> None:
     _assert_no_raw_metric_keys(text)
 
 
-@pytest.mark.unit
 def test_is_large_lead_in_thresholds() -> None:
     assert is_large_lead_in({"lead_in_s": 10.1, "duration_s": 200.0}) is True
     assert is_large_lead_in({"lead_in_s": 10.0, "duration_s": 200.0}) is False
@@ -99,7 +94,6 @@ def test_is_large_lead_in_thresholds() -> None:
     assert is_large_lead_in({"lead_in_s": None, "duration_s": 60.0}) is False
 
 
-@pytest.mark.unit
 def test_written_eval_prompt_has_no_raw_metric_keys_or_json_metrics() -> None:
     session = {
         "mode": "toastmasters",
@@ -122,7 +116,6 @@ def test_written_eval_prompt_has_no_raw_metric_keys_or_json_metrics() -> None:
     _assert_no_raw_metric_keys(user_msg)
 
 
-@pytest.mark.unit
 def test_spoken_eval_instruction_has_no_raw_metric_keys_and_includes_pacing_note() -> None:
     large = build_spoken_evaluation_instruction(_sample_metrics(lead_in_s=28.1, duration_s=82.3))
     assert "{" not in large and "}" not in large
@@ -141,7 +134,6 @@ def test_spoken_eval_instruction_has_no_raw_metric_keys_and_includes_pacing_note
     _assert_no_raw_metric_keys(small)
 
 
-@pytest.mark.unit
 def test_chat_prompt_formats_metrics_without_raw_keys() -> None:
     session = {
         "mode": "toastmasters",
@@ -161,7 +153,6 @@ def test_chat_prompt_formats_metrics_without_raw_keys() -> None:
     _assert_no_raw_metric_keys(ctx_msg)
 
 
-@pytest.mark.unit
 def test_evaluation_prompts_enforce_positive_counts_and_number_formatting() -> None:
     session = {
         "mode": "toastmasters",

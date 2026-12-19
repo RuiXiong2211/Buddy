@@ -22,8 +22,6 @@ from voice_agent.gpu_worker import (
 )
 from voice_agent.models.qwen_asr import QwenFinalSTT, asr_stall_limit_s
 
-pytestmark = pytest.mark.unit
-
 
 class Clock:
     def __init__(self) -> None:

@@ -19,8 +19,6 @@ from voice_agent.ops.backup import (
     restore_session,
 )
 
-pytestmark = pytest.mark.unit
-
 SID_A = "20261210T100000Z-aaaaaa"
 SID_B = "20261210T110000Z-bbbbbb"
 HAS_ZSTD = shutil.which("zstd") is not None

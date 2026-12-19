@@ -2,8 +2,6 @@ import asyncio
 from collections.abc import Iterator, Sequence
 from typing import Any
 
-import pytest
-
 from voice_agent.gpu_worker import GpuWorker
 from voice_agent.models.devfakes import DevFakeLLM
 from voice_agent.models.fakes import FakeLLM
@@ -71,7 +69,6 @@ class _FakeModel:
             cache[0].tokens.extend(int(x) for x in row)
 
 
-@pytest.mark.unit
 def test_qwen_chat_stream_uses_separate_cache_and_preserves_live_kv() -> None:
     vocab = {
         101: "plan ",
@@ -147,7 +144,6 @@ def test_qwen_chat_stream_uses_separate_cache_and_preserves_live_kv() -> None:
     asyncio.run(scenario())
 
 
-@pytest.mark.unit
 def test_qwen_chat_stream_enforces_thinking_cap_and_continues_to_answer() -> None:
     vocab = {
         101: "t1 ",
@@ -209,7 +205,6 @@ def test_qwen_chat_stream_enforces_thinking_cap_and_continues_to_answer() -> Non
     asyncio.run(scenario())
 
 
-@pytest.mark.unit
 def test_qwen_chat_stream_thinking_off_and_cancel_mid_thinking_and_mid_answer() -> None:
     vocab = {
         101: "think1 ",
@@ -314,7 +309,6 @@ def test_qwen_chat_stream_thinking_off_and_cancel_mid_thinking_and_mid_answer() 
     asyncio.run(scenario())
 
 
-@pytest.mark.unit
 def test_fake_and_devfake_chat_stream_preserve_kv_and_quote_prompt() -> None:
     async def scenario() -> None:
         with GpuWorker() as worker:

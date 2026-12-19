@@ -3,10 +3,14 @@ import time
 import wave
 from types import SimpleNamespace
 
-import pytest
 from starlette.testclient import TestClient
 
-from tests.unit.test_ws import WS_HEADERS, make_bundle, receive_and_ack_turn, receive_until_state
+from tests.integration.test_ws import (
+    WS_HEADERS,
+    make_bundle,
+    receive_and_ack_turn,
+    receive_until_state,
+)
 from voice_agent.audio import session_audio
 from voice_agent.audio.layout import read_index
 from voice_agent.config import load_modes
@@ -15,8 +19,6 @@ from voice_agent.http.app import create_app
 from voice_agent.http.ws import WebSocketSessionManager
 from voice_agent.protocol.codec import MSG_AUDIO_UP, AudioFrame, encode_frame
 from voice_agent.storage import SessionStore
-
-pytestmark = pytest.mark.unit
 
 BASE_URL = "http://127.0.0.1:8765"
 

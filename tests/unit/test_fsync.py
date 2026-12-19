@@ -1,10 +1,6 @@
 import os
 
-import pytest
-
 from voice_agent.audio.fsync import full_fsync
-
-pytestmark = pytest.mark.unit
 
 
 def test_full_fsync_on_regular_file(tmp_path):

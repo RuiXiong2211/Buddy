@@ -12,8 +12,6 @@ from voice_agent.ops.launchd import (
     render_plist,
 )
 
-pytestmark = pytest.mark.unit
-
 REPO = Path(__file__).resolve().parents[2]
 
 

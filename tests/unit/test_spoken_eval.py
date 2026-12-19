@@ -2,7 +2,6 @@ import asyncio
 import json
 from pathlib import Path
 
-import pytest
 from starlette.testclient import TestClient
 
 from voice_agent.app_main import ModelBundle
@@ -73,7 +72,6 @@ def _receive_eval_turn(ws, *, ack: bool = True) -> tuple[list[dict], list[AudioF
     return events, frames
 
 
-@pytest.mark.unit
 def test_spoken_eval_full_flow_persona_voice_idempotent_and_ephemeral_absent(
     tmp_path: Path,
 ) -> None:
@@ -166,7 +164,6 @@ def test_spoken_eval_full_flow_persona_voice_idempotent_and_ephemeral_absent(
             assert "Delivery metrics:" not in entry["text"]
 
 
-@pytest.mark.unit
 async def test_spoken_eval_cancel_mid_delivery_commits_heard_prefix_without_delivered_flag() -> (
     None
 ):

@@ -40,8 +40,6 @@ from voice_agent.protocol.codec import (
 from voice_agent.session import controller as controller_mod
 from voice_agent.session.state import SessionState
 
-pytestmark = pytest.mark.unit
-
 BASE_URL = "http://127.0.0.1:8765"
 WS_HEADERS = {
     "Host": "127.0.0.1:8765",

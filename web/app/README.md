@@ -67,4 +67,7 @@ From the repo root:
 ```bash
 scripts/check_web.sh
 scripts/check.sh
+scripts/check_e2e.sh
 ```
+
+`check_e2e.sh` builds the app, starts a fake-models server on port 8872 (override with `E2E_PORT`) with a throwaway data folder, and drives it in Chromium with the fake microphone fed from `bench/fixtures/fillers-synthetic.wav`. It checks every page's buttons, runs axe in light and dark mode, and flags controls under 24 px. Pass Playwright options through, for example `scripts/check_e2e.sh e2e/1-home.e2e.ts`.

@@ -16,8 +16,6 @@ from voice_agent.ops.sampler import (
 )
 from voice_agent.ops.soak_analysis import evaluate, percentile, unexpected_errors, window_growth
 
-pytestmark = pytest.mark.unit
-
 
 def series(values, *, key="rss_mb", step=10.0, start=1000.0):
     return [{"t": start + i * step, key: v} for i, v in enumerate(values)]

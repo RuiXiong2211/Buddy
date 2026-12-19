@@ -1,12 +1,8 @@
 import os
 import stat
 
-import pytest
-
 from voice_agent.app_main import build_fake_models, create_server_app
 from voice_agent.storage import PNG_SIGNATURE, SessionStore, generate_session_id
-
-pytestmark = pytest.mark.unit
 
 
 def mode_of(path) -> int:

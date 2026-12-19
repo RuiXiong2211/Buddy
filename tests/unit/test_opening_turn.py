@@ -1,8 +1,6 @@
 import asyncio
 from collections.abc import Mapping, Sequence
 
-import pytest
-
 from voice_agent.config import load_modes
 from voice_agent.gpu_worker import GpuWorker
 from voice_agent.models.fakes import (
@@ -22,8 +20,6 @@ from voice_agent.session.controller import (
 from voice_agent.session.playback import WatchdogConfig
 from voice_agent.session.state import SessionState
 from voice_agent.session.timekeeper import Timekeeper
-
-pytestmark = pytest.mark.unit
 
 
 class FakeClock:

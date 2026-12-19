@@ -7,8 +7,6 @@ import pytest
 
 from bench.echo_server import EchoServer, host_allowed, origin_allowed, parse_meta, wav_problem
 
-pytestmark = pytest.mark.unit
-
 META = {"sample_rate": 48000, "playback_offset_ms": 512.5, "playback_duration_ms": 1000}
 
 

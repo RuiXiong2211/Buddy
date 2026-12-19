@@ -12,8 +12,6 @@ from voice_agent.models.fakes import (
     FakeVAD,
 )
 
-pytestmark = pytest.mark.unit
-
 
 def test_fake_vad_returns_scripted_probabilities():
     vad = FakeVAD([0.1, 0.8], default_prob=0.2)

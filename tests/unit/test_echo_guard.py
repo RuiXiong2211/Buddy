@@ -1,8 +1,4 @@
-import pytest
-
 from voice_agent.session.echo_guard import EchoGuard
-
-pytestmark = pytest.mark.unit
 
 
 def test_speaking_open_speaker_requires_200ms_sustained_at_0_5():

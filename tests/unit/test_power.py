@@ -7,8 +7,6 @@ from voice_agent.ops.power import (
     power_source_line,
 )
 
-pytestmark = pytest.mark.unit
-
 CUSTOM = """Battery Power:
  sleep                1
  powermode            0

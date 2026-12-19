@@ -14,8 +14,6 @@ from voice_agent.audio.layout import OPUS_NAME, OPUS_TMP_NAME, read_index, wav_f
 from voice_agent.audio.session_audio import SessionAudioWriter
 from voice_agent.storage import SCHEMA_VERSION, SessionStore
 
-pytestmark = pytest.mark.unit
-
 SID = "20261210T100000Z-abc123"
 
 

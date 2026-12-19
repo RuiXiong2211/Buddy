@@ -1,7 +1,6 @@
 import wave
 
 import numpy as np
-import pytest
 
 from bench.echo_make_monologue import (
     TEXT_PATH,
@@ -11,8 +10,6 @@ from bench.echo_make_monologue import (
     split_paragraphs,
     write_wav,
 )
-
-pytestmark = pytest.mark.unit
 
 
 def test_split_paragraphs_collapses_whitespace_and_skips_blanks():

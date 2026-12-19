@@ -6,8 +6,6 @@ import pytest
 
 from voice_agent.gpu_worker import GpuWorker
 
-pytestmark = pytest.mark.unit
-
 
 async def test_gpu_worker_serializes_concurrent_calls_on_one_thread():
     with GpuWorker() as worker:

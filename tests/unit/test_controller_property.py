@@ -2,8 +2,6 @@ import asyncio
 import random
 from typing import Any
 
-import pytest
-
 from voice_agent.config import load_modes
 from voice_agent.gpu_worker import GpuWorker
 from voice_agent.models.fakes import (
@@ -16,8 +14,6 @@ from voice_agent.models.fakes import (
 from voice_agent.protocol.codec import AudioFrame
 from voice_agent.session.controller import TurnController, WatchdogConfig, render_history
 from voice_agent.session.state import ACTIVE_STATES, SessionState
-
-pytestmark = pytest.mark.unit
 
 VALID_STATES = frozenset(SessionState)
 PCM_20MS = b"\x00" * 640

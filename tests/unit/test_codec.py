@@ -13,8 +13,6 @@ from voice_agent.protocol.codec import (
     encode_frame,
 )
 
-pytestmark = pytest.mark.unit
-
 VECTORS_PATH = Path(__file__).resolve().parents[1] / "fixtures" / "codec_vectors.json"
 VECTORS = json.loads(VECTORS_PATH.read_text())
 

@@ -4,8 +4,6 @@ import pytest
 from bench import meralion_bench as mb
 from bench.meralion_worker import strip_speaker_tag
 
-pytestmark = pytest.mark.unit
-
 
 def test_normalize_words_strips_punctuation_and_case():
     text = "Hello, World! It's twenty-one (uh) 1,000 dollars."

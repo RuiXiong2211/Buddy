@@ -21,6 +21,7 @@ dev = [
     "pytest-asyncio",
     "ruff",
     "pyright",
+    "pytest-cov",
 ]
 bench = [
     "mlx",
@@ -68,8 +69,16 @@ asyncio_default_fixture_loop_scope = "function"
 addopts = "--strict-markers"
 testpaths = ["tests"]
 markers = [
-    "unit: pure logic, no I/O",
-    "db: needs the local Postgres",
-    "fault: fault injection and crash tests",
+    "unit: pure logic, fakes only, no server",
+    "integration: drives the real FastAPI app, WebSocket or a second process with fake models",
     "hardware: needs models, Metal or audio hardware",
 ]
+
+[tool.coverage.run]
+source = ["voice_agent"]
+branch = true
+
+[tool.coverage.report]
+skip_covered = true
+show_missing = false
+fail_under = 84

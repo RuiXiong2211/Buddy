@@ -1,7 +1,5 @@
 import json
 
-import pytest
-
 from bench.filler_score import (
     SCRIPT_PATH,
     Word,
@@ -15,8 +13,6 @@ from bench.filler_score import (
     timing_violations,
     whisper_words,
 )
-
-pytestmark = pytest.mark.unit
 
 REF_TEXT = """```script
 So, let me start. {um} We build a shortener. {uh} Keys are short, {you know} and cached {um}

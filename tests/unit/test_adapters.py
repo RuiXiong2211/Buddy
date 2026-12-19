@@ -29,8 +29,6 @@ from voice_agent.protocol.codec import AudioFrame
 from voice_agent.session import controller as controller_mod
 from voice_agent.session.controller import TurnController
 
-pytestmark = pytest.mark.unit
-
 
 def test_silero_vad_validates_window_size_and_updates_state():
     seen_inputs: list[dict[str, Any]] = []

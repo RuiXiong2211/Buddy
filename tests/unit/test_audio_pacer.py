@@ -9,7 +9,6 @@ from voice_agent.session.controller import TurnController, WatchdogConfig
 from voice_agent.session.pacer import AudioPacer, should_pace_tts
 
 
-@pytest.mark.unit
 async def test_audio_pacer_first_chunk_immediate_and_later_chunks_paced() -> None:
     now = [10.0]
     sleeps: list[float] = []
@@ -42,7 +41,6 @@ async def test_audio_pacer_first_chunk_immediate_and_later_chunks_paced() -> Non
     assert now[0] == pytest.approx(13.5)
 
 
-@pytest.mark.unit
 async def test_audio_pacer_cancel_stops_wait_immediately() -> None:
     now = [0.0]
     pacer = AudioPacer(
@@ -63,7 +61,6 @@ async def test_audio_pacer_cancel_stops_wait_immediately() -> None:
     assert result is False
 
 
-@pytest.mark.unit
 async def test_audio_pacer_disabled_flag_never_waits() -> None:
     now = [0.0]
     sleeps: list[float] = []
@@ -78,7 +75,6 @@ async def test_audio_pacer_disabled_flag_never_waits() -> None:
     assert sleeps == []
 
 
-@pytest.mark.unit
 async def test_audio_pacer_note_ack_reduces_buffer_wait() -> None:
     now = [0.0]
     pacer = AudioPacer(
@@ -96,7 +92,6 @@ async def test_audio_pacer_note_ack_reduces_buffer_wait() -> None:
     assert pacer.compute_delay_s(4000) == pytest.approx(0.0)
 
 
-@pytest.mark.unit
 def test_should_pace_tts_defaults_and_override() -> None:
     class KokoroTTS:
         pass
@@ -111,7 +106,6 @@ def test_should_pace_tts_defaults_and_override() -> None:
         assert should_pace_tts(real_tts, False) is False
 
 
-@pytest.mark.unit
 async def test_turn_controller_pacing_enabled_paces_and_cancels_cleanly() -> None:
     modes = load_modes()
     with GpuWorker() as worker:

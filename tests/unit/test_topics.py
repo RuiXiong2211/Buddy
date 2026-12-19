@@ -27,8 +27,6 @@ from voice_agent.topics import (
     normalize_topic,
 )
 
-pytestmark = pytest.mark.unit
-
 FIXTURES_PATH = Path(__file__).resolve().parents[1] / "fixtures" / "topic_cases.json"
 ORIGIN = "http://127.0.0.1:8765"
 TOKEN = "test-topic-token"

@@ -1,8 +1,4 @@
-import pytest
-
 from bench import vlm_bench as vb
-
-pytestmark = pytest.mark.unit
 
 
 def test_answer_passes_requires_every_group_and_ignores_commas():

@@ -4,7 +4,6 @@ from collections.abc import AsyncIterator, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-import pytest
 from fastapi.testclient import TestClient
 
 from voice_agent.gpu_worker import GpuWorker
@@ -146,7 +145,6 @@ class _SlowDisconnectLLM:
         yield ChatDelta("answer", "never reached")
 
 
-@pytest.mark.unit
 def test_chat_sse_stream_persistence_clear_and_session_delete(tmp_path: Path) -> None:
     store = SessionStore(tmp_path / "data")
     sid = _seed_session(
@@ -225,7 +223,6 @@ def test_chat_sse_stream_persistence_clear_and_session_delete(tmp_path: Path) ->
         assert not (store.sessions_dir / sid).exists()
 
 
-@pytest.mark.unit
 def test_chat_refusals_validation_and_auth(tmp_path: Path) -> None:
     store = SessionStore(tmp_path / "data")
     sid = _seed_session(store)
@@ -366,7 +363,6 @@ def test_chat_refusals_validation_and_auth(tmp_path: Path) -> None:
         )
 
 
-@pytest.mark.unit
 def test_chat_context_truncation_flag_and_keepalive_and_disconnect_partial(tmp_path: Path) -> None:
     store = SessionStore(tmp_path / "data")
     long_transcript = [

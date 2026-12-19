@@ -4,15 +4,12 @@ import wave
 from pathlib import Path
 
 import numpy as np
-import pytest
 
 from voice_agent.audio import session_audio
 from voice_agent.audio.layout import OPUS_NAME, read_index, write_index
 from voice_agent.audio.mix import plan_timeline, render_pcm
 from voice_agent.audio.recovery import recover_audio_dir
 from voice_agent.audio.session_audio import SessionAudioWriter
-
-pytestmark = pytest.mark.unit
 
 
 def _pcm(value: int, ms: int, rate: int) -> bytes:
