@@ -9,7 +9,7 @@ import {
   type SystemDesignDetail,
   type VoiceAgentApi,
 } from "../src/api";
-import { DIAGRAM_ANALYSIS_POLL_MS } from "../src/components/DiagramAnalysisCard";
+import { SESSION_JOB_POLL_MS } from "../src/hooks/useSessionJob";
 import { HomePage } from "../src/pages/HomePage";
 import { ReviewSystemDesignPage } from "../src/pages/ReviewSystemDesignPage";
 
@@ -91,13 +91,13 @@ describe("Diagram analysis polling, retry, XSS safety, and health 503", () => {
     expect(api.getSession).toHaveBeenCalledTimes(1);
 
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(DIAGRAM_ANALYSIS_POLL_MS);
+      await vi.advanceTimersByTimeAsync(SESSION_JOB_POLL_MS);
     });
     expect(api.getSession).toHaveBeenCalledTimes(2);
     expect(screen.getByText("Diagram analysis in progress, about a minute")).toBeInTheDocument();
 
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(DIAGRAM_ANALYSIS_POLL_MS);
+      await vi.advanceTimersByTimeAsync(SESSION_JOB_POLL_MS);
     });
     expect(api.getSession).toHaveBeenCalledTimes(3);
     expect(screen.getByRole("heading", { name: "Diagram analysis" })).toBeInTheDocument();
@@ -108,7 +108,7 @@ describe("Diagram analysis polling, retry, XSS safety, and health 503", () => {
     expect(container.querySelector("img")).toBeNull();
 
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(DIAGRAM_ANALYSIS_POLL_MS * 3);
+      await vi.advanceTimersByTimeAsync(SESSION_JOB_POLL_MS * 3);
     });
     expect(api.getSession).toHaveBeenCalledTimes(3);
     unmount();
@@ -130,7 +130,7 @@ describe("Diagram analysis polling, retry, XSS safety, and health 503", () => {
     unmount();
 
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(DIAGRAM_ANALYSIS_POLL_MS * 3);
+      await vi.advanceTimersByTimeAsync(SESSION_JOB_POLL_MS * 3);
     });
     expect(api.getSession).toHaveBeenCalledTimes(1);
   });
@@ -165,7 +165,7 @@ describe("Diagram analysis polling, retry, XSS safety, and health 503", () => {
     expect(screen.getByText("Diagram analysis in progress, about a minute")).toBeInTheDocument();
 
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(DIAGRAM_ANALYSIS_POLL_MS);
+      await vi.advanceTimersByTimeAsync(SESSION_JOB_POLL_MS);
     });
     expect(screen.getByText("Recovered analysis.")).toBeInTheDocument();
   });

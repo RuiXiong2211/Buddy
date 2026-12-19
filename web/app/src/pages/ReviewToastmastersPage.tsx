@@ -32,7 +32,9 @@ import {
   WrittenEvaluationPanel,
   useWrittenEvalPolling,
 } from "../components/WrittenEvaluationPanel";
+import { useMountedRef } from "../hooks/useMountedRef";
 import { turnMarkers, useAudioStatusPolling, useTranscriptAudio } from "../hooks/useTranscriptAudio";
+import { errorMessage } from "../utils/errors";
 import { formatClock } from "../utils/format";
 
 type DetailTab = "transcript" | "chat" | "report" | "summary" | "work" | "image";
@@ -137,7 +139,7 @@ export function ReviewToastmastersPage() {
   const [pos, setPos] = useState(0);
   const [playing, setPlaying] = useState(false);
 
-  const mountedRef = useRef(true);
+  const mountedRef = useMountedRef();
   const turnRowRefs = useRef<Map<number, HTMLDivElement>>(new Map());
   const tablistRef = useRef<HTMLElement | null>(null);
   const prevTabRef = useRef<string | null>(null);
@@ -175,16 +177,12 @@ export function ReviewToastmastersPage() {
       })
       .catch((err) => {
         if (!mountedRef.current) return;
-        setLoadError(err instanceof Error ? err.message : "Could not load session.");
+        setLoadError(errorMessage(err, "Could not load session."));
       });
   }, [api, id]);
 
   useEffect(() => {
-    mountedRef.current = true;
     loadSession();
-    return () => {
-      mountedRef.current = false;
-    };
   }, [loadSession]);
 
   const rawTabParam = searchParams.get("tab") as DetailTab | null;

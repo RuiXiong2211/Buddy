@@ -1,11 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from "react";
 import type { DiagramAnalysis, SessionDetail, VoiceAgentApi } from "../api";
 import { useModels } from "../hooks/useModelsStatus";
-
-export const DIAGRAM_ANALYSIS_POLL_MS = 3000;
+import { isJobActive, useSessionJob } from "../hooks/useSessionJob";
+import { errorMessage } from "../utils/errors";
 
 export function isDiagramAnalysisActive(analysis?: DiagramAnalysis): boolean {
-  return analysis?.status === "pending" || analysis?.status === "running";
+  return isJobActive(analysis);
 }
 
 export function useDiagramAnalysisPolling<T extends SessionDetail>(
@@ -15,76 +14,19 @@ export function useDiagramAnalysisPolling<T extends SessionDetail>(
   expectedMode: T["mode"],
   setDetail: (updater: (prev: T | null) => T | null) => void,
 ) {
-  const [retrying, setRetrying] = useState(false);
-  const [retryError, setRetryError] = useState<string | null>(null);
-  const mountedRef = useRef(true);
-  const active = Boolean(
-    detail && !detail.isMock && isDiagramAnalysisActive(detail.diagramAnalysis),
-  );
-
-  useEffect(() => {
-    mountedRef.current = true;
-    return () => {
-      mountedRef.current = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!active || !sessionId) return;
-    let cancelled = false;
-    let inFlight = false;
-    const timer = window.setInterval(() => {
-      if (cancelled || inFlight) return;
-      inFlight = true;
-      void api
-        .getSession(sessionId)
-        .then((loaded) => {
-          if (cancelled || !mountedRef.current) return;
-          if (loaded && loaded.mode === expectedMode) {
-            setDetail(() => loaded as T);
-          }
-        })
-        .catch(() => {
-          undefined;
-        })
-        .finally(() => {
-          inFlight = false;
-        });
-    }, DIAGRAM_ANALYSIS_POLL_MS);
-    return () => {
-      cancelled = true;
-      window.clearInterval(timer);
-    };
-  }, [active, api, expectedMode, sessionId, setDetail]);
-
-  const handleRetry = useCallback(() => {
-    if (!sessionId || retrying) return;
-    setRetrying(true);
-    setRetryError(null);
-    void api
-      .retryDiagramAnalysis(sessionId)
-      .then((nextAnalysis) => {
-        if (!mountedRef.current) return;
-        setDetail((prev) =>
-          prev
-            ? {
-                ...prev,
-                diagramAnalysis: nextAnalysis,
-              }
-            : prev,
-        );
-      })
-      .catch((err) => {
-        if (!mountedRef.current) return;
-        setRetryError(err instanceof Error ? err.message : "Could not retry diagram analysis.");
-      })
-      .finally(() => {
-        if (mountedRef.current) {
-          setRetrying(false);
-        }
-      });
-  }, [api, retrying, sessionId, setDetail]);
-
+  const { retrying, retryFailure, handleRetry } = useSessionJob({
+    api,
+    sessionId,
+    detail,
+    expectedMode,
+    setDetail,
+    job: (loaded) => loaded.diagramAnalysis,
+    retry: (id) => api.retryDiagramAnalysis(id),
+    applyRetry: (prev, diagramAnalysis) => ({ ...prev, diagramAnalysis }),
+  });
+  const retryError = retryFailure
+    ? errorMessage(retryFailure, "Could not retry diagram analysis.")
+    : null;
   return { retrying, retryError, handleRetry };
 }
 

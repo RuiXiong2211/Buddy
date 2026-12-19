@@ -5,6 +5,7 @@ import logging
 import time
 import uuid
 from collections.abc import AsyncIterator, Callable, Mapping
+from dataclasses import dataclass, field
 from typing import Any
 
 import anyio
@@ -73,41 +74,143 @@ def _validate_id(session_id: str) -> JSONResponse | None:
     return None
 
 
-def _parse_chat_body(raw_body: bytes) -> tuple[tuple[str, bool] | None, JSONResponse | None]:
+def _invalid(message: str) -> JSONResponse:
+    return JSONResponse({"code": "invalid_request", "message": message}, status_code=422)
+
+
+def _parse_chat_body(raw_body: bytes) -> tuple[str, bool] | JSONResponse:
     try:
         payload = json.loads(raw_body.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError):
-        return None, JSONResponse(
-            {"code": "invalid_request", "message": "Request body must be valid JSON."},
-            status_code=422,
-        )
+        return _invalid("Request body must be valid JSON.")
     if not isinstance(payload, dict):
-        return None, JSONResponse(
-            {"code": "invalid_request", "message": "Request body must be a JSON object."},
-            status_code=422,
-        )
+        return _invalid("Request body must be a JSON object.")
     message = payload.get("message")
     if not isinstance(message, str):
-        return None, JSONResponse(
-            {"code": "invalid_request", "message": "message must be a string."},
-            status_code=422,
-        )
+        return _invalid("message must be a string.")
     stripped = message.strip()
     if not stripped or len(stripped) > CHAT_MAX_MESSAGE_CHARS:
-        return None, JSONResponse(
-            {
-                "code": "invalid_request",
-                "message": f"message must be between 1 and {CHAT_MAX_MESSAGE_CHARS} characters.",
-            },
-            status_code=422,
-        )
+        return _invalid(f"message must be between 1 and {CHAT_MAX_MESSAGE_CHARS} characters.")
     thinking = payload.get("thinking", True)
     if not isinstance(thinking, bool):
-        return None, JSONResponse(
-            {"code": "invalid_request", "message": "thinking must be a boolean."},
-            status_code=422,
-        )
-    return (stripped, thinking), None
+        return _invalid("thinking must be a boolean.")
+    return stripped, thinking
+
+
+@dataclass
+class _ChatReply:
+    user_message: str
+    message_id: str = field(default_factory=lambda: uuid.uuid4().hex)
+    thinking_parts: list[str] = field(default_factory=list)
+    answer_parts: list[str] = field(default_factory=list)
+    thinking_start_s: float | None = None
+    thinking_ms: int | None = None
+    completed: bool = False
+    errored: bool = False
+
+    def add(self, delta: ChatDelta) -> None:
+        if delta.kind == "thinking":
+            if self.thinking_start_s is None:
+                self.thinking_start_s = time.monotonic()
+            self.thinking_parts.append(delta.text)
+            return
+        self.stop_thinking_clock()
+        self.answer_parts.append(delta.text)
+
+    def stop_thinking_clock(self) -> None:
+        if self.thinking_start_s is not None and self.thinking_ms is None:
+            self.thinking_ms = max(0, int((time.monotonic() - self.thinking_start_s) * 1000))
+
+    @property
+    def has_content(self) -> bool:
+        return bool(self.thinking_parts or self.answer_parts)
+
+    def messages(self, *, truncated: bool) -> list[dict[str, Any]]:
+        self.stop_thinking_clock()
+        return [
+            make_chat_message(role="user", content=self.user_message),
+            make_chat_message(
+                role="assistant",
+                content="".join(self.answer_parts),
+                thinking="".join(self.thinking_parts) or None,
+                thinking_ms=self.thinking_ms,
+                truncated=truncated,
+                message_id=self.message_id,
+            ),
+        ]
+
+
+def _error(status_code: int, code: str, message: str) -> JSONResponse:
+    return JSONResponse({"code": code, "message": message}, status_code=status_code)
+
+
+def _start_producer(
+    make_deltas: Callable[[], AsyncIterator[ChatDelta]],
+) -> tuple[asyncio.Task[None], asyncio.Queue[object]]:
+    queue: asyncio.Queue[object] = asyncio.Queue()
+
+    async def produce() -> None:
+        try:
+            async for delta in make_deltas():
+                await queue.put(delta)
+        except BaseException as exc:
+            await queue.put(exc)
+        finally:
+            await queue.put(_DONE_SENTINEL)
+
+    return asyncio.create_task(produce()), queue
+
+
+async def _watch_disconnect(request: Request, cancel_event: asyncio.Event) -> None:
+    while not cancel_event.is_set():
+        try:
+            if await request.is_disconnected():
+                cancel_event.set()
+                return
+        except Exception:
+            return
+        await asyncio.sleep(0.05)
+
+
+async def _relay(
+    queue: asyncio.Queue[object],
+    reply: _ChatReply,
+    cancel_event: asyncio.Event,
+    keepalive_interval_s: float,
+) -> AsyncIterator[str]:
+    while True:
+        try:
+            item = await asyncio.wait_for(queue.get(), timeout=keepalive_interval_s)
+        except TimeoutError:
+            if cancel_event.is_set():
+                return
+            yield ": keepalive\n\n"
+            continue
+        if item is _DONE_SENTINEL:
+            reply.completed = not cancel_event.is_set()
+            return
+        if isinstance(item, BaseException):
+            reply.errored = True
+            if not cancel_event.is_set():
+                logger.exception("chat generation failed: %s", item)
+                yield _sse_event(
+                    "error", {"code": "generation_failed", "message": "Chat generation failed."}
+                )
+            return
+        if isinstance(item, ChatDelta):
+            reply.add(item)
+            yield _sse_event(
+                item.kind if item.kind == "thinking" else "answer", {"text": item.text}
+            )
+
+
+async def _stop_tasks(watcher: asyncio.Task[None], producer: asyncio.Task[None]) -> None:
+    watcher.cancel()
+    with contextlib.suppress(asyncio.CancelledError):
+        await watcher
+    if not producer.done():
+        with contextlib.suppress(asyncio.CancelledError, TimeoutError):
+            await asyncio.wait_for(producer, timeout=2.0)
 
 
 def _thinking_cap_for(
@@ -160,151 +263,60 @@ def register_chat_routes(
     async def post_chat(session_id: str, request: Request) -> Response:
         if (err := _validate_id(session_id)) is not None:
             return err
-        raw_body = await request.body()
-        parsed, parse_err = _parse_chat_body(raw_body)
-        if parse_err is not None or parsed is None:
-            return parse_err or JSONResponse(
-                {"code": "invalid_request", "message": "Invalid chat request."},
-                status_code=422,
-            )
+        parsed = _parse_chat_body(await request.body())
+        if isinstance(parsed, JSONResponse):
+            return parsed
         user_message, thinking_enabled = parsed
         llm = get_llm()
         if not is_ready() or llm is None:
             return JSONResponse(not_ready_payload(get_ready_reason()), status_code=503)
         if get_live_session_id() is not None:
-            return JSONResponse(
-                {
-                    "code": "live_session",
-                    "message": "Chat is unavailable while a voice session is live.",
-                },
-                status_code=409,
-            )
+            return _error(409, "live_session", "Chat is unavailable while a voice session is live.")
         session = await asyncio.to_thread(store.get_session, session_id)
         if session is None:
-            return JSONResponse(
-                {"code": "not_found", "message": "Session not found."},
-                status_code=404,
-            )
+            return _error(404, "not_found", "Session not found.")
         cancel_event = asyncio.Event()
         if not coord.try_acquire(cancel_event):
-            return JSONResponse(
-                {
-                    "code": "chat_busy",
-                    "message": "Another chat generation is already running.",
-                },
-                status_code=409,
-            )
+            return _error(409, "chat_busy", "Another chat generation is already running.")
         if on_activity is not None:
             on_activity()
         try:
             thread = await asyncio.to_thread(get_chat_thread, store, session_id)
             prompt_result = build_chat_prompt(
-                session,
-                thread,
-                user_message,
-                token_budget=token_budget,
+                session, thread, user_message, token_budget=token_budget
             )
             max_thinking_tokens = _thinking_cap_for(modes, str(session.get("mode", "")))
         except BaseException:
             coord.release(cancel_event)
             raise
+        reply = _ChatReply(user_message)
+
+        async def save(*, truncated: bool) -> None:
+            messages = reply.messages(truncated=truncated)
+            await asyncio.to_thread(append_chat_messages, store, session_id, messages)
 
         async def event_stream() -> AsyncIterator[str]:
-            queue: asyncio.Queue[ChatDelta | BaseException | object] = asyncio.Queue()
-            thinking_parts: list[str] = []
-            answer_parts: list[str] = []
-            thinking_start_s: float | None = None
-            thinking_ms: int | None = None
-            answer_tokens = 0
-            completed = False
-            errored = False
-            assistant_id = uuid.uuid4().hex
-
-            async def produce() -> None:
-                try:
-                    async for delta in llm.chat_stream(
-                        prompt_result.messages,
-                        thinking=thinking_enabled,
-                        max_thinking_tokens=max_thinking_tokens,
-                        max_tokens=DEFAULT_CHAT_ANSWER_TOKENS,
-                        cancel_event=cancel_event,
-                    ):
-                        await queue.put(delta)
-                except BaseException as exc:
-                    await queue.put(exc)
-                finally:
-                    await queue.put(_DONE_SENTINEL)
-
-            async def watch_disconnect() -> None:
-                while not cancel_event.is_set():
-                    try:
-                        if await request.is_disconnected():
-                            cancel_event.set()
-                            return
-                    except Exception:
-                        return
-                    await asyncio.sleep(0.05)
-
-            producer = asyncio.create_task(produce())
-            watcher = asyncio.create_task(watch_disconnect())
+            producer, queue = _start_producer(
+                lambda: llm.chat_stream(
+                    prompt_result.messages,
+                    thinking=thinking_enabled,
+                    max_thinking_tokens=max_thinking_tokens,
+                    max_tokens=DEFAULT_CHAT_ANSWER_TOKENS,
+                    cancel_event=cancel_event,
+                )
+            )
+            watcher = asyncio.create_task(_watch_disconnect(request, cancel_event))
             try:
-                while True:
-                    try:
-                        item = await asyncio.wait_for(queue.get(), timeout=keepalive_interval_s)
-                    except TimeoutError:
-                        if cancel_event.is_set():
-                            break
-                        yield ": keepalive\n\n"
-                        continue
-                    if item is _DONE_SENTINEL:
-                        if not cancel_event.is_set() and not errored:
-                            completed = True
-                        break
-                    if isinstance(item, BaseException):
-                        errored = True
-                        if not cancel_event.is_set():
-                            logger.exception("chat generation failed: %s", item)
-                            yield _sse_event(
-                                "error",
-                                {"code": "generation_failed", "message": "Chat generation failed."},
-                            )
-                        break
-                    if not isinstance(item, ChatDelta):
-                        continue
-                    if item.kind == "thinking":
-                        if thinking_start_s is None:
-                            thinking_start_s = time.monotonic()
-                        thinking_parts.append(item.text)
-                        yield _sse_event("thinking", {"text": item.text})
-                        continue
-                    if thinking_start_s is not None and thinking_ms is None:
-                        thinking_ms = max(0, int((time.monotonic() - thinking_start_s) * 1000))
-                    answer_parts.append(item.text)
-                    answer_tokens += 1
-                    yield _sse_event("answer", {"text": item.text})
-
-                if thinking_start_s is not None and thinking_ms is None:
-                    thinking_ms = max(0, int((time.monotonic() - thinking_start_s) * 1000))
-
-                if completed and not errored:
-                    user_msg = make_chat_message(role="user", content=user_message)
-                    assistant_msg = make_chat_message(
-                        role="assistant",
-                        content="".join(answer_parts),
-                        thinking="".join(thinking_parts) if thinking_parts else None,
-                        thinking_ms=thinking_ms,
-                        truncated=False,
-                        message_id=assistant_id,
-                    )
-                    await asyncio.to_thread(
-                        append_chat_messages, store, session_id, [user_msg, assistant_msg]
-                    )
+                async for event in _relay(queue, reply, cancel_event, keepalive_interval_s):
+                    yield event
+                if reply.completed:
+                    await save(truncated=False)
                     yield _sse_event(
                         "done",
                         {
-                            "message_id": assistant_id,
-                            "thinking_ms": thinking_ms,
-                            "answer_tokens": answer_tokens,
+                            "message_id": reply.message_id,
+                            "thinking_ms": reply.thinking_ms,
+                            "answer_tokens": len(reply.answer_parts),
                             "truncated": False,
                             "truncated_context": prompt_result.truncated_context,
                         },
@@ -312,28 +324,10 @@ def register_chat_routes(
             finally:
                 cancel_event.set()
                 with anyio.CancelScope(shield=True):
-                    watcher.cancel()
-                    with contextlib.suppress(asyncio.CancelledError):
-                        await watcher
-                    if not producer.done():
-                        with contextlib.suppress(asyncio.CancelledError, TimeoutError):
-                            await asyncio.wait_for(producer, timeout=2.0)
-                    if not completed and not errored and (thinking_parts or answer_parts):
-                        if thinking_start_s is not None and thinking_ms is None:
-                            thinking_ms = max(0, int((time.monotonic() - thinking_start_s) * 1000))
-                        user_msg = make_chat_message(role="user", content=user_message)
-                        assistant_msg = make_chat_message(
-                            role="assistant",
-                            content="".join(answer_parts),
-                            thinking="".join(thinking_parts) if thinking_parts else None,
-                            thinking_ms=thinking_ms,
-                            truncated=True,
-                            message_id=assistant_id,
-                        )
+                    await _stop_tasks(watcher, producer)
+                    if not reply.completed and not reply.errored and reply.has_content:
                         with contextlib.suppress(SessionNotFoundError, OSError):
-                            await asyncio.to_thread(
-                                append_chat_messages, store, session_id, [user_msg, assistant_msg]
-                            )
+                            await save(truncated=True)
                 coord.release(cancel_event)
                 if on_activity is not None:
                     on_activity()
@@ -341,10 +335,7 @@ def register_chat_routes(
         return StreamingResponse(
             event_stream(),
             media_type="text/event-stream",
-            headers={
-                "Cache-Control": "no-cache",
-                "X-Accel-Buffering": "no",
-            },
+            headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
         )
 
     return coord

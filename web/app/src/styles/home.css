@@ -237,3 +237,39 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.home-page .gap-4 {
+  gap: 4px;
+}
+
+.home-page .gap-6 {
+  gap: 6px;
+}
+
+.home-page .gap-8 {
+  gap: 8px;
+}
+
+.home-page .gap-10 {
+  gap: 10px;
+}
+
+.home-banner-error {
+  margin-top: 4px;
+}
+
+.home-page .align-start {
+  align-self: flex-start;
+}
+
+.home-page .push-right {
+  margin-left: auto;
+}
+
+.home-page .banner.flush {
+  margin-bottom: 0;
+}
+
+.home-theme-input {
+  min-width: 200px;
+}

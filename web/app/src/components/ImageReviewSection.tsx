@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useApi } from "../api";
+import { errorMessage } from "../utils/errors";
 
 export interface ImageReviewSectionProps {
   sessionId: string;
@@ -60,7 +61,7 @@ export function ImageReviewSection({
       });
       setAnswer(response.answer);
     } catch (error) {
-      setAnswer(error instanceof Error ? error.message : "Image review failed.");
+      setAnswer(errorMessage(error, "Image review failed."));
     } finally {
       setSubmitting(false);
     }

@@ -1,4 +1,3 @@
-import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ModelsApiError,
   type OverallBar,
@@ -9,8 +8,8 @@ import {
   type VoiceAgentApi,
 } from "../api";
 import { useModels } from "../hooks/useModelsStatus";
-
-export const SCORING_POLL_MS = 3000;
+import { isJobActive, useSessionJob } from "../hooks/useSessionJob";
+import { errorMessage } from "../utils/errors";
 
 export const AXIS_LABELS: Record<ScorecardAxisId, string> = {
   requirements: "Requirements clarity",
@@ -29,7 +28,17 @@ const BAR_META: Record<OverallBar, { label: string; tone: PillTone }> = {
 };
 
 export function isScorecardActive(scorecard?: Scorecard): boolean {
-  return scorecard?.status === "pending" || scorecard?.status === "running";
+  return isJobActive(scorecard);
+}
+
+function needsModels(err: unknown): boolean {
+  return err instanceof ModelsApiError && err.code === "models_unloaded";
+}
+
+function retryMessage(err: unknown): string | null {
+  if (!err) return null;
+  if (needsModels(err)) return "Models are unloaded. Load them to retry scoring.";
+  return errorMessage(err, "Could not retry scorecard.");
 }
 
 export function useScorecardPolling(
@@ -38,73 +47,22 @@ export function useScorecardPolling(
   detail: SystemDesignDetail | null,
   setDetail: (updater: (prev: SystemDesignDetail | null) => SystemDesignDetail | null) => void,
 ) {
-  const [retrying, setRetrying] = useState(false);
-  const [retryError, setRetryError] = useState<string | null>(null);
-  const [retryNeedsModels, setRetryNeedsModels] = useState(false);
-  const mountedRef = useRef(true);
-  const active = Boolean(detail && !detail.isMock && isScorecardActive(detail.scorecard));
-
-  useEffect(() => {
-    mountedRef.current = true;
-    return () => {
-      mountedRef.current = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!active || !sessionId) return;
-    let cancelled = false;
-    let inFlight = false;
-    const timer = window.setInterval(() => {
-      if (cancelled || inFlight) return;
-      inFlight = true;
-      void api
-        .getSession(sessionId)
-        .then((loaded) => {
-          if (cancelled || !mountedRef.current) return;
-          if (loaded && loaded.mode === "system_design") {
-            setDetail(() => loaded);
-          }
-        })
-        .catch(() => {
-          undefined;
-        })
-        .finally(() => {
-          inFlight = false;
-        });
-    }, SCORING_POLL_MS);
-    return () => {
-      cancelled = true;
-      window.clearInterval(timer);
-    };
-  }, [active, api, sessionId, setDetail]);
-
-  const handleRetry = useCallback(() => {
-    if (!sessionId || retrying) return;
-    setRetrying(true);
-    setRetryError(null);
-    setRetryNeedsModels(false);
-    void api
-      .retryScorecard(sessionId)
-      .then((nextScorecard) => {
-        if (!mountedRef.current) return;
-        setDetail((prev) => (prev ? { ...prev, scorecard: nextScorecard } : prev));
-      })
-      .catch((err) => {
-        if (!mountedRef.current) return;
-        if (err instanceof ModelsApiError && err.code === "models_unloaded") {
-          setRetryNeedsModels(true);
-          setRetryError("Models are unloaded. Load them to retry scoring.");
-        } else {
-          setRetryError(err instanceof Error ? err.message : "Could not retry scorecard.");
-        }
-      })
-      .finally(() => {
-        if (mountedRef.current) setRetrying(false);
-      });
-  }, [api, retrying, sessionId, setDetail]);
-
-  return { retrying, retryError, retryNeedsModels, handleRetry };
+  const { retrying, retryFailure, handleRetry } = useSessionJob({
+    api,
+    sessionId,
+    detail,
+    expectedMode: "system_design",
+    setDetail,
+    job: (loaded) => loaded.scorecard,
+    retry: (id) => api.retryScorecard(id),
+    applyRetry: (prev, scorecard) => ({ ...prev, scorecard }),
+  });
+  return {
+    retrying,
+    retryError: retryMessage(retryFailure),
+    retryNeedsModels: needsModels(retryFailure),
+    handleRetry,
+  };
 }
 
 export function ScorecardPanel({

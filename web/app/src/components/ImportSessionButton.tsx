@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { useApi } from "../api";
+import { errorMessage } from "../utils/errors";
 
 export interface ImportSessionButtonProps {
   onImported?: (result: { id: string; created: boolean }) => void;
@@ -39,7 +40,7 @@ export function ImportSessionButton({ onImported }: ImportSessionButtonProps) {
         });
       }
     } catch (err) {
-      const msg = err instanceof Error ? err.message : "Could not import session.";
+      const msg = errorMessage(err, "Could not import session.");
       if (rawText !== null && /already exists/i.test(msg)) {
         setPendingCopyJson(rawText);
       }
@@ -70,7 +71,7 @@ export function ImportSessionButton({ onImported }: ImportSessionButtonProps) {
     } catch (err) {
       setMessage({
         tone: "bad",
-        text: err instanceof Error ? err.message : "Could not import copy.",
+        text: errorMessage(err, "Could not import copy."),
       });
     } finally {
       setBusy(false);

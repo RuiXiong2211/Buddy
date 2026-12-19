@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ChatApiError, useApi, type ChatMessage } from "../api";
 import { useModels } from "../hooks/useModelsStatus";
+import { useMountedRef } from "../hooks/useMountedRef";
 import type { SessionMode } from "../protocol/messages";
+import { errorMessage, isAbortError } from "../utils/errors";
 import { InlineLoadModelsButton } from "./InlineLoadModelsButton";
 import { SafeMarkdown } from "./SafeMarkdown";
 
@@ -151,7 +153,7 @@ export function ReviewChatPanel({
 
   const abortRef = useRef<AbortController | null>(null);
   const streamingRef = useRef(false);
-  const mountedRef = useRef(true);
+  const mountedRef = useMountedRef();
   const messagesRef = useRef<HTMLDivElement | null>(null);
   const confirmClearRef = useRef<HTMLDivElement | null>(null);
   const pinnedToBottomRef = useRef(true);
@@ -173,16 +175,14 @@ export function ReviewChatPanel({
       })
       .catch((err) => {
         if (!mountedRef.current) return;
-        setLoadError(err instanceof Error ? err.message : "Could not load chat history.");
+        setLoadError(errorMessage(err, "Could not load chat history."));
         setLoading(false);
       });
   }, [api, sessionId]);
 
   useEffect(() => {
-    mountedRef.current = true;
     loadHistory();
     return () => {
-      mountedRef.current = false;
       abortRef.current?.abort();
     };
   }, [loadHistory]);
@@ -388,8 +388,7 @@ export function ReviewChatPanel({
         if (!mountedRef.current) return;
         const isAbort =
           controller.signal.aborted ||
-          (err instanceof DOMException && err.name === "AbortError") ||
-          (err instanceof Error && err.name === "AbortError");
+          isAbortError(err);
         if (isAbort) {
           if (sawThinking || sawAnswer) {
             const elapsed = thinkEndMs ?? (sawThinking ? Date.now() - thinkingStart : null);
@@ -419,7 +418,7 @@ export function ReviewChatPanel({
             prev.filter((m) => m.id !== tempAssistantId && m.id !== tempUserId),
           );
         } else {
-          const msg = err instanceof Error ? err.message : "Could not send chat message.";
+          const msg = errorMessage(err, "Could not send chat message.");
           setSendError({ message: msg, retryPrompt: prompt });
           setMessages((prev) =>
             prev.filter((m) => m.id !== tempAssistantId && m.id !== tempUserId),
@@ -464,7 +463,7 @@ export function ReviewChatPanel({
     } catch (err) {
       if (!mountedRef.current) return;
       setSendError({
-        message: err instanceof Error ? err.message : "Could not clear chat.",
+        message: errorMessage(err, "Could not clear chat."),
         retryPrompt: "",
       });
     } finally {

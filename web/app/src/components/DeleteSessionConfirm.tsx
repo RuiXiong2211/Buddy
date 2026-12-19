@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useApi } from "../api";
+import { useMountedRef } from "../hooks/useMountedRef";
+import { errorMessage } from "../utils/errors";
 
 export const IN_PROGRESS_DELETE_REASON =
   "Cannot delete an active in-progress session. End it first.";
@@ -88,14 +90,7 @@ export function useDetailSessionDelete(
   const [confirming, setConfirming] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const mountedRef = useRef(true);
-
-  useEffect(() => {
-    mountedRef.current = true;
-    return () => {
-      mountedRef.current = false;
-    };
-  }, []);
+  const mountedRef = useMountedRef();
 
   useEffect(() => {
     setConfirming(false);
@@ -126,7 +121,7 @@ export function useDetailSessionDelete(
     } catch (err) {
       if (!mountedRef.current) return;
       setDeleting(false);
-      setError(err instanceof Error ? err.message : "Could not delete session.");
+      setError(errorMessage(err, "Could not delete session."));
     }
   }
 

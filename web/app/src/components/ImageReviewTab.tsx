@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useApi, type ImageReviewItem } from "../api";
 import { useModels } from "../hooks/useModelsStatus";
+import { useMountedRef } from "../hooks/useMountedRef";
+import { errorMessage } from "../utils/errors";
 
 export const IMAGE_REVIEW_POLL_MS = 3000;
 const MAX_QUESTION_CHARS = 500;
@@ -36,7 +38,7 @@ export function ImageReviewTab({ sessionId, hasDiagramPng }: ImageReviewTabProps
   const [retryingId, setRetryingId] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const mountedRef = useRef(true);
+  const mountedRef = useMountedRef();
 
   const refresh = useCallback(async () => {
     if (!api.listImageReviews) {
@@ -52,17 +54,13 @@ export function ImageReviewTab({ sessionId, hasDiagramPng }: ImageReviewTabProps
     } catch (err) {
       if (!mountedRef.current) return;
       setLoading(false);
-      setLoadError(err instanceof Error ? err.message : "Could not load image reviews.");
+      setLoadError(errorMessage(err, "Could not load image reviews."));
     }
   }, [api, sessionId]);
 
   useEffect(() => {
-    mountedRef.current = true;
     setLoading(true);
     void refresh();
-    return () => {
-      mountedRef.current = false;
-    };
   }, [refresh]);
 
   const hasActive = reviews.some((item) => item.status === "pending" || item.status === "running");
@@ -123,7 +121,7 @@ export function ImageReviewTab({ sessionId, hasDiagramPng }: ImageReviewTabProps
       void models.refresh();
     } catch (err) {
       if (!mountedRef.current) return;
-      setSubmitError(err instanceof Error ? err.message : "Could not submit image review.");
+      setSubmitError(errorMessage(err, "Could not submit image review."));
     } finally {
       if (mountedRef.current) setSubmitting(false);
     }
@@ -140,7 +138,7 @@ export function ImageReviewTab({ sessionId, hasDiagramPng }: ImageReviewTabProps
       void models.refresh();
     } catch (err) {
       if (!mountedRef.current) return;
-      setSubmitError(err instanceof Error ? err.message : "Could not retry image review.");
+      setSubmitError(errorMessage(err, "Could not retry image review."));
     } finally {
       if (mountedRef.current) setRetryingId(null);
     }
@@ -157,7 +155,7 @@ export function ImageReviewTab({ sessionId, hasDiagramPng }: ImageReviewTabProps
       setConfirmDeleteId(null);
     } catch (err) {
       if (!mountedRef.current) return;
-      setDeleteError(err instanceof Error ? err.message : "Could not delete image review.");
+      setDeleteError(errorMessage(err, "Could not delete image review."));
     } finally {
       if (mountedRef.current) setDeletingId(null);
     }

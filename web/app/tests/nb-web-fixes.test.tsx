@@ -17,11 +17,8 @@ import {
   levelToBars,
   scaleMicLevel,
 } from "../src/components/MicMeter";
-import {
-  HEALTH_POLL_NOT_READY_MS,
-  HEALTH_POLL_READY_MS,
-  HomePage,
-} from "../src/pages/HomePage";
+import { HEALTH_POLL_NOT_READY_MS, HEALTH_POLL_READY_MS } from "../src/hooks/useHomeData";
+import { HomePage } from "../src/pages/HomePage";
 import { LiveSystemDesignPage } from "../src/pages/LiveSystemDesignPage";
 import { LiveToastmastersPage } from "../src/pages/LiveToastmastersPage";
 import { ReviewListPage } from "../src/pages/ReviewListPage";

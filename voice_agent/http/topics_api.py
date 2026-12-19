@@ -52,9 +52,8 @@ def _parse_mode_and_preset(
 ) -> tuple[tuple[str, str | None] | None, JSONResponse | None]:
     if not isinstance(mode, str) or mode not in VALID_MODES:
         return None, _invalid("mode must be 'system_design' or 'toastmasters'.")
-    if preset is not None:
-        if not isinstance(preset, str) or preset not in VALID_PRESETS:
-            return None, _invalid("preset must be 'tm_standard' or 'tm_topics'.")
+    if preset is not None and (not isinstance(preset, str) or preset not in VALID_PRESETS):
+        return None, _invalid("preset must be 'tm_standard' or 'tm_topics'.")
     return (mode, preset), None
 
 

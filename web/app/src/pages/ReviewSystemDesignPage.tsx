@@ -28,8 +28,10 @@ import { ReviewChatPanel } from "../components/ReviewChatPanel";
 import { ReviewWorkSection } from "../components/ReviewWorkSection";
 import { ScorecardPanel, useScorecardPolling } from "../components/ScorecardPanel";
 import { ScoringStatusBanner } from "../components/ScoringStatusBanner";
+import { useMountedRef } from "../hooks/useMountedRef";
 import { turnMarkers, useAudioStatusPolling, useTranscriptAudio } from "../hooks/useTranscriptAudio";
 import { defaultWorkspaceStore } from "../store/workspace-store";
+import { errorMessage } from "../utils/errors";
 import { formatClock } from "../utils/format";
 
 type DetailTab = "overview" | "transcript" | "chat" | "scorecard" | "work" | "image";
@@ -64,7 +66,7 @@ export function ReviewSystemDesignPage() {
   const [pos, setPos] = useState(0);
   const [playing, setPlaying] = useState(false);
 
-  const mountedRef = useRef(true);
+  const mountedRef = useMountedRef();
   const turnRowRefs = useRef<Map<number, HTMLDivElement>>(new Map());
   const tablistRef = useRef<HTMLElement | null>(null);
   const prevTabRef = useRef<string | null>(null);
@@ -115,16 +117,12 @@ export function ReviewSystemDesignPage() {
       })
       .catch((err) => {
         if (!mountedRef.current) return;
-        setLoadError(err instanceof Error ? err.message : "Could not load session.");
+        setLoadError(errorMessage(err, "Could not load session."));
       });
   }, [api, id]);
 
   useEffect(() => {
-    mountedRef.current = true;
     loadSession();
-    return () => {
-      mountedRef.current = false;
-    };
   }, [loadSession]);
 
   const rawTabParam = searchParams.get("tab") as DetailTab | null;

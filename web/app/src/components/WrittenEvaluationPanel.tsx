@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from "react";
 import type { ToastmastersDetail, VoiceAgentApi, WrittenEvaluation } from "../api";
 import { useModels } from "../hooks/useModelsStatus";
-import { SCORING_POLL_MS } from "./ScorecardPanel";
+import { isJobActive, useSessionJob } from "../hooks/useSessionJob";
+import { errorMessage } from "../utils/errors";
 
 export function isWrittenEvalActive(evaluation?: WrittenEvaluation): boolean {
-  return evaluation?.status === "pending" || evaluation?.status === "running";
+  return isJobActive(evaluation);
 }
 
 export function useWrittenEvalPolling(
@@ -13,67 +13,19 @@ export function useWrittenEvalPolling(
   detail: ToastmastersDetail | null,
   setDetail: (updater: (prev: ToastmastersDetail | null) => ToastmastersDetail | null) => void,
 ) {
-  const [retrying, setRetrying] = useState(false);
-  const [retryError, setRetryError] = useState<string | null>(null);
-  const mountedRef = useRef(true);
-  const active = Boolean(detail && !detail.isMock && isWrittenEvalActive(detail.writtenEvaluation));
-
-  useEffect(() => {
-    mountedRef.current = true;
-    return () => {
-      mountedRef.current = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!active || !sessionId) return;
-    let cancelled = false;
-    let inFlight = false;
-    const timer = window.setInterval(() => {
-      if (cancelled || inFlight) return;
-      inFlight = true;
-      void api
-        .getSession(sessionId)
-        .then((loaded) => {
-          if (cancelled || !mountedRef.current) return;
-          if (loaded && loaded.mode === "toastmasters") {
-            setDetail(() => loaded);
-          }
-        })
-        .catch(() => {
-          undefined;
-        })
-        .finally(() => {
-          inFlight = false;
-        });
-    }, SCORING_POLL_MS);
-    return () => {
-      cancelled = true;
-      window.clearInterval(timer);
-    };
-  }, [active, api, sessionId, setDetail]);
-
-  const handleRetry = useCallback(() => {
-    if (!sessionId || retrying) return;
-    setRetrying(true);
-    setRetryError(null);
-    void api
-      .retryWrittenEvaluation(sessionId)
-      .then((nextEval) => {
-        if (!mountedRef.current) return;
-        setDetail((prev) => (prev ? { ...prev, writtenEvaluation: nextEval } : prev));
-      })
-      .catch((err) => {
-        if (!mountedRef.current) return;
-        setRetryError(
-          err instanceof Error ? err.message : "Could not retry written evaluation.",
-        );
-      })
-      .finally(() => {
-        if (mountedRef.current) setRetrying(false);
-      });
-  }, [api, retrying, sessionId, setDetail]);
-
+  const { retrying, retryFailure, handleRetry } = useSessionJob({
+    api,
+    sessionId,
+    detail,
+    expectedMode: "toastmasters",
+    setDetail,
+    job: (loaded) => loaded.writtenEvaluation,
+    retry: (id) => api.retryWrittenEvaluation(id),
+    applyRetry: (prev, writtenEvaluation) => ({ ...prev, writtenEvaluation }),
+  });
+  const retryError = retryFailure
+    ? errorMessage(retryFailure, "Could not retry written evaluation.")
+    : null;
   return { retrying, retryError, handleRetry };
 }
 

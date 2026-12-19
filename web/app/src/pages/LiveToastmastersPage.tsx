@@ -21,8 +21,10 @@ import { PersonaAvatar } from "../components/PersonaAvatar";
 import { TimingLight, type TimingSignal } from "../components/TimingLight";
 import { useResumeRestore } from "../hooks/useResumeRestore";
 import { useSmoothReveal } from "../hooks/useSmoothReveal";
+import { useToast } from "../hooks/useToast";
 import { WS_CLOSE_WARMING_UP, formatSessionError } from "../protocol/messages";
 import { SessionClient, type SessionSnapshot } from "../protocol/session-client";
+import { errorMessage } from "../utils/errors";
 import { defaultWsUrl, formatMmSs } from "../utils/format";
 import { restoredTranscript } from "../utils/restore";
 
@@ -77,7 +79,7 @@ export function LiveToastmastersPage() {
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [ending, setEnding] = useState(false);
   const [micError, setMicError] = useState<string | null>(null);
-  const [toast, setToast] = useState<string | null>(null);
+  const { toast, showToast } = useToast();
   const [sessionState, setSessionState] = useState<SessionSnapshot>({
     connection: "idle",
     sessionId: null,
@@ -110,13 +112,6 @@ export function LiveToastmastersPage() {
 
   if (!chimesRef.current) {
     chimesRef.current = new TimingChimePlayer();
-  }
-
-  function showToast(text: string) {
-    setToast(text);
-    setTimeout(() => {
-      setToast((current) => (current === text ? null : current));
-    }, 3000);
   }
 
   function connectSession() {
@@ -299,7 +294,7 @@ export function LiveToastmastersPage() {
       navigate(liveSessionId ? `/review/toastmasters/${liveSessionId}` : "/review/toastmasters");
     } catch (err) {
       if (mountedRef.current) {
-        showToast(err instanceof Error ? err.message : "Could not end session. Try again.");
+        showToast(errorMessage(err, "Could not end session. Try again."));
       }
     } finally {
       if (mountedRef.current) {

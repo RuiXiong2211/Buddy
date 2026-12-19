@@ -9,8 +9,10 @@ import {
 } from "../components/DeleteSessionConfirm";
 import { ImportSessionButton } from "../components/ImportSessionButton";
 import { SnippetHighlight } from "../components/SnippetHighlight";
+import { useMountedRef } from "../hooks/useMountedRef";
 import { searchHitHref, useSessionSearch } from "../hooks/useSessionSearch";
 import type { SessionMode } from "../protocol/messages";
+import { errorMessage } from "../utils/errors";
 
 interface ReviewListLocationState {
   deleted?: boolean;
@@ -47,7 +49,7 @@ export function ReviewListPage() {
     locationState?.deleted ? "Deleted" : null,
   );
 
-  const mountedRef = useRef(true);
+  const mountedRef = useMountedRef();
   const statusTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   function scheduleStatusClear() {
@@ -82,17 +84,15 @@ export function ReviewListPage() {
         .catch((err) => {
           if (!mountedRef.current) return;
           setLoading(false);
-          setLoadError(err instanceof Error ? err.message : "Could not load sessions.");
+          setLoadError(errorMessage(err, "Could not load sessions."));
         });
     },
     [api],
   );
 
   useEffect(() => {
-    mountedRef.current = true;
     loadSessions(false);
     return () => {
-      mountedRef.current = false;
       if (statusTimerRef.current) clearTimeout(statusTimerRef.current);
     };
   }, [loadSessions]);
@@ -134,7 +134,7 @@ export function ReviewListPage() {
     } catch (err) {
       if (!mountedRef.current) return;
       setDeletingId(null);
-      setDeleteError(err instanceof Error ? err.message : "Could not delete session.");
+      setDeleteError(errorMessage(err, "Could not delete session."));
     }
   }
 

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { SearchHit, VoiceAgentApi } from "../api";
 import type { SessionMode } from "../protocol/messages";
+import { errorMessage } from "../utils/errors";
 
 export const SEARCH_DEBOUNCE_MS = 200;
 
@@ -64,7 +65,7 @@ export function useSessionSearch(
           if (controller.signal.aborted) return;
           setHits([]);
           setSearching(false);
-          setError(err instanceof Error ? err.message : "Search failed.");
+          setError(errorMessage(err, "Search failed."));
         });
     }, SEARCH_DEBOUNCE_MS);
     return () => {

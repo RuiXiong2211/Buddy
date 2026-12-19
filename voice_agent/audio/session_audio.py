@@ -171,14 +171,10 @@ class _WriterThread:
 
     def _abandon_files(self) -> None:
         for state in self.files.values():
-            try:
+            with contextlib.suppress(OSError):
                 rewrite_header(state.fd, state.entry["samples"], state.entry["rate"])
-            except OSError:
-                pass
-            try:
+            with contextlib.suppress(OSError):
                 os.close(state.fd)
-            except OSError:
-                pass
         self.files.clear()
 
     def _finish(self) -> None:

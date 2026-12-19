@@ -25,12 +25,14 @@ import { SplitView } from "../components/resize";
 import { WorkspacePanel, type WorkspacePanelHandle } from "../components/WorkspacePanel";
 import { useResumeRestore } from "../hooks/useResumeRestore";
 import { useSmoothReveal } from "../hooks/useSmoothReveal";
+import { useToast } from "../hooks/useToast";
 import {
   WS_CLOSE_WARMING_UP,
   formatSessionError,
   type SessionStateName,
 } from "../protocol/messages";
 import { SessionClient, type SessionSnapshot } from "../protocol/session-client";
+import { errorMessage } from "../utils/errors";
 import { restoredTranscript } from "../utils/restore";
 import { copyText, defaultWsUrl, formatClock } from "../utils/format";
 
@@ -136,7 +138,7 @@ export function LiveSystemDesignPage() {
   const [confirmEnd, setConfirmEnd] = useState(false);
   const [ending, setEnding] = useState(false);
   const [retryingOpening, setRetryingOpening] = useState(false);
-  const [toast, setToast] = useState<string | null>(null);
+  const { toast, showToast } = useToast();
   const [startedAt] = useState(() =>
     new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
   );
@@ -172,13 +174,6 @@ export function LiveSystemDesignPage() {
   const captureGenRef = useRef(0);
   const pinnedToBottomRef = useRef(true);
   const micBusRef = useRef(createMicLevelBus());
-
-  function showToast(text: string) {
-    setToast(text);
-    setTimeout(() => {
-      setToast((current) => (current === text ? null : current));
-    }, 3000);
-  }
 
   useEffect(() => {
     let cancelled = false;
@@ -369,7 +364,7 @@ export function LiveSystemDesignPage() {
       navigate(liveSessionId ? `/review/system-design/${liveSessionId}` : "/review/system-design");
     } catch (err) {
       if (mountedRef.current) {
-        showToast(err instanceof Error ? err.message : "Could not end session. Try again.");
+        showToast(errorMessage(err, "Could not end session. Try again."));
       }
     } finally {
       if (mountedRef.current) {

@@ -1,4 +1,5 @@
 import type { SessionMode } from "../protocol/messages";
+import { isAbortError } from "../utils/errors";
 import type { PersonaId } from "./personas";
 import { formatClock } from "../utils/format";
 import { parseSseStream } from "./sse";
@@ -661,7 +662,7 @@ export class HttpApi implements VoiceAgentApi {
         diskFree: "Local disk",
       };
     } catch (err) {
-      if (options?.signal?.aborted || (err instanceof DOMException && err.name === "AbortError")) {
+      if (options?.signal?.aborted || isAbortError(err)) {
         throw err;
       }
       return {

@@ -9,6 +9,8 @@ import {
   type ReactNode,
 } from "react";
 import { ModelsApiError, useApi, type ModelsStatus } from "../api";
+import { errorMessage } from "../utils/errors";
+import { useMountedRef } from "./useMountedRef";
 
 export const MODELS_POLL_TRANSITION_MS = 3000;
 export const MODELS_POLL_STEADY_MS = 15000;
@@ -64,7 +66,7 @@ function toActionError(err: unknown, fallback: string): ModelsActionError {
   }
   return {
     code: "request_failed",
-    message: err instanceof Error ? err.message : fallback,
+    message: errorMessage(err, fallback),
   };
 }
 
@@ -83,7 +85,7 @@ export function ModelsProvider({ children }: { children: ReactNode }) {
   const [actionError, setActionError] = useState<ModelsActionError | null>(null);
   const [loadingElapsedS, setLoadingElapsedS] = useState(0);
 
-  const mountedRef = useRef(true);
+  const mountedRef = useMountedRef();
   const inFlightRef = useRef(false);
   const abortRef = useRef<AbortController | null>(null);
   const localLoadStartRef = useRef<number>(Date.now());
@@ -137,12 +139,10 @@ export function ModelsProvider({ children }: { children: ReactNode }) {
   }, [api]);
 
   useEffect(() => {
-    mountedRef.current = true;
     const controller = new AbortController();
     abortRef.current = controller;
     void refresh();
     return () => {
-      mountedRef.current = false;
       controller.abort();
       if (optimisticTimerRef.current !== null) {
         window.clearTimeout(optimisticTimerRef.current);

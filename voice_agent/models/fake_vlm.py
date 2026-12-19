@@ -21,7 +21,7 @@ def _extract_section_line(context: str, heading: str) -> str:
         line = raw.strip()
         if not line:
             continue
-        if line.startswith("The notes are organised by") or line.startswith("#"):
+        if line.startswith(("The notes are organised by", "#")):
             continue
         return line[:160]
     return ""
