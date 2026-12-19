@@ -6,7 +6,6 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
     "numpy",
     "psutil",
-    "psycopg[binary,pool]",
     "soxr",
     "huggingface_hub",
     "fastapi>=0.166.0",
@@ -35,6 +34,7 @@ bench = [
     "en-core-web-sm",
     "mlx-vlm>=0.8.4",
     "torchvision>=0.29.2",
+    "psycopg[binary,pool]",
 ]
 
 [build-system]

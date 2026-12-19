@@ -304,8 +304,11 @@ describe("Home and Live Toastmasters timing chimes & evaluation edge cases", () 
     expect(liveInput.disabled).toBe(true);
     expect(liveChimes.textContent).toContain(CHIME_WARNING_TEXT);
 
-    const ws = FakeWebSocket.instances[0];
-    expect(ws).toBeDefined();
+    const ws = await waitFor(() => {
+      const socket = FakeWebSocket.instances[0];
+      expect(socket).toBeDefined();
+      return socket;
+    });
     act(() => ws.open());
     const hello = JSON.parse(ws.sentText[0]);
     expect(hello.mode_config.timing_chimes).toBe(true);
