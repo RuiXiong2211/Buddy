@@ -1,5 +1,11 @@
 # Buddy
 
+![Buddy demo: picking a topic, the live interview with captions, and the scored review](docs/media/buddy-demo.gif)
+
+Full demo with sound (3 minutes, real models): a system design interview on a URL shortener, then the scorecard, transcript and coach chat.
+
+https://github.com/user-attachments/assets/7c5008d8-9602-47b4-be4d-6dcb9e45e362
+
 Buddy is a personal tool for practising system design interviews and Toastmasters speeches with a voice agent that runs fully on this Mac: speech in, speech out, local models, no cloud. Each turn goes through a local cascade: voice activity detection, streaming speech-to-text, a final speech-to-text pass, a language model, then text-to-speech. It is a single-user app with no accounts.
 
 ## Requirements
