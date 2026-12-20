@@ -36,6 +36,7 @@ The server prints its address, `http://127.0.0.1:8765/` by default (change it wi
 - Tests: `tests/unit` (pure logic and fakes), `tests/integration` (the real FastAPI app, WebSocket and cross-process runs with fake models), `tests/hardware` (real models, run with `uv run pytest -m hardware --run-hardware`), `web/app/tests` (Vitest) and `web/app/e2e` (Playwright).
 - Running it as a service, logs and backups: `docs/operations.md`. Security review: `docs/security-checklist.md`.
 - Web client: `web/app/README.md`.
+- Coding agents: `AGENTS.md` (Claude Code reads it through `CLAUDE.md`), with project skills in `.claude/skills/`.
 
 ## Models
 
