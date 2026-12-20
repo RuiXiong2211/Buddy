@@ -24,7 +24,7 @@ describe("product name", () => {
     expect(screen.getByRole("link", { name: "Buddy" })).toBeInTheDocument();
     expect(screen.queryByText(/voice-agent/i)).not.toBeInTheDocument();
     expect(
-      await screen.findByText(/personal experiment in building voice agents that run fully on this Mac/),
+      await screen.findByText(/personal tool for practising system design interviews/),
     ).toBeInTheDocument();
   });
 });

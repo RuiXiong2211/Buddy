@@ -262,8 +262,9 @@ export function HomePage() {
       </div>
 
       <p className="faint small">
-        Buddy is a personal experiment in building voice agents that run fully on this Mac: speech
-        in, speech out, local models, no cloud.
+        Buddy is a personal tool for practising system design interviews and Toastmasters speeches
+        with a voice agent that runs fully on this Mac: speech in, speech out, local models, no
+        cloud.
       </p>
 
       {toast && (

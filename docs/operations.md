@@ -2,7 +2,7 @@
 
 ## About
 
-Buddy is a personal experiment in building voice agents that run fully on this Mac: speech in, speech out, local models, no cloud. Each turn goes through a local cascade: voice activity detection, streaming speech-to-text, a final speech-to-text pass, a language model, then text-to-speech. It is a single-user, test-grade app with no accounts, not a production service.
+Buddy is a personal tool for practising system design interviews and Toastmasters speeches with a voice agent that runs fully on this Mac: speech in, speech out, local models, no cloud. Each turn goes through a local cascade: voice activity detection, streaming speech-to-text, a final speech-to-text pass, a language model, then text-to-speech. It is a single-user app with no accounts.
 
 Local single-user app. Everything below runs as your own user; nothing needs sudo.
 
