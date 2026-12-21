@@ -39,10 +39,10 @@ def _previous_word(text: str, start: int) -> str:
     return match.group(1).lower() if match else ""
 
 
-def _should_keep(token: str, text: str, start: int, end: int) -> bool:
-    if token == "ER":
+def _should_keep(word: str, text: str, start: int, end: int) -> bool:
+    if word == "ER":
         return True
-    lower = token.lower()
+    lower = word.lower()
     if lower == "err" and _previous_word(text, start) in _ERR_VERB_CUES:
         return True
     if lower.startswith("ah"):

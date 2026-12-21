@@ -32,7 +32,7 @@ The server prints its address, `http://127.0.0.1:8765/` by default (change it wi
 
 ## Development
 
-- Checks: `scripts/check.sh` (Python lint, types, unit and integration tests with coverage) and `scripts/check_web.sh` (web types, component tests with coverage, build). `scripts/check_e2e.sh` runs the browser end-to-end suite (about 4 minutes, fake models).
+- Checks: `scripts/check.sh` (secret scan with gitleaks, Python lint including security rules, types, unit and integration tests with coverage) and `scripts/check_web.sh` (dependency audit, web types, component tests with coverage, build). Install gitleaks with `brew install gitleaks`. `scripts/check_e2e.sh` runs the browser end-to-end suite (about 4 minutes, fake models).
 - Tests: `tests/unit` (pure logic and fakes), `tests/integration` (the real FastAPI app, WebSocket and cross-process runs with fake models), `tests/hardware` (real models, run with `uv run pytest -m hardware --run-hardware`), `web/app/tests` (Vitest) and `web/app/e2e` (Playwright).
 - Running it as a service, logs and backups: `docs/operations.md`. Security review: `docs/security-checklist.md`.
 - Web client: `web/app/README.md`.

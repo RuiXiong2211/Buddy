@@ -1,3 +1,4 @@
+import contextlib
 import copy
 import sys
 from collections.abc import Iterable, Mapping, Sequence
@@ -118,10 +119,8 @@ def resolve_think_end_ids(tokenizer: Any) -> frozenset[int]:
     ids = {QWEN_THINK_END_TOKEN_ID}
     encode: Any = getattr(tokenizer, "encode", None)
     if callable(encode):
-        try:
+        with contextlib.suppress(Exception):
             raw: Any = encode("</think>", add_special_tokens=False)
             if isinstance(raw, Sequence) and len(raw) == 1 and isinstance(raw[0], int):
                 ids.add(raw[0])
-        except Exception:
-            pass
     return frozenset(ids)

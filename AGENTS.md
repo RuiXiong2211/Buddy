@@ -27,10 +27,22 @@ Buddy is a personal tool for practising system design interviews and Toastmaster
 - In Toastmasters mode the persona picker stays hidden; the evaluator is always neutral.
 - Target WCAG 2.2 AA in light and dark themes, with controls at least 24 px.
 
+## Security
+
+- Never put secrets, keys, tokens, passwords or personal data in code, tests, fixtures or logs. Secrets live in `.env`, which stays untracked.
+- `scripts/check.sh` scans the working tree and git history with gitleaks; fix any finding before committing, never silence it without asking the owner.
+- Keep the server bound to 127.0.0.1. Every new route and WebSocket keeps the Host, Origin and session-cookie checks in `voice_agent/http/middleware.py`.
+- Resolve every path built from request data and confirm it stays inside the data dir before reading or writing.
+- No `shell=True`, `eval`, `exec`, `pickle` or `yaml.load` on untrusted input, no SQL built from strings, and use `secrets` for anything security-related, never `random`.
+- Do not log transcripts, audio, image contents or the session token.
+- Keep ruff's security rules (`S`) clean; per-file ignores need a reason the owner agrees with.
+- `scripts/check_web.sh` fails on high or critical npm advisories; upgrade the dependency rather than ignoring it.
+- When a change touches networking, file handling, auth or dependencies, update `docs/security-checklist.md`.
+
 ## Git
 
 - Ask the owner before every commit and push.
-- Never commit `.env` or `bench/results/turns-*.jsonl`.
+- Never commit `.env` or `bench/results/turns-*.jsonl`. Check `git diff --cached` for secrets and personal data before every commit.
 
 ## Skills
 
