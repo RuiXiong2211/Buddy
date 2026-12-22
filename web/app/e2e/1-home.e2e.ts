@@ -138,10 +138,22 @@ test("home page controls", async ({ page, request }) => {
   });
 
   await check("top bar Unload models button", async () => {
+    await page.goto("/#/review");
     await page.getByRole("button", { name: "Unload models", exact: true }).click();
     await waitForModels(page, request, "unloaded");
+    await page.goto("/");
     await page.getByRole("button", { name: /^Load models/ }).first().click();
     await waitForModels(page, request, "loaded", 60_000);
+  });
+
+  await check("setup is remembered after a reload", async () => {
+    await page.getByRole("button", { name: /Toastmasters speech/ }).click();
+    await page.reload();
+    await expect(page.getByRole("button", { name: /Toastmasters speech/ })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await page.getByRole("button", { name: /System design interview/ }).click();
   });
 
   await check("Toastmasters mode hides personas and shows presets", async () => {
@@ -165,11 +177,10 @@ test("home page controls", async ({ page, request }) => {
     await expect(topicInput(page)).toHaveValue(first);
   });
 
-  await check("Generate with the local model", async () => {
-    await topicInput(page).fill("");
-    await page.getByLabel(/Theme for the generated topic/).fill("payments");
-    await page.getByRole("button", { name: "Generate with the local model" }).click();
-    await expect(topicInput(page)).not.toHaveValue("", { timeout: 30_000 });
+  await check("Write one for me uses the typed theme", async () => {
+    await topicInput(page).fill("payments");
+    await page.getByRole("button", { name: "Write one for me" }).click();
+    await expect(topicInput(page)).not.toHaveValue("payments", { timeout: 30_000 });
   });
 
   await check("persona chips select", async () => {

@@ -15,7 +15,6 @@ from voice_agent.session.splitter import ClauseSplitter
 from voice_agent.session.state import ACTIVE_STATES, SessionState
 from voice_agent.session.turn_context import (
     OPENING_USER_PROMPT,
-    TIME_UP_CLOSING_LINE,
     WRAP_UP_INSTRUCTION,
     SendError,
     TurnContext,
@@ -25,11 +24,11 @@ from voice_agent.session.turn_context import (
     invoke_send,
     next_item_with_timeout,
     run_with_opening_retry,
+    time_up_closing_line,
 )
 
 __all__ = [
     "OPENING_USER_PROMPT",
-    "TIME_UP_CLOSING_LINE",
     "WRAP_UP_INSTRUCTION",
     "SendError",
     "TurnContext",
@@ -182,7 +181,7 @@ class TurnRunner:
         if self._is_live(turn) and not turn.failure:
             await self._ctx.poll_timekeeper()
             if self._ctx.time_up_pending and self._is_live(turn):
-                await self._synthesize_clause(TIME_UP_CLOSING_LINE, turn)
+                await self._synthesize_clause(time_up_closing_line(self._ctx.mode.target_s), turn)
                 turn.spoke_time_up = turn.failure is None and self._is_live(turn)
 
     async def _fail_turn(self, turn: TurnState, code: str, message: str) -> None:

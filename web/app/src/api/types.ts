@@ -106,6 +106,11 @@ export interface SaveWorkspaceRequest {
   diagramPng?: string | null;
 }
 
+export interface SessionScores {
+  overall: number | null;
+  axes: Partial<Record<ScorecardAxisId, number | null>>;
+}
+
 export interface SessionListItem {
   id: string;
   mode: SessionMode;
@@ -123,6 +128,7 @@ export interface SessionListItem {
   turns?: number;
   persona?: string;
   resumable?: boolean;
+  scores?: SessionScores;
   isMock?: boolean;
 }
 
@@ -139,6 +145,7 @@ export interface RestoreInfo {
   topic: string;
   preset?: ToastmastersPreset;
   timingChimes?: boolean;
+  drillMinutes?: number;
   activeDurationMs: number;
   turns: RestoreTurn[];
 }
@@ -229,6 +236,8 @@ export interface ToastmastersDetail {
   session: SessionListItem;
   dateLabel: string;
   presetLabel: string;
+  preset?: ToastmastersPreset;
+  timingChimes?: boolean;
   statusPill: [PillTone, string];
   timingSource: "nemotron_stream" | "vad_degraded";
   speechDurationLabel: string;

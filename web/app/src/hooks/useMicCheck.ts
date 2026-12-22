@@ -23,7 +23,7 @@ function rmsLevel(analyser: AnalyserNode, samples: Float32Array<ArrayBuffer>): n
   return Math.min(1, Math.sqrt(sum / samples.length) * 4);
 }
 
-export function useMicCheck() {
+export function useMicCheck(preferredId?: string) {
   const [mics, setMics] = useState<MicDeviceInfo[]>(DEFAULT_MICS);
   const [selectedMic, setSelectedMic] = useState("default");
   const [permission, setPermission] = useState<MicPermissionState>("prompt");
@@ -46,10 +46,11 @@ export function useMicCheck() {
     void listMicDevices().then((devices) => {
       if (!mountedRef.current || devices.length === 0) return;
       setMics(devices);
-      setSelectedMic(devices[0].deviceId);
+      const preferred = devices.find((device) => device.deviceId === preferredId);
+      setSelectedMic((preferred ?? devices[0]).deviceId);
     });
     return stop;
-  }, [mountedRef, stop]);
+  }, [mountedRef, preferredId, stop]);
 
   function meter(stream: MediaStream) {
     const ctx = new AudioContext();

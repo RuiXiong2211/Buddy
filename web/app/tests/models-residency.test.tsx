@@ -10,7 +10,7 @@ import {
 } from "../src/api";
 import { ModelsChip, formatUnloadCountdown } from "../src/components/ModelsChip";
 import { ReviewChatPanel } from "../src/components/ReviewChatPanel";
-import { ScorecardPanel } from "../src/components/ScorecardPanel";
+import { ScorecardStatus } from "../src/components/ScorecardStatus";
 import { TopBar } from "../src/components/TopBar";
 import { ModelsProvider } from "../src/hooks/useModelsStatus";
 import { HomePage } from "../src/pages/HomePage";
@@ -65,7 +65,7 @@ describe("Models residency UI", () => {
     const api = makeApi(makeStatus({ state: "loaded", unload_in_s: 720 }));
     render(
       <ApiContext.Provider value={api}>
-        <MemoryRouter>
+        <MemoryRouter initialEntries={["/review"]}>
           <ModelsProvider>
             <TopBar />
           </ModelsProvider>
@@ -175,7 +175,7 @@ describe("Models residency UI", () => {
     const banner = await screen.findByTestId("models-banner");
     expect(banner).toHaveTextContent("Models are unloaded.");
     const startBtn = screen.getByRole("button", { name: "Start session" });
-    fireEvent.change(screen.getByPlaceholderText("Type your own, or generate one"), {
+    fireEvent.change(screen.getByPlaceholderText("Type a topic or a theme"), {
       target: { value: "Design a distributed lock" },
     });
     fireEvent.click(startBtn);
@@ -203,7 +203,7 @@ describe("Models residency UI", () => {
       <ApiContext.Provider value={api}>
         <ModelsProvider>
           <ReviewChatPanel sessionId="s-1" />
-          <ScorecardPanel scorecard={{ status: "pending" }} />
+          <ScorecardStatus scorecard={{ status: "pending" }} />
         </ModelsProvider>
       </ApiContext.Provider>,
     );

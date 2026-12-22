@@ -387,22 +387,31 @@ export class SessionClient {
     } else {
       this.end();
     }
+    return this.waitForState("ended", timeoutMs).then((result) => {
+      this.pendingEnd = false;
+      return result === "reached" ? "ended" : result;
+    });
+  }
+
+  private waitForState(
+    target: SessionStateName,
+    timeoutMs: number,
+  ): Promise<"reached" | "timed_out" | "not_connected"> {
     return new Promise((resolve) => {
       let finished = false;
       let timer: ReturnType<typeof setTimeout> | null = null;
       let unsubscribe: (() => void) | null = null;
-      const done = (result: EndSessionResult) => {
+      const done = (result: "reached" | "timed_out" | "not_connected") => {
         if (finished) return;
         finished = true;
-        this.pendingEnd = false;
         if (timer !== null) clearTimeout(timer);
         unsubscribe?.();
         resolve(result);
       };
       timer = setTimeout(() => done("timed_out"), timeoutMs);
       unsubscribe = this.subscribe((snap) => {
-        if (snap.state === "ended") {
-          done("ended");
+        if (snap.state === target) {
+          done("reached");
           return;
         }
         if (
@@ -419,6 +428,15 @@ export class SessionClient {
   async endAndClose(timeoutMs = 1500): Promise<void> {
     if (this.snapshot.state !== "ended" && this.ws && this.ws.readyState === WS_OPEN) {
       await this.endAndWait(timeoutMs);
+    }
+    await this.close();
+  }
+
+  async pauseAndClose(timeoutMs = 1500): Promise<void> {
+    const connected = this.ws !== null && this.ws.readyState === WS_OPEN;
+    if (connected && this.snapshot.state.startsWith("active_")) {
+      this.pause();
+      await this.waitForState("paused", timeoutMs);
     }
     await this.close();
   }
@@ -676,6 +694,8 @@ export class SessionClient {
   }
 
   private handleWelcome(msg: Extract<ServerMessage, { type: "session.welcome" }>): void {
+    const shouldResume =
+      !this.hasWelcomed && this.action === "resume" && msg.state === "paused" && !msg.restoring;
     this.hasWelcomed = true;
     this.warmupAttempts = 0;
     this.clearGraceTimer();
@@ -699,7 +719,7 @@ export class SessionClient {
       connection: "connected",
       sessionId: msg.session_id,
       mode: msg.mode,
-      state: msg.state,
+      state: shouldResume ? "active_listening" : msg.state,
       sessionMs: Math.max(this.snapshot.sessionMs, msg.session_ms),
       warnings,
       lowPowerWarning: hasLowPower,
@@ -711,6 +731,7 @@ export class SessionClient {
     });
 
     this.replayUnackedAudio(msg.last_acked_client_seq, msg.state === "paused");
+    if (shouldResume) this.resume();
     if (this.pendingFinishSpeech && this.ws && this.ws.readyState === WS_OPEN) {
       this.pendingFinishSpeech = false;
       this.sendJson({

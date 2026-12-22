@@ -163,6 +163,24 @@ def normalize_session_record(session_id: str, raw: Any) -> dict[str, Any] | None
     return record
 
 
+def _number(value: Any) -> float | None:
+    return value if isinstance(value, int | float) and not isinstance(value, bool) else None
+
+
+def _score_summary(scorecard: Any) -> dict[str, Any] | None:
+    if not isinstance(scorecard, Mapping) or scorecard.get("status") != "done":
+        return None
+    axes = scorecard.get("axes")
+    return {
+        "overall": _number(scorecard.get("overall_score")),
+        "axes": {
+            axis["id"]: _number(axis.get("score")) if axis.get("covered") is True else None
+            for axis in (axes if isinstance(axes, list) else [])
+            if isinstance(axis, Mapping) and isinstance(axis.get("id"), str)
+        },
+    }
+
+
 def summary_from_record(record: Mapping[str, Any]) -> dict[str, Any]:
     summary: dict[str, Any] = {
         "id": record["id"],
@@ -180,4 +198,11 @@ def summary_from_record(record: Mapping[str, Any]) -> dict[str, Any]:
         summary["persona"] = persona.strip()
     if record.get("imported") is True:
         summary["imported"] = True
+    scores = _score_summary(record.get("scorecard"))
+    if scores is not None:
+        summary["scores"] = scores
+    metrics = record.get("metrics")
+    pace = _number(metrics.get("words_per_minute")) if isinstance(metrics, Mapping) else None
+    if pace is not None:
+        summary["words_per_minute"] = pace
     return summary

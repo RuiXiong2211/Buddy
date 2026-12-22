@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
+import { HashRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { ApiContext, createDefaultApi, type VoiceAgentApi } from "./api";
 import { TopBar } from "./components/TopBar";
 import { ModelsProvider } from "./hooks/useModelsStatus";
@@ -11,9 +11,10 @@ import { ReviewSystemDesignPage } from "./pages/ReviewSystemDesignPage";
 import { ReviewToastmastersPage } from "./pages/ReviewToastmastersPage";
 
 export function AppRoutes() {
+  const isLive = useLocation().pathname.startsWith("/live/");
   return (
     <ModelsProvider>
-      <TopBar />
+      {!isLive && <TopBar />}
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/live/system-design" element={<LiveSystemDesignPage />} />

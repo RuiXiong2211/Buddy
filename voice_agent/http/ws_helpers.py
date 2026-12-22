@@ -9,6 +9,7 @@ from fastapi import WebSocket
 
 from voice_agent.config.modes import DEFAULT_PERSONA_ID, ModeConfig, PersonaConfig
 from voice_agent.models.protocols import TTS
+from voice_agent.session.drill import mode_with_drill
 
 CLOSE_PROTOCOL_ERROR = 4002
 CLOSE_WARMING_UP = 4003
@@ -42,9 +43,16 @@ def mode_with_topic(mode: ModeConfig, topic: str | None) -> ModeConfig:
 
 
 def mode_with_persona_and_topic(
-    mode: ModeConfig, persona: PersonaConfig | None, topic: str | None
+    mode: ModeConfig,
+    persona: PersonaConfig | None,
+    topic: str | None,
+    mode_cfg: Mapping[str, Any] | None = None,
 ) -> ModeConfig:
-    return mode_with_topic(mode_with_persona(mode, persona), topic)
+    return mode_with_topic(mode_with_persona(mode_with_drill(mode, mode_cfg), persona), topic)
+
+
+def allows_topic_repeat(mode_cfg: Mapping[str, Any]) -> bool:
+    return mode_cfg.get("allow_repeat") is True
 
 
 def resolve_persona(

@@ -37,6 +37,7 @@ import {
   type SessionStatus,
   type SuggestTopicsRequest,
   type SuggestTopicsResponse,
+  type SessionScores,
   type SystemDesignDetail,
   type SystemDesignTurn,
   type SystemHealth,
@@ -57,6 +58,8 @@ interface ServerSessionSummary {
   turns: number;
   persona?: string;
   resumable?: boolean;
+  scores?: SessionScores;
+  words_per_minute?: number;
 }
 
 interface ServerTranscriptEntry {
@@ -90,7 +93,7 @@ interface ServerSessionDetail extends ServerSessionSummary {
   speech_eval_delivered?: boolean;
   written_evaluation?: WrittenEvaluation;
   audio?: ServerAudioBlock;
-  mode_config?: { preset?: unknown; timing_chimes?: unknown };
+  mode_config?: { preset?: unknown; timing_chimes?: unknown; drill?: { minutes?: unknown } };
 }
 
 function normalizeScoringStatus(raw: unknown): ScoringStatus {
@@ -155,6 +158,10 @@ function toListItem(raw: ServerSessionSummary): SessionListItem {
   const durationSeconds = Math.max(0, Math.round((raw.active_duration_ms || 0) / 1000));
   const turns = Math.max(0, raw.turns || 0);
   const resumable = raw.resumable === true;
+  const pace =
+    typeof raw.words_per_minute === "number"
+      ? ` · ${Math.round(raw.words_per_minute)} words per minute`
+      : "";
   const turnLabel = `${turns} ${turns === 1 ? "turn" : "turns"}`;
   return {
     id: raw.id,
@@ -165,12 +172,13 @@ function toListItem(raw: ServerSessionSummary): SessionListItem {
     durationSeconds,
     status,
     pill: statusPillFor(status),
-    stat: resumable ? `${turnLabel} · Paused. Resume it or delete it.` : turnLabel,
+    stat: resumable ? `${turnLabel} · Paused. Resume it or delete it.` : `${turnLabel}${pace}`,
     snip: "",
     startedAt: raw.started_at,
     endedAt: raw.ended_at,
     turns,
     resumable,
+    ...(raw.scores ? { scores: raw.scores } : {}),
     ...(typeof raw.persona === "string" && raw.persona.trim()
       ? { persona: raw.persona.trim() }
       : {}),
@@ -245,13 +253,23 @@ function toToastmastersTurn(entry: ServerTranscriptEntry): ToastmastersTurn {
   };
 }
 
-function toRestoreInfo(data: ServerSessionDetail, transcript: ServerTranscriptEntry[]): RestoreInfo {
+function toSpeechSetup(
+  data: ServerSessionDetail,
+): Pick<ToastmastersDetail, "preset" | "timingChimes"> {
   const preset = data.mode_config?.preset;
   const timingChimes = data.mode_config?.timing_chimes;
   return {
-    topic: data.topic || data.title,
     ...(preset === "tm_standard" || preset === "tm_topics" ? { preset } : {}),
     ...(typeof timingChimes === "boolean" ? { timingChimes } : {}),
+  };
+}
+
+function toRestoreInfo(data: ServerSessionDetail, transcript: ServerTranscriptEntry[]): RestoreInfo {
+  const drillMinutes = data.mode_config?.drill?.minutes;
+  return {
+    topic: data.topic || data.title,
+    ...toSpeechSetup(data),
+    ...(typeof drillMinutes === "number" ? { drillMinutes } : {}),
     activeDurationMs: Math.max(0, data.active_duration_ms || 0),
     turns: transcript.map((entry) => ({
       speaker: entry.speaker,
@@ -362,6 +380,7 @@ export class HttpApi implements VoiceAgentApi {
         mode: "toastmasters",
         session,
         dateLabel: session.when,
+        ...toSpeechSetup(data),
         presetLabel: `${transcript.length} ${transcript.length === 1 ? "turn" : "turns"}`,
         statusPill: session.pill,
         timingSource: "nemotron_stream",

@@ -1,21 +1,27 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   useApi,
   type OverallBar,
+  type PillTone,
   type Scorecard,
   type ScorecardAxisItem,
+  type ScorecardDrill,
+  type ScorecardEvidence,
   type SystemDesignDetail,
   type VoiceAgentApi,
 } from "../api";
 import { formatClock } from "../utils/format";
-import { AXIS_LABELS, ScorecardPanel } from "./ScorecardPanel";
+import { isDrillTitle } from "../utils/drill";
+import { changeText } from "../utils/progress";
+import { DrillLink } from "./review/PractiseLinks";
+import { AXIS_LABELS, ScorecardStatus } from "./ScorecardStatus";
 import "../styles/review.css";
 
-const BAR_LABELS: Record<OverallBar, string> = {
-  below: "Below bar",
-  borderline: "Borderline",
-  meets: "Meets bar",
-  exceeds: "Exceeds",
+const BAR_META: Record<OverallBar, { label: string; tone: PillTone }> = {
+  below: { label: "Below bar", tone: "bad" },
+  borderline: { label: "Borderline", tone: "warn" },
+  meets: { label: "Meets bar", tone: "ok" },
+  exceeds: { label: "Exceeds", tone: "accent" },
 };
 
 const PREVIOUS_LOOKBACK = 3;
@@ -41,18 +47,13 @@ export function axisDelta(
   return now - before;
 }
 
-export function deltaText(delta: number): string {
-  if (delta > 0) return `▲ ${delta} vs last`;
-  if (delta < 0) return `▼ ${Math.abs(delta)} vs last`;
-  return "± 0 vs last";
-}
-
 export interface PreviousScores {
   axes: ScorecardAxisItem[] | null;
+  overall: number | null;
   note: string | null;
 }
 
-const LOADING: PreviousScores = { axes: null, note: null };
+const LOADING: PreviousScores = { axes: null, overall: null, note: null };
 
 export function usePreviousAxes(
   api: VoiceAgentApi,
@@ -70,15 +71,17 @@ export function usePreviousAxes(
     const find = async (): Promise<PreviousScores> => {
       const sessions = await api.listSessions("system_design");
       const earlier = sessions
-        .filter((item) => item.id !== sessionId && item.startedAt && item.startedAt < startedAt)
+        .filter((item) => item.id !== sessionId && !isDrillTitle(item.title))
+        .filter((item) => item.startedAt && item.startedAt < startedAt)
         .sort((a, b) => (b.startedAt ?? "").localeCompare(a.startedAt ?? ""));
-      if (earlier.length === 0) return { axes: null, note: "First scored session" };
+      if (earlier.length === 0) return { axes: null, overall: null, note: "First scored session" };
       for (const item of earlier.slice(0, PREVIOUS_LOOKBACK)) {
         const loaded = await api.getSession(item.id);
-        const axes = loaded?.mode === "system_design" ? scoredAxes(loaded.scorecard) : null;
-        if (axes) return { axes, note: null };
+        const scorecard = loaded?.mode === "system_design" ? loaded.scorecard : undefined;
+        const axes = scoredAxes(scorecard);
+        if (axes) return { axes, overall: scorecard?.overall_score ?? null, note: null };
       }
-      return { axes: null, note: "No recent scored session to compare" };
+      return { axes: null, overall: null, note: "No recent scored session to compare" };
     };
     find()
       .then((result) => {
@@ -93,64 +96,188 @@ export function usePreviousAxes(
   return previous;
 }
 
-function ScoreRow({
-  axis,
-  previous,
-  showDeltas,
-}: {
-  axis: ScorecardAxisItem;
-  previous: ScorecardAxisItem[] | null;
-  showDeltas: boolean;
-}) {
-  const score = numericScore(axis);
-  const delta = showDeltas ? axisDelta(axis, previous) : null;
+function weakestAxis(axes: ScorecardAxisItem[]): ScorecardAxisItem | undefined {
+  return axes
+    .filter((axis) => numericScore(axis) !== null)
+    .reduce<ScorecardAxisItem | undefined>(
+      (low, axis) => (!low || numericScore(axis)! < numericScore(low)! ? axis : low),
+      undefined,
+    );
+}
+
+interface EvidenceActions {
+  canSeek: (turnNumber: number) => boolean;
+  onSeekTurn: (turnNumber: number) => void;
+  onSelectTurn: (turnNumber: number) => void;
+}
+
+interface EvidenceItemProps extends EvidenceActions {
+  evidence: ScorecardEvidence;
+  startSeconds: number;
+}
+
+function EvidenceItem({
+  evidence,
+  startSeconds,
+  canSeek,
+  onSeekTurn,
+  onSelectTurn,
+}: EvidenceItemProps) {
+  const { turn, quote } = evidence;
   return (
-    <li className="ov-score" data-testid={`ov-axis-${axis.id}`}>
-      <span className="ov-score-name">{AXIS_LABELS[axis.id] ?? axis.id}</span>
-      {score === null ? (
-        <>
-          <span className="ov-bar ov-bar-empty" aria-hidden="true" />
-          <span className="ov-score-num dim">not covered</span>
-        </>
+    <li>
+      {canSeek(turn) ? (
+        <button type="button" className="ov-quote" onClick={() => onSeekTurn(turn)}>
+          <span className="sr-only">Play from {formatClock(startSeconds)}: </span>“{quote}”
+        </button>
       ) : (
-        <>
-          <span
-            className="ov-bar"
-            role="img"
-            aria-label={`${score} out of 5`}
-            style={{ ["--pct" as string]: `${(score / 5) * 100}%` }}
-          >
-            <i />
-          </span>
-          <span className="ov-score-num mono">{score}</span>
-        </>
+        <span>“{quote}”</span>
       )}
-      {delta !== null && (
-        <span className="ov-delta mono" data-testid={`ov-delta-${axis.id}`}>
-          {deltaText(delta)}
-        </span>
-      )}
+      <button type="button" className="tag mono ov-turn" onClick={() => onSelectTurn(turn)}>
+        Turn {turn}
+      </button>
     </li>
   );
 }
 
-export function ReviewOverview({
-  detail,
-  canSeek,
-  onSeekTurn,
-  onRetry,
-  retrying,
-  retryError,
-  onSelectTurn,
-}: {
+interface SkillRowProps extends EvidenceActions {
+  axis: ScorecardAxisItem;
+  previous: ScorecardAxisItem[] | null;
+  startOfTurn: (turnNumber: number) => number;
+  defaultOpen: boolean;
+}
+
+function SkillRow({ axis, previous, startOfTurn, defaultOpen, ...actions }: SkillRowProps) {
+  const score = numericScore(axis);
+  const delta = axisDelta(axis, previous);
+  return (
+    <details className="ov-skill" data-testid={`ov-axis-${axis.id}`} open={defaultOpen}>
+      <summary className="ov-score">
+        <span className="ov-score-name">{AXIS_LABELS[axis.id] ?? axis.id}</span>
+        {score === null ? (
+          <>
+            <span className="ov-bar ov-bar-empty" aria-hidden="true" />
+            <span className="ov-score-num dim">not covered</span>
+          </>
+        ) : (
+          <>
+            <span
+              className="ov-bar"
+              role="img"
+              aria-label={`${score} out of 5`}
+              style={{ ["--pct" as string]: `${(score / 5) * 100}%` }}
+            >
+              <i />
+            </span>
+            <span className="ov-score-num mono">{score}</span>
+          </>
+        )}
+        {delta !== null && (
+          <span className="ov-delta mono" data-testid={`ov-delta-${axis.id}`}>
+            {changeText(delta)}
+          </span>
+        )}
+      </summary>
+      <div className="ov-skill-body">
+        {axis.summary && <p>{axis.summary}</p>}
+        {axis.evidence.length > 0 && (
+          <ul className="ov-evidence">
+            {axis.evidence.map((evidence, idx) => (
+              <EvidenceItem
+                key={`${evidence.turn}-${idx}`}
+                evidence={evidence}
+                startSeconds={startOfTurn(evidence.turn)}
+                {...actions}
+              />
+            ))}
+          </ul>
+        )}
+        {axis.evidence_unverified && (
+          <p className="faint small">
+            Quoted evidence could not be verified verbatim against the transcript.
+          </p>
+        )}
+        {axis.gap && (
+          <p>
+            <b>Next step:</b> {axis.gap}
+          </p>
+        )}
+      </div>
+    </details>
+  );
+}
+
+function Verdict({ scorecard, previous }: { scorecard: Scorecard; previous: PreviousScores }) {
+  const { overall, overall_score: score } = scorecard;
+  const bar = overall ? (BAR_META[overall.bar] ?? BAR_META.borderline) : null;
+  const hasScore = typeof score === "number";
+  return (
+    <div className="card ov-verdict">
+      <div className="ov-overall" data-testid="ov-overall-score">
+        {hasScore ? score.toFixed(1) : "–"} <small>/ 5</small>
+      </div>
+      <div className="ov-verdict-text">
+        <h2>Verdict</h2>
+        <p className="ov-lead">{overall?.summary}</p>
+      </div>
+      <div className="ov-verdict-side">
+        {bar && (
+          <span className={`pill ${bar.tone}`} data-testid="ov-overall-bar">
+            {bar.label}
+          </span>
+        )}
+        {hasScore && previous.overall !== null && (
+          <span className="ov-delta mono" data-testid="ov-overall-delta">
+            {changeText(score - previous.overall)}
+          </span>
+        )}
+        {previous.note && (
+          <span className="dim small" data-testid="ov-first-scored">
+            {previous.note}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Drills({ drills, persona }: { drills: ScorecardDrill[]; persona?: string }) {
+  return (
+    <div className="card stack">
+      <h2>Practise next</h2>
+      {drills.map((drill, idx) => (
+        <article className="ov-drill" key={`${drill.axis}-${idx}`}>
+          <h3>{drill.title}</h3>
+          <p>{drill.task}</p>
+          <p className="dim small">
+            <b>Success check:</b> {drill.success}
+          </p>
+          <div className="row">
+            <DrillLink drill={drill} persona={persona} primary={idx === 0} />
+            <span className="tag">{AXIS_LABELS[drill.axis] ?? drill.axis}</span>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+interface ReviewOverviewProps extends EvidenceActions {
   detail: SystemDesignDetail;
-  canSeek: (turnNumber: number) => boolean;
-  onSeekTurn: (turnNumber: number) => void;
+  player: ReactNode;
   onRetry: () => void;
   retrying: boolean;
   retryError: string | null;
-  onSelectTurn: (turnNumber: number) => void;
-}) {
+}
+
+export function ReviewOverview({
+  detail,
+  player,
+  onRetry,
+  retrying,
+  retryError,
+  ...actions
+}: ReviewOverviewProps) {
   const api = useApi();
   const scorecard = detail.scorecard;
   const axes = scoredAxes(scorecard);
@@ -158,105 +285,43 @@ export function ReviewOverview({
 
   if (!axes || !scorecard) {
     return (
-      <ScorecardPanel
-        scorecard={scorecard}
-        onRetry={onRetry}
-        onSelectTurn={onSelectTurn}
-        retrying={retrying}
-        retryError={retryError}
-      />
+      <section className="ov stack">
+        <ScorecardStatus
+          scorecard={scorecard}
+          onRetry={onRetry}
+          retrying={retrying}
+          retryError={retryError}
+        />
+        {player}
+      </section>
     );
   }
 
-  const evidenceAxes = axes.filter((axis) => axis.covered && axis.evidence.length > 0);
   const drills = scorecard.drills ?? [];
-  const overall = scorecard.overall;
+  const weakest = weakestAxis(axes);
 
   return (
     <section className="ov stack" data-testid="review-overview">
-      <div className="card stack">
-        <div className="row" style={{ gap: 10 }}>
-          <h2>Scores</h2>
-          {typeof scorecard.overall_score === "number" && (
-            <span className="tag mono" data-testid="ov-overall-score">
-              {scorecard.overall_score.toFixed(1)} / 5
-            </span>
-          )}
-          {overall && (
-            <span className="tag" data-testid="ov-overall-bar">
-              {BAR_LABELS[overall.bar] ?? overall.bar}
-            </span>
-          )}
-          {previous.note && (
-            <span className="dim ov-note" data-testid="ov-first-scored">
-              {previous.note}
-            </span>
-          )}
-        </div>
-        <ul className="ov-scores">
-          {axes.map((axis) => (
-            <ScoreRow key={axis.id} axis={axis} previous={previous.axes} showDeltas={Boolean(previous.axes)} />
-          ))}
-        </ul>
-      </div>
-
-      {drills.length > 0 && (
+      <Verdict scorecard={scorecard} previous={previous} />
+      {player}
+      <div className="ov-columns">
         <div className="card stack">
-          <h2>Three drills for next time</h2>
-          <div className="ov-drills">
-            {drills.map((drill, idx) => (
-              <article className="ov-drill" key={`${drill.axis}-${idx}`}>
-                <div className="row" style={{ gap: 8 }}>
-                  <span className="tag">{AXIS_LABELS[drill.axis] ?? drill.axis}</span>
-                  <span className="tag mono">{drill.minutes} min</span>
-                </div>
-                <h3>{drill.title}</h3>
-                <p>{drill.task}</p>
-                <p className="dim ov-success">
-                  <b>Success check:</b> {drill.success}
-                </p>
-              </article>
+          <h2>Skills</h2>
+          <div>
+            {axes.map((axis) => (
+              <SkillRow
+                key={axis.id}
+                axis={axis}
+                previous={previous.axes}
+                startOfTurn={(n) => detail.turns[n - 1]?.audioStart ?? 0}
+                defaultOpen={axis === weakest}
+                {...actions}
+              />
             ))}
           </div>
         </div>
-      )}
-
-      {evidenceAxes.length > 0 && (
-        <div className="card stack">
-          <h2>Evidence</h2>
-          {evidenceAxes.map((axis) => (
-            <div key={axis.id} className="ov-evidence">
-              <h3>{AXIS_LABELS[axis.id] ?? axis.id}</h3>
-              <ul>
-                {axis.evidence.map((ev, idx) => {
-                  const text = `“${ev.quote}”`;
-                  const turn = detail.turns[ev.turn - 1];
-                  return (
-                    <li key={`${ev.turn}-${idx}`}>
-                      {canSeek(ev.turn) ? (
-                        <button
-                          type="button"
-                          className="ov-quote"
-                          onClick={() => onSeekTurn(ev.turn)}
-                        >
-                          <span className="sr-only">
-                            Play from {formatClock(turn?.audioStart ?? 0)}:{" "}
-                          </span>
-                          <span className="tag mono">Turn {ev.turn}</span> {text}
-                        </button>
-                      ) : (
-                        <span>
-                          <span className="tag mono">Turn {ev.turn}</span> {text}
-                        </span>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
-        </div>
-      )}
+        {drills.length > 0 && <Drills drills={drills} persona={detail.session.persona} />}
+      </div>
     </section>
   );
 }

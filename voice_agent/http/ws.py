@@ -126,8 +126,9 @@ class WebSocketSessionManager:
             await ws_helpers.reject_hello(ws, "voice_unavailable", msg_text, recoverable=True)
             return None
         topic, mode_cfg = ws_helpers.extract_topic(msg), ws_helpers.extract_mode_config(msg)
-        mode = ws_helpers.mode_with_persona_and_topic(base_mode, persona, topic)
-        if topic and self._session_store is not None:
+        mode = ws_helpers.mode_with_persona_and_topic(base_mode, persona, topic, mode_cfg)
+        may_repeat = ws_helpers.allows_topic_repeat(mode_cfg)
+        if topic and self._session_store is not None and not may_repeat:
             match = await asyncio.to_thread(
                 find_used_topic_match, self._session_store, mode.name, topic
             )

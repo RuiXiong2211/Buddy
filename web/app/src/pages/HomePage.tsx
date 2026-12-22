@@ -28,6 +28,7 @@ import { useModels } from "../hooks/useModelsStatus";
 import { usePersonaPreview } from "../hooks/usePersonaPreview";
 import { useToast } from "../hooks/useToast";
 import type { SessionMode } from "../protocol/messages";
+import { loadHomePrefs, saveHomePrefs } from "../utils/home-prefs";
 import "../styles/home.css";
 
 const FALLBACK_NOTES: Record<string, string> = {
@@ -46,14 +47,15 @@ export function HomePage() {
   const models = useModels();
   const { toast, showToast } = useToast();
   const { health, sessions, sessionsFailed, loadHealth, loadSessions } = useHomeData(api);
-  const mic = useMicCheck();
+  const [saved] = useState(loadHomePrefs);
+  const mic = useMicCheck(saved.deviceId);
   const personaPreview = usePersonaPreview(api, showToast);
 
-  const [mode, setMode] = useState<SessionMode>("system_design");
-  const [preset, setPreset] = useState<ToastmastersPreset>("tm_standard");
+  const [mode, setMode] = useState<SessionMode>(saved.mode);
+  const [preset, setPreset] = useState<ToastmastersPreset>(saved.preset);
   const [persona, setPersona] = useState<PersonaId>(() => loadStoredPersona());
-  const [headphones, setHeadphones] = useState(false);
-  const [timingChimes, setTimingChimes] = useState(false);
+  const [headphones, setHeadphones] = useState(saved.headphones);
+  const [timingChimes, setTimingChimes] = useState(saved.timingChimes);
   const [readinessOpen, setReadinessOpen] = useState(false);
   const [topicHint, setTopicHint] = useState(false);
   const [startAttempted, setStartAttempted] = useState(false);
@@ -99,6 +101,11 @@ export function HomePage() {
   useEffect(() => {
     if (!blockReason) setStartAttempted(false);
   }, [blockReason]);
+
+  useEffect(() => {
+    const deviceId = mic.selectedMic === "default" ? saved.deviceId : mic.selectedMic;
+    saveHomePrefs({ mode, preset, headphones, timingChimes, deviceId });
+  }, [mode, preset, headphones, timingChimes, mic.selectedMic, saved.deviceId]);
 
   function selectMode(next: SessionMode) {
     topic.reset();
@@ -178,7 +185,9 @@ export function HomePage() {
           label={summary.label}
           onToggle={() => setReadinessOpen((open) => !open)}
         />
-        <span className="faint home-local-note">Everything runs on this computer.</span>
+        <span className="faint home-local-note">
+          A personal tool for practising out loud. Everything runs on this computer.
+        </span>
       </div>
 
       {readinessOpen && (
@@ -242,6 +251,9 @@ export function HomePage() {
             <button className="btn primary big" type="button" onClick={handleStart}>
               Start session
             </button>
+            {mode === "system_design" && !startMessage && (
+              <span className="dim small">Up to 1 hour</span>
+            )}
             {startMessage && (
               <span className="home-inline-msg" role="alert">
                 {startMessage}
@@ -260,12 +272,6 @@ export function HomePage() {
 
         <HomeSideCards sessions={sessions} />
       </div>
-
-      <p className="faint small">
-        Buddy is a personal tool for practising system design interviews and Toastmasters speeches
-        with a voice agent that runs fully on this Mac: speech in, speech out, local models, no
-        cloud.
-      </p>
 
       {toast && (
         <div className="toast" role="status">

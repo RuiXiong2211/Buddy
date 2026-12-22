@@ -18,7 +18,7 @@ import { TranscriptCard } from "../components/review/TranscriptCard";
 import { ReviewChatPanel } from "../components/ReviewChatPanel";
 import { ReviewOverview } from "../components/ReviewOverview";
 import { ReviewWorkSection } from "../components/ReviewWorkSection";
-import { ScorecardPanel, useScorecardPolling } from "../components/ScorecardPanel";
+import { useScorecardPolling } from "../components/ScorecardStatus";
 import { ScoringStatusBanner } from "../components/ScoringStatusBanner";
 import { SessionAudioPlayer, hasPlayableAudio } from "../components/SessionAudioPlayer";
 import { useMountedRef } from "../hooks/useMountedRef";
@@ -38,9 +38,8 @@ const MOCK_TABS: Array<ReviewTab<DetailTab>> = [
 const REAL_TABS: Array<ReviewTab<DetailTab>> = [
   { id: "overview", label: "Overview" },
   { id: "transcript", label: "Transcript" },
-  { id: "chat", label: "Chat" },
-  { id: "scorecard", label: "Scorecard" },
   { id: "work", label: "Notes and diagram" },
+  { id: "chat", label: "Chat" },
   { id: "image", label: "Image review" },
 ];
 
@@ -133,30 +132,28 @@ export function ReviewSystemDesignPage() {
           retryError={scorecardPolling.retryError}
           retrying={scorecardPolling.retrying}
           onRetry={scorecardPolling.handleRetry}
-          targetTabLabel="Scorecard"
-          isTargetTabActive={activeTab === "scorecard" || activeTab === "overview"}
-          onOpenTargetTab={() => openTab("scorecard")}
+          targetTabLabel="Overview"
+          isTargetTabActive={activeTab === "overview"}
+          onOpenTargetTab={() => openTab("overview")}
         />
       )}
 
       <ReviewTabs tabs={tabs} active={activeTab} onSelect={openTab} />
 
       {activeTab === "overview" && !isMock && (
-        <>
-          {hasPlayableAudio(detail.audio) && sessionPlayer}
-          <ReviewOverview
-            detail={detail}
-            canSeek={(n) => {
-              const turn = detail.turns[n - 1];
-              return Boolean(turn) && transcript.audio.isSeekable(turn);
-            }}
-            onSeekTurn={(n) => transcript.audio.playTurn(detail.turns[n - 1])}
-            onRetry={scorecardPolling.handleRetry}
-            retrying={scorecardPolling.retrying}
-            retryError={scorecardPolling.retryError}
-            onSelectTurn={showTurn}
-          />
-        </>
+        <ReviewOverview
+          detail={detail}
+          player={hasPlayableAudio(detail.audio) && sessionPlayer}
+          canSeek={(n) => {
+            const turn = detail.turns[n - 1];
+            return Boolean(turn) && transcript.audio.isSeekable(turn);
+          }}
+          onSeekTurn={(n) => transcript.audio.playTurn(detail.turns[n - 1])}
+          onRetry={scorecardPolling.handleRetry}
+          retrying={scorecardPolling.retrying}
+          retryError={scorecardPolling.retryError}
+          onSelectTurn={showTurn}
+        />
       )}
 
       {activeTab === "transcript" && (
@@ -190,18 +187,7 @@ export function ReviewSystemDesignPage() {
 
       {activeTab === "chat" && !isMock && <ReviewChatPanel sessionId={detail.session.id} />}
 
-      {activeTab === "scorecard" &&
-        (isMock ? (
-          <ExampleScorecard detail={detail} />
-        ) : (
-          <ScorecardPanel
-            scorecard={detail.scorecard}
-            onRetry={scorecardPolling.handleRetry}
-            onSelectTurn={showTurn}
-            retrying={scorecardPolling.retrying}
-            retryError={scorecardPolling.retryError}
-          />
-        ))}
+      {activeTab === "scorecard" && <ExampleScorecard detail={detail} />}
 
       {activeTab === "work" && (
         <ReviewWorkSection

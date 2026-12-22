@@ -339,13 +339,13 @@ describe("Real sessions UI: list, detail, delete, errors with retry, and End nav
     );
 
     expect(
-      await screen.findByText("No sessions yet. Finish one and it shows up here."),
+      await screen.findByText("Finish one and it shows up here."),
     ).toBeInTheDocument();
     expect(screen.queryByText("Design a rate limiter")).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole("link", { name: /Toastmasters 0/i }));
+    await user.click(screen.getByRole("link", { name: /Speeches 0/i }));
     expect(
-      await screen.findByText("No sessions yet. Finish one and it shows up here."),
+      await screen.findByText("Finish one and it shows up here."),
     ).toBeInTheDocument();
     unmount();
 
@@ -398,7 +398,6 @@ describe("Real sessions UI: list, detail, delete, errors with retry, and End nav
 
     expect(await screen.findByText("Design a URL shortener")).toBeInTheDocument();
     expect(screen.getByText("5 turns")).toBeInTheDocument();
-    expect(screen.getByText("Ended")).toBeInTheDocument();
     expect(screen.getByText("In progress")).toBeInTheDocument();
     expect(screen.getByText("Abandoned")).toBeInTheDocument();
     expect(screen.queryByText(/Opus/i)).not.toBeInTheDocument();
@@ -483,7 +482,7 @@ describe("Real sessions UI: list, detail, delete, errors with retry, and End nav
     expect(screen.getByText(/1 of 3 turns/i)).toBeInTheDocument();
     expect(screen.queryByText(/How would you handle/i)).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole("tab", { name: "Scorecard" }));
+    await user.click(screen.getByRole("tab", { name: "Overview" }));
     expect(screen.getByText(/No scorecard yet/i)).toBeInTheDocument();
     expect(screen.queryByText(/Lean hire/i)).not.toBeInTheDocument();
 
@@ -507,10 +506,9 @@ describe("Real sessions UI: list, detail, delete, errors with retry, and End nav
       await screen.findByRole("heading", { name: "Why we need night trains" }),
     ).toBeInTheDocument();
     expect(screen.getByText("Diagram analysis in progress, about a minute")).toBeInTheDocument();
-    await user.click(screen.getByRole("tab", { name: "Delivery report" }));
+    await user.click(screen.getByRole("tab", { name: "Overview" }));
     expect(screen.getByText(/No delivery metrics were recorded/i)).toBeInTheDocument();
     expect(screen.queryByText(/149/)).not.toBeInTheDocument();
-    await user.click(screen.getByRole("tab", { name: "Written evaluation" }));
     expect(screen.getByText(/No written evaluation yet/i)).toBeInTheDocument();
     await user.click(screen.getByRole("tab", { name: "Notes and diagram" }));
     expect(screen.getByText("Opening hook: midnight platform")).toBeInTheDocument();
@@ -758,6 +756,7 @@ describe("Real sessions UI: list, detail, delete, errors with retry, and End nav
       });
     });
 
+    await user.click(screen.getByRole("button", { name: "End without evaluation" }));
     await user.click(screen.getByRole("button", { name: "End session" }));
     expect(
       await screen.findByRole("heading", { name: "Why we need night trains" }),

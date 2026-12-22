@@ -212,7 +212,7 @@ describe("Persona selector, Live header, and Review label", () => {
       "true",
     );
 
-    await user.type(screen.getByPlaceholderText(/Type your own/i), "Design a search engine");
+    await user.type(screen.getByPlaceholderText(/Type a topic/i), "Design a search engine");
     const startButton = screen.getByRole("button", { name: "Start session" });
     await waitFor(() =>
       expect(screen.getByTestId("readiness-badge")).toHaveTextContent(/^Ready/),
@@ -252,7 +252,7 @@ describe("Persona selector, Live header, and Review label", () => {
     expect(screen.queryByRole("button", { name: /^Strict\b/i })).not.toBeInTheDocument();
     expect(screen.queryByText("Interviewer style")).not.toBeInTheDocument();
 
-    await user.type(screen.getByPlaceholderText(/Type your own/i), "My speech");
+    await user.type(screen.getByPlaceholderText(/Type a topic/i), "My speech");
     const startButton = screen.getByRole("button", { name: "Start session" });
     await waitFor(() =>
       expect(screen.getByTestId("readiness-badge")).toHaveTextContent(/^Ready/),

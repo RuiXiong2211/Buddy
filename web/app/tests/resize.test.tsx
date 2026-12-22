@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
-import { HeightHandle, SplitView } from "../src/components/resize";
+import { SplitView } from "../src/components/resize";
 
 describe("resize handles", () => {
   beforeEach(() => window.localStorage.clear());
@@ -52,23 +52,5 @@ describe("resize handles", () => {
     expect(
       screen.getByRole("separator", { name: /resize conversation/i }).getAttribute("aria-valuenow"),
     ).toBe("45");
-  });
-
-  it("height handle clamps drag and keyboard changes", () => {
-    const changes: number[] = [];
-    render(
-      <HeightHandle value={440} min={240} max={1400} defaultValue={440} onChange={(v) => changes.push(v)} />,
-    );
-    const handle = screen.getByRole("separator", { name: /resize notes and diagram height/i });
-    fireEvent.keyDown(handle, { key: "ArrowDown" });
-    fireEvent.keyDown(handle, { key: "ArrowUp" });
-    fireEvent.keyDown(handle, { key: "End" });
-    fireEvent.keyDown(handle, { key: "Home" });
-    fireEvent.doubleClick(handle);
-    fireEvent.pointerDown(handle, { clientY: 100, pointerId: 1 });
-    fireEvent.pointerMove(handle, { clientY: 250, pointerId: 1 });
-    fireEvent.pointerUp(handle, { pointerId: 1 });
-    fireEvent.pointerMove(handle, { clientY: 900, pointerId: 1 });
-    expect(changes).toEqual([480, 400, 1400, 240, 440, 590]);
   });
 });

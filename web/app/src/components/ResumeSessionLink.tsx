@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import type { SessionListItem } from "../api";
+import { savedAudioSetup } from "../utils/home-prefs";
 
 export function liveResumePath(session: Pick<SessionListItem, "mode">): string {
   return session.mode === "toastmasters" ? "/live/toastmasters" : "/live/system-design";
@@ -21,6 +22,7 @@ export function ResumeSessionLink({ session, className, children }: ResumeSessio
         sessionId: session.id,
         topic: session.title,
         ...(session.persona ? { persona: session.persona } : {}),
+        ...savedAudioSetup(),
         autoStart: true,
       }}
     >

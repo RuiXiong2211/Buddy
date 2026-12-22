@@ -201,6 +201,53 @@ describe("SessionClient against fake-server", () => {
     await waitFor(() => latest.timerSignals.includes("wrap_up"));
   });
 
+  it.each([
+    ["resumes a session that was left paused", "resume", false, 1],
+    ["leaves a restoring session to the server", "resume", true, 0],
+    ["keeps a new session as the server reports it", "new", false, 0],
+  ] as const)("%s", (_name, action, restoring, expected) => {
+    const sent: string[] = [];
+    const ws = {
+      readyState: 1,
+      binaryType: "arraybuffer",
+      onopen: null,
+      onmessage: null,
+      onclose: null,
+      onerror: null,
+      send: (data: unknown) => void (typeof data === "string" && sent.push(data)),
+      close: () => undefined,
+    } as unknown as WebSocketLike;
+    const client = new SessionClient({
+      url: "ws://127.0.0.1/ws",
+      mode: "system_design",
+      action,
+      sessionId: action === "resume" ? "s1" : undefined,
+      playback: new AudioPlaybackController({ enableWebAudio: false }),
+      webSocketFactory: () => ws,
+      heartbeatIntervalMs: 0,
+    });
+    clients.push(client);
+    client.connect();
+    const welcome = {
+      type: "session.welcome",
+      session_id: "s1",
+      mode: "system_design",
+      state: "paused",
+      server_seq: 0,
+      last_acked_client_seq: 0,
+      session_ms: 0,
+      warnings: [],
+      restoring,
+    };
+    const resumes = () => sent.filter((item) => item.includes("session.resume")).length;
+    ws.onmessage?.({ data: JSON.stringify(welcome) } as never);
+    expect(resumes()).toBe(expected);
+    expect(client.getState().state).toBe(expected ? "active_listening" : "paused");
+
+    ws.onmessage?.({ data: JSON.stringify(welcome) } as never);
+    expect(resumes()).toBe(expected);
+  });
+
   it("does not auto-reconnect when superseded with close code 4001", async () => {
     const server = createFakeServer({ port: 0 });
     servers.push(server);

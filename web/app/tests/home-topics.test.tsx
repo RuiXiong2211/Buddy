@@ -84,7 +84,7 @@ describe("HomePage topic picker (select, suggest, randomise)", () => {
     const firstChip = await screen.findByRole("button", { name: "Design a URL shortener" });
     fireEvent.click(firstChip);
     const topicInput = screen.getByPlaceholderText(
-      "Type your own, or generate one",
+      "Type a topic or a theme",
     ) as HTMLInputElement;
     expect(topicInput.value).toBe("Design a URL shortener");
 
@@ -135,7 +135,7 @@ describe("HomePage topic picker (select, suggest, randomise)", () => {
     renderHome(api);
 
     const topicInput = screen.getByPlaceholderText(
-      "Type your own, or generate one",
+      "Type a topic or a theme",
     ) as HTMLInputElement;
     fireEvent.change(topicInput, { target: { value: "Design a distributed rate limiter" } });
 
@@ -183,25 +183,26 @@ describe("HomePage topic picker (select, suggest, randomise)", () => {
 
     renderHome(api);
     const topicInput = screen.getByPlaceholderText(
-      "Type your own, or generate one",
+      "Type a topic or a theme",
     ) as HTMLInputElement;
 
-    const genBtn = screen.getByRole("button", { name: "Generate with the local model" });
+    fireEvent.change(topicInput, { target: { value: "telemetry" } });
+    const genBtn = screen.getByRole("button", { name: "Write one for me" });
     fireEvent.click(genBtn);
     await waitFor(() => {
       expect(topicInput.value).toBe("Design a streaming telemetry pipeline");
     });
     expect(
-      screen.getByRole("button", { name: "Generate with the local model" }),
+      screen.getByRole("button", { name: "Write one for me" }),
     ).toBeTruthy();
 
-    fireEvent.click(screen.getByRole("button", { name: "Generate with the local model" }));
+    fireEvent.click(screen.getByRole("button", { name: "Write one for me" }));
     expect(
       await screen.findByText("Couldn't write a new topic, try again or type one"),
     ).toBeTruthy();
     expect(topicInput.value).toBe("Design a streaming telemetry pipeline");
 
-    fireEvent.click(screen.getByRole("button", { name: "Generate with the local model" }));
+    fireEvent.click(screen.getByRole("button", { name: "Write one for me" }));
     await waitFor(() => {
       expect(topicInput.value).toBe("Design a URL shortener");
     });
@@ -210,6 +211,7 @@ describe("HomePage topic picker (select, suggest, randomise)", () => {
       screen.getByText("Using the built-in list while a session is live"),
     ).toBeTruthy();
     expect(genCalls).toHaveLength(3);
+    expect(genCalls.map((call) => call.theme)).toEqual(["telemetry", "telemetry", "telemetry"]);
     expect(errorSpy).not.toHaveBeenCalled();
   });
 });

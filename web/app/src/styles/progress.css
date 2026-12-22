@@ -1,0 +1,190 @@
+.trend-bars {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: end;
+  min-height: 104px;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+  list-style: none;
+}
+
+.trend-bars li {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+}
+
+.trend-bars i,
+.skill-plot i {
+  display: block;
+  background: var(--accent);
+  border-radius: 4px 4px 0 0;
+}
+
+.trend-bars i {
+  width: 36px;
+}
+
+.trend-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.skills-trend {
+  display: grid;
+  gap: 12px;
+}
+
+.skills-trend h2 {
+  font-size: 1rem;
+}
+
+.skills-trend dl {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.skill-trend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.875rem;
+}
+
+.skill-trend dd {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 0;
+}
+
+.skill-trend b {
+  min-width: 1ch;
+  font-variant-numeric: tabular-nums;
+}
+
+.skill-plot {
+  display: flex;
+  gap: 2px;
+  height: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.skill-plot > span {
+  display: flex;
+  align-items: flex-end;
+  width: 14px;
+  height: 100%;
+}
+
+.skill-plot i {
+  width: 100%;
+  border-radius: 2px 2px 0 0;
+}
+
+.skill-plot i.missing {
+  height: 4px;
+  background: var(--fg-faint);
+  opacity: 0.6;
+}
+
+.review-list-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.review-list-grid:has(> .skills-trend) {
+  grid-template-columns: minmax(0, 1fr) 330px;
+}
+
+@media (max-width: 960px) {
+  .review-list-grid:has(> .skills-trend) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sess-main .sess.scored {
+  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+}
+
+.sess.scored .title,
+.sess.scored .stat,
+.sess.scored .meta {
+  grid-column: 2;
+}
+
+.sess.scored .side {
+  grid-column: 3;
+}
+
+.sess-score {
+  grid-row: 1 / span 3;
+  align-self: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sess-change {
+  font-size: 0.8125rem;
+  color: var(--fg-dim);
+}
+
+.review-list-bar {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.review-list-bar .tabs {
+  flex: 1 1 auto;
+}
+
+.review-list-bar input {
+  flex: 0 1 300px;
+  min-width: 220px;
+}
+
+.review-list-empty {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 20px 16px;
+}
+
+.review-list-empty h2 {
+  font-size: 1rem;
+}
+
+@media (max-width: 560px) {
+  .sess-main {
+    flex-wrap: wrap;
+  }
+
+  .sess-main .sess {
+    flex: 1 1 250px;
+  }
+
+  .sess-actions {
+    margin-left: auto;
+  }
+
+  .review-list-bar input {
+    flex: 1 1 100%;
+  }
+
+  .sess-main .sess.scored {
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+  }
+
+  .sess.scored .side {
+    grid-column: 2;
+  }
+}

@@ -11,11 +11,11 @@ test("review list", async ({ page, browser }) => {
   await audit(page, "review list");
 
   await check("mode filters", async () => {
-    await page.getByRole("link", { name: /^Toastmasters/ }).click();
+    await page.getByRole("link", { name: /^Speeches/ }).click();
     await page.waitForTimeout(800);
     const tm = await page.locator(tmRows).count();
     const sdInTm = await page.locator(sdRows).count();
-    await page.getByRole("link", { name: /^System design/ }).click();
+    await page.getByRole("link", { name: /^Interviews/ }).click();
     await page.waitForTimeout(800);
     const sd = await page.locator(sdRows).count();
     assert(tm > 0 && sd > 0 && sdInTm === 0, `tm=${tm} sd=${sd} sdInTm=${sdInTm}`);
@@ -40,13 +40,16 @@ test("review list", async ({ page, browser }) => {
   });
 
   await check("Delete session removes it", async () => {
-    const deleteButtons = page.getByRole("button", { name: /^Delete / });
-    const before = await deleteButtons.count();
-    const target = page.getByRole("button", { name: /^Delete Design a lighthouse monitoring service/ });
-    await ((await target.count()) ? target.first() : deleteButtons.last()).click();
+    const rows = page.locator(".sess-item");
+    const before = await rows.count();
+    const target = rows.filter({ hasText: "Design a lighthouse monitoring service" });
+    const row = (await target.count()) ? target.first() : rows.last();
+    await row.locator("summary").click();
+    await audit(page, "review list with a menu open");
+    await row.getByRole("button", { name: /^Delete / }).click();
     const confirm = page.getByRole("button", { name: /^(Delete|Delete session|Yes, delete)$/ });
     if (await confirm.count()) await confirm.last().click();
-    await expect(deleteButtons).toHaveCount(before - 1);
+    await expect(rows).toHaveCount(before - 1);
   });
 
   await check("Resume reopens a paused session", async () => {

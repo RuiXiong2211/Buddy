@@ -40,4 +40,18 @@ describe("InterviewClock", () => {
     });
     expect(screen.getByTestId("interview-clock")).toHaveTextContent("1:00:05");
   });
+
+  it("uses the drill length for the limit and the warning", () => {
+    render(<InterviewClock initialSeconds={539} active limitMinutes={10} />);
+    expect(screen.getByLabelText("Active time, of 10 minutes")).toHaveTextContent("/ 10 min");
+    expect(screen.queryByTestId("wrap-up-banner")).not.toBeInTheDocument();
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(screen.getByTestId("wrap-up-banner")).toHaveTextContent("1 minute left.");
+    act(() => {
+      vi.advanceTimersByTime(60000);
+    });
+    expect(screen.getByTestId("time-up-banner")).toBeInTheDocument();
+  });
 });

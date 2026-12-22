@@ -13,8 +13,8 @@ import {
   type WrittenEvaluation,
 } from "../src/api";
 import { DeliveryReportPanel } from "../src/components/DeliveryReportPanel";
-import { ScorecardPanel } from "../src/components/ScorecardPanel";
-import { WrittenEvaluationPanel } from "../src/components/WrittenEvaluationPanel";
+import { ScorecardStatus } from "../src/components/ScorecardStatus";
+import { EvaluationCards, EvaluationStatus } from "../src/components/WrittenEvaluationPanel";
 import { HomePage } from "../src/pages/HomePage";
 import { LiveToastmastersPage } from "../src/pages/LiveToastmastersPage";
 import { ReviewSystemDesignPage } from "../src/pages/ReviewSystemDesignPage";
@@ -204,40 +204,58 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("ScorecardPanel, DeliveryReportPanel, and WrittenEvaluationPanel", () => {
-  it("renders scorecard for every status, XSS literally, evidence quotes, and 3 drills", () => {
+describe("ScorecardStatus, DeliveryReportPanel, and the written evaluation", () => {
+  it("renders every scorecard status", () => {
     const onRetry = vi.fn();
-    const { rerender, container } = render(<ScorecardPanel scorecard={{ status: "pending" }} />);
+    const { rerender } = render(<ScorecardStatus scorecard={{ status: "pending" }} />);
     expect(screen.getByText("Scoring in progress, about a minute")).toBeInTheDocument();
 
-    rerender(<ScorecardPanel scorecard={{ status: "running" }} />);
+    rerender(<ScorecardStatus scorecard={{ status: "running" }} />);
     expect(screen.getByText("Scoring in progress, about a minute")).toBeInTheDocument();
 
     rerender(
-      <ScorecardPanel
+      <ScorecardStatus
         scorecard={{ status: "skipped", reason: "Too little was said to score this session" }}
       />,
     );
     expect(screen.getByText("Too little was said to score this session")).toBeInTheDocument();
 
     rerender(
-      <ScorecardPanel scorecard={{ status: "failed", error: "timeout" }} onRetry={onRetry} />,
+      <ScorecardStatus scorecard={{ status: "failed", error: "timeout" }} onRetry={onRetry} />,
     );
     fireEvent.click(screen.getByRole("button", { name: "Retry" }));
     expect(onRetry).toHaveBeenCalledTimes(1);
 
-    rerender(<ScorecardPanel scorecard={{ status: "none" }} />);
+    rerender(<ScorecardStatus scorecard={{ status: "none" }} />);
     expect(screen.getByText(/No scorecard yet/i)).toBeInTheDocument();
 
-    rerender(<ScorecardPanel scorecard={makeDoneScorecard()} />);
-    expect(screen.getByTestId("overall-bar")).toHaveTextContent("Meets bar");
-    expect(screen.getByTestId("overall-score")).toHaveTextContent("3.8 / 5");
-    expect(screen.getByText("Not covered")).toBeInTheDocument();
+  });
+
+  it("shows the verdict, evidence and drills on Overview, with model text rendered literally", async () => {
+    const api = {
+      ...createMockApi({ delayMs: 0 }),
+      getSession: async () => makeSdDetail(makeDoneScorecard()),
+      listSessions: async () => [],
+    };
+    const { container } = render(
+      <ApiContext.Provider value={api}>
+        <MemoryRouter initialEntries={["/review/system-design/x"]}>
+          <Routes>
+            <Route path="/review/system-design/:id" element={<ReviewSystemDesignPage />} />
+          </Routes>
+        </MemoryRouter>
+      </ApiContext.Provider>,
+    );
+    expect(await screen.findByTestId("ov-overall-bar")).toHaveTextContent("Meets bar");
+    expect(screen.getByTestId("ov-overall-score")).toHaveTextContent("3.8 / 5");
+    expect(screen.getByText(/<script>alert\(1\)<\/script>/)).toBeInTheDocument();
+    expect(screen.getByText("not covered")).toBeInTheDocument();
+    expect(screen.getByText("State durability SLOs.")).toBeInTheDocument();
+    expect(screen.getByText(/could not be verified verbatim/)).toBeInTheDocument();
     expect(screen.getAllByText(/Turn 1/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText("QPS & storage drill")).toBeInTheDocument();
     expect(screen.getByText("Algorithm matrix")).toBeInTheDocument();
     expect(screen.getByText("Hot-key drill")).toBeInTheDocument();
-    expect(container.querySelector(".scorecard-drills")).not.toBeNull();
     expect(container.querySelector("script")).toBeNull();
     expect(container.querySelector("img")).toBeNull();
   });
@@ -276,7 +294,7 @@ describe("ScorecardPanel, DeliveryReportPanel, and WrittenEvaluationPanel", () =
     await act(async () => {
       await vi.advanceTimersByTimeAsync(3000);
     });
-    expect(screen.getByTestId("overall-bar")).toHaveTextContent("Meets bar");
+    expect(screen.getByTestId("ov-overall-bar")).toHaveTextContent("Meets bar");
 
     const callsAfterDone = getSession.mock.calls.length;
     await act(async () => {
@@ -286,7 +304,7 @@ describe("ScorecardPanel, DeliveryReportPanel, and WrittenEvaluationPanel", () =
     unmount();
   });
 
-  it("renders DeliveryReportPanel and WrittenEvaluationPanel with polling and retry", async () => {
+  it("renders DeliveryReportPanel and the written evaluation with polling and retry", async () => {
     render(<DeliveryReportPanel metrics={makeMetrics()} />);
     expect(screen.getByText("Within target window")).toBeInTheDocument();
     expect(screen.getByText("132.6")).toBeInTheDocument();
@@ -298,7 +316,7 @@ describe("ScorecardPanel, DeliveryReportPanel, and WrittenEvaluationPanel", () =
 
     const retryFn = vi.fn();
     render(
-      <WrittenEvaluationPanel
+      <EvaluationCards
         evaluation={{
           status: "done",
           commend_1: "Strong opening.",
@@ -310,10 +328,10 @@ describe("ScorecardPanel, DeliveryReportPanel, and WrittenEvaluationPanel", () =
       />,
     );
     expect(screen.getByText("Strong opening.")).toBeInTheDocument();
-    expect(screen.getByText("Pause silently.")).toBeInTheDocument();
+    expect(screen.getByText("Trim fillers.")).toBeInTheDocument();
 
     render(
-      <WrittenEvaluationPanel
+      <EvaluationStatus
         evaluation={{ status: "failed", error: "timeout" }}
         onRetry={retryFn}
       />,
@@ -429,7 +447,7 @@ describe("ScorecardPanel, DeliveryReportPanel, and WrittenEvaluationPanel", () =
       });
     });
 
-    fireEvent.click(screen.getByRole("button", { name: "Finish speech" }));
+    fireEvent.click(screen.getByRole("button", { name: "Finish and hear evaluation" }));
     await act(async () => {
       ws.emit({ type: "speech.metrics", metrics: makeMetrics() });
       ws.emit({

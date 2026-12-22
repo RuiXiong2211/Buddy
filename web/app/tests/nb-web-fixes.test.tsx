@@ -115,7 +115,7 @@ describe("HomePage health polling", () => {
       screen.getByText("Scoring your session, back in about a minute"),
     ).toBeInTheDocument();
 
-    fireEvent.change(screen.getByPlaceholderText("Type your own, or generate one"), {
+    fireEvent.change(screen.getByPlaceholderText("Type a topic or a theme"), {
       target: { value: "Design a distributed lock" },
     });
     await act(async () => {
@@ -343,10 +343,8 @@ describe("Favicon, phone-width placeholders, and WPM label", () => {
       </ApiContext.Provider>,
     );
 
-    const themeInput = (await screen.findByLabelText(
-      "Theme for the generated topic (optional)",
-    )) as HTMLInputElement;
-    expect(themeInput.placeholder.length).toBeLessThanOrEqual(32);
+    const topicInput = (await screen.findByLabelText("Topic")) as HTMLInputElement;
+    expect(topicInput.placeholder.length).toBeLessThanOrEqual(32);
 
     cleanup();
 

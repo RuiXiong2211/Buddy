@@ -125,7 +125,7 @@ describe("Live pages lifecycle and honest Toastmasters Finish speech", () => {
     errorSpy.mockRestore();
   });
 
-  it("unmount ends an active Toastmasters session once and StrictMode remount does not", async () => {
+  it("unmount pauses an active Toastmasters session once and StrictMode remount does not", async () => {
     const api = createMockApi({ delayMs: 0 });
     const { unmount } = render(
       <StrictMode>
@@ -160,11 +160,12 @@ describe("Live pages lifecycle and honest Toastmasters Finish speech", () => {
     unmount();
 
     await waitFor(() => {
-      expect(ws.sent.filter((m) => m.type === "session.end")).toHaveLength(1);
+      expect(ws.sent.filter((m) => m.type === "session.pause")).toHaveLength(1);
     });
+    expect(ws.sent.filter((m) => m.type === "session.end")).toHaveLength(0);
   });
 
-  it("unmount ends an active System Design session once and StrictMode remount does not", async () => {
+  it("unmount pauses an active System Design session once and StrictMode remount does not", async () => {
     const api = createMockApi({ delayMs: 0 });
     const { unmount } = render(
       <StrictMode>
@@ -198,8 +199,9 @@ describe("Live pages lifecycle and honest Toastmasters Finish speech", () => {
     unmount();
 
     await waitFor(() => {
-      expect(ws.sent.filter((m) => m.type === "session.end")).toHaveLength(1);
+      expect(ws.sent.filter((m) => m.type === "session.pause")).toHaveLength(1);
     });
+    expect(ws.sent.filter((m) => m.type === "session.end")).toHaveLength(0);
   });
 
   it("Toastmasters Finish speech with zero turns shows honest info message and no canned text or Ask a question", async () => {
@@ -213,8 +215,7 @@ describe("Live pages lifecycle and honest Toastmasters Finish speech", () => {
       </ApiContext.Provider>,
     );
 
-    const titleInput = screen.getByRole("textbox", { name: "Speech title" });
-    expect(titleInput).toHaveValue("");
+    expect(screen.getByRole("heading", { name: "Untitled speech" })).toBeInTheDocument();
     expect(screen.queryByText("149")).not.toBeInTheDocument();
     expect(screen.queryByText("14")).not.toBeInTheDocument();
 
@@ -233,7 +234,7 @@ describe("Live pages lifecycle and honest Toastmasters Finish speech", () => {
       });
     });
 
-    await user.click(screen.getByRole("button", { name: "Finish speech" }));
+    await user.click(screen.getByRole("button", { name: "Finish and hear evaluation" }));
     expect(ws.sent.some((m) => m.type === "toastmasters.finish_speech")).toBe(true);
 
     act(() => {
@@ -281,7 +282,7 @@ describe("Live pages lifecycle and honest Toastmasters Finish speech", () => {
       });
     });
 
-    await user.click(screen.getByRole("button", { name: "Finish speech" }));
+    await user.click(screen.getByRole("button", { name: "Finish and hear evaluation" }));
 
     act(() => {
       ws.emit({
