@@ -90,24 +90,13 @@ def _normalize_text(text: str) -> str:
     return " ".join(text.lower().split())
 
 
-def _build_corpus(transcript: Sequence[Mapping[str, Any]], notes: str = "") -> str:
-    parts: list[str] = []
-    for entry in transcript:
-        text = entry.get("text")
-        if isinstance(text, str) and text.strip():
-            parts.append(text)
-    if notes.strip():
-        parts.append(notes)
-    return _normalize_text(" ".join(parts))
-
-
-def _build_user_corpus(transcript: Sequence[Mapping[str, Any]]) -> str:
+def _build_user_corpus(transcript: Sequence[Mapping[str, Any]], notes: str = "") -> str:
     parts = [
         str(entry.get("text", ""))
         for entry in transcript
         if entry.get("speaker") == "user" and isinstance(entry.get("text"), str)
     ]
-    return _normalize_text(" ".join(parts))
+    return _normalize_text(" ".join([*parts, notes]))
 
 
 def _resolve_evidence_turn(turn: int, norm_quote: str, turn_texts: Sequence[str]) -> int:
@@ -235,9 +224,11 @@ def parse_and_validate_scorecard(
     raw_axes = data.get("axes")
     if not isinstance(raw_axes, list) or len(raw_axes) != len(SCORECARD_AXIS_IDS):
         raise ScoreValidationError("axes must be a list of exactly 6 items")
-    corpus = _build_corpus(transcript, notes)
+    corpus = _build_user_corpus(transcript, notes)
     turn_texts = [
-        _normalize_text(entry["text"]) if isinstance(entry.get("text"), str) else ""
+        _normalize_text(entry["text"])
+        if entry.get("speaker") == "user" and isinstance(entry.get("text"), str)
+        else ""
         for entry in transcript
     ]
     by_id: dict[str, dict[str, Any]] = {}

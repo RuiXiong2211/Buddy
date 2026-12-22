@@ -267,3 +267,23 @@ def test_scorecard_evidence_turn_is_resolved_to_matching_transcript_line() -> No
         {"turn": 4, "quote": "stateless API servers with a Redis cache"}
     ]
     assert by_id["scaling"]["evidence"] == [{"turn": 6, "quote": "shard PostgreSQL by tenant id"}]
+
+
+def test_scorecard_evidence_never_quotes_the_interviewer() -> None:
+    transcript = [
+        {"speaker": "user", "text": "We need a clear picture of the read-heavy workload."},
+        {"speaker": "agent", "text": "That gives us a clear picture of the scale."},
+        {"speaker": "agent", "text": "So you need a clear picture first."},
+    ]
+    payload = _sample_scorecard_dict()
+    for axis in payload["axes"]:
+        axis["evidence"] = []
+    payload["axes"][0]["evidence"] = [
+        {"turn": 2, "quote": "That gives us a clear picture of the scale"}
+    ]
+    payload["axes"][1]["evidence"] = [{"turn": 3, "quote": "need a clear picture"}]
+    parsed = parse_and_validate_scorecard(json.dumps(payload), transcript=transcript)
+    first, second = parsed["axes"][:2]
+    assert first["evidence"] == []
+    assert first["evidence_unverified"] is True
+    assert second["evidence"] == [{"turn": 1, "quote": "need a clear picture"}]
