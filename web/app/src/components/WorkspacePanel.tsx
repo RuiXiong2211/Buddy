@@ -1,5 +1,4 @@
 import {
-  type CSSProperties,
   Suspense,
   forwardRef,
   lazy,
@@ -9,41 +8,34 @@ import {
   useRef,
   useState,
 } from "react";
+import { flushSync } from "react-dom";
 import { useApi } from "../api";
 import { ServerWorkspaceStore, type WorkspaceStore } from "../store/workspace-store";
-import { HeightHandle, usePersistedNumber } from "./resize";
 import type { TldrawCanvasHandle } from "./TldrawCanvas";
 
 const LazyTldrawCanvas = lazy(() => import("./TldrawCanvas"));
 
-const HEIGHT_MIN = 240;
-const HEIGHT_MAX = 1400;
-const HEIGHT_DEFAULT = 560;
-
-const HEADING_CHIPS = [
-  "API and entities",
-  "Functional",
-  "Non-functional",
-  "High level design",
-  "Deep dives",
+const NOTE_SECTIONS = [
+  { label: "Functional", heading: "FUNCTIONAL REQUIREMENTS" },
+  { label: "Non-functional", heading: "NON-FUNCTIONAL REQUIREMENTS" },
+  { label: "API and entities", heading: "API AND ENTITIES" },
+  { label: "High level design", heading: "HIGH LEVEL DESIGN" },
+  { label: "Deep dives", heading: "DEEP DIVES" },
 ];
 
-const DEFAULT_NOTES = [
-  "API AND ENTITIES",
-  "- ",
-  "",
-  "FUNCTIONAL REQUIREMENTS",
-  "- ",
-  "",
-  "NON-FUNCTIONAL REQUIREMENTS",
-  "- ",
-  "",
-  "HIGH LEVEL DESIGN",
-  "- ",
-  "",
-  "DEEP DIVES",
-  "- ",
-].join("\n");
+const DEFAULT_NOTES = NOTE_SECTIONS.map(({ heading }) => `${heading}\n- `).join("\n\n");
+
+function sectionEnd(notes: string, heading: string): number | null {
+  const lines = notes.split("\n");
+  const start = lines.findIndex((line) => line.trim().toUpperCase() === heading);
+  if (start === -1) return null;
+  const next = lines.findIndex(
+    (line, idx) =>
+      idx > start && NOTE_SECTIONS.some((item) => item.heading === line.trim().toUpperCase()),
+  );
+  const section = lines.slice(0, next === -1 ? lines.length : next).join("\n");
+  return section.replace(/\n+$/, "").length;
+}
 
 export interface WorkspacePanelHandle {
   getSnapshot: () => unknown | null;
@@ -71,13 +63,6 @@ export const WorkspacePanel = forwardRef<WorkspacePanelHandle, WorkspacePanelPro
     const [notes, setNotes] = useState<string>(initialNotes);
     const [diagram, setDiagram] = useState<unknown | null>(null);
     const [saveStatus, setSaveStatus] = useState<"Saved" | "Saving…" | "Not saved">("Saved");
-    const [height, setHeight] = usePersistedNumber(
-      "va.workspace.height",
-      HEIGHT_DEFAULT,
-      HEIGHT_MIN,
-      HEIGHT_MAX,
-    );
-
     const canvasRef = useRef<TldrawCanvasHandle | null>(null);
     const textareaRef = useRef<HTMLTextAreaElement | null>(null);
     const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -179,16 +164,25 @@ export const WorkspacePanel = forwardRef<WorkspacePanelHandle, WorkspacePanelPro
       scheduleSave(value, latestDiagramRef.current);
     }
 
-    function handleInsertHeading(heading: string) {
-      const pre =
-        notes && !/\n\n$/.test(notes) ? (/\n$/.test(notes) ? "\n" : "\n\n") : "";
-      const next = `${notes}${pre}${heading.toUpperCase()}\n- `;
-      setNotes(next);
-      scheduleSave(next, latestDiagramRef.current);
-      const ta = textareaRef.current;
-      if (ta) {
-        ta.focus();
+    function goToSection(heading: string) {
+      const end = sectionEnd(notes, heading);
+      if (end !== null) {
+        placeCaret(end);
+        return;
       }
+      const kept = notes.replace(/\n+$/, "");
+      const next = `${kept}${kept ? "\n\n" : ""}${heading}\n- `;
+      flushSync(() => setNotes(next));
+      scheduleSave(next, latestDiagramRef.current);
+      placeCaret(next.length);
+    }
+
+    function placeCaret(position: number) {
+      const editor = textareaRef.current;
+      if (!editor) return;
+      editor.setSelectionRange(position, position);
+      editor.blur();
+      editor.focus();
     }
 
     function handleDiagramChange(snapshot: unknown) {
@@ -202,11 +196,7 @@ export const WorkspacePanel = forwardRef<WorkspacePanelHandle, WorkspacePanelPro
     }
 
     return (
-      <section
-        className="card ws"
-        aria-label="Notes and diagram"
-        style={{ "--ws-height": `${height}px` } as CSSProperties}
-      >
+      <section className="card ws" aria-label="Notes and diagram">
         <div className="row">
           <div className="seg" role="group" aria-label="Workspace">
             <button
@@ -233,14 +223,10 @@ export const WorkspacePanel = forwardRef<WorkspacePanelHandle, WorkspacePanelPro
           className="stack"
           style={{ gap: 10, display: tab === "notes" ? undefined : "none" }}
         >
-          <div className="chips" aria-label="Insert a heading">
-            {HEADING_CHIPS.map((heading) => (
-              <button
-                key={heading}
-                type="button"
-                onClick={() => handleInsertHeading(heading)}
-              >
-                {heading}
+          <div className="chips" role="group" aria-label="Go to a section">
+            {NOTE_SECTIONS.map(({ label, heading }) => (
+              <button key={heading} type="button" onClick={() => goToSection(heading)}>
+                {label}
               </button>
             ))}
           </div>
@@ -281,13 +267,6 @@ export const WorkspacePanel = forwardRef<WorkspacePanelHandle, WorkspacePanelPro
             </p>
           </div>
         )}
-        <HeightHandle
-          value={height}
-          min={HEIGHT_MIN}
-          max={HEIGHT_MAX}
-          defaultValue={HEIGHT_DEFAULT}
-          onChange={setHeight}
-        />
       </section>
     );
   },

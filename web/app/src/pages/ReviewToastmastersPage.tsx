@@ -7,7 +7,6 @@ import {
   type ToastmastersTurn,
 } from "../api";
 import { AudioPlayer, type SeekMarker } from "../components/AudioPlayer";
-import { DeliveryReportPanel } from "../components/DeliveryReportPanel";
 import { DiagramAnalysisCard, useDiagramAnalysisPolling } from "../components/DiagramAnalysisCard";
 import { HighlightText } from "../components/HighlightText";
 import { ImageReviewSection } from "../components/ImageReviewSection";
@@ -20,16 +19,17 @@ import {
   resolveTab,
   type ReviewTab,
 } from "../components/review/ReviewChrome";
+import { SpeechOverview } from "../components/review/SpeechOverview";
 import { TranscriptCard } from "../components/review/TranscriptCard";
 import { ReviewChatPanel } from "../components/ReviewChatPanel";
 import { ReviewWorkSection } from "../components/ReviewWorkSection";
 import { ScoringStatusBanner } from "../components/ScoringStatusBanner";
-import { SessionAudioPlayer } from "../components/SessionAudioPlayer";
-import { WrittenEvaluationPanel, useWrittenEvalPolling } from "../components/WrittenEvaluationPanel";
+import { SessionAudioPlayer, hasPlayableAudio } from "../components/SessionAudioPlayer";
+import { useWrittenEvalPolling } from "../components/WrittenEvaluationPanel";
 import { useReviewSession, useReviewTranscript } from "../hooks/useReviewSession";
 import { turnMarkers } from "../hooks/useTranscriptAudio";
 
-type DetailTab = "transcript" | "chat" | "report" | "summary" | "work" | "image";
+type DetailTab = "overview" | "transcript" | "chat" | "report" | "summary" | "work" | "image";
 
 const MOCK_TABS: Array<ReviewTab<DetailTab>> = [
   { id: "transcript", label: "Transcript" },
@@ -39,11 +39,10 @@ const MOCK_TABS: Array<ReviewTab<DetailTab>> = [
 ];
 
 const REAL_TABS: Array<ReviewTab<DetailTab>> = [
+  { id: "overview", label: "Overview" },
   { id: "transcript", label: "Transcript" },
-  { id: "chat", label: "Chat" },
-  { id: "report", label: "Delivery report" },
-  { id: "summary", label: "Written evaluation" },
   { id: "work", label: "Notes and diagram" },
+  { id: "chat", label: "Chat" },
   { id: "image", label: "Image review" },
 ];
 
@@ -110,7 +109,10 @@ export function ReviewToastmastersPage() {
   const [playing, setPlaying] = useState(false);
 
   const tabs = tabsFor(detail);
-  const activeTab = detail ? resolveTab(tabs, searchParams.get("tab"), "transcript") : null;
+  const opensTranscript = Boolean(detail?.isMock || searchParams.get("turn"));
+  const activeTab = detail
+    ? resolveTab(tabs, searchParams.get("tab"), opensTranscript ? "transcript" : "overview")
+    : null;
   const transcript = useReviewTranscript(detail, searchParams, activeTab);
   const diagramPolling = useDiagramAnalysisPolling(api, id, detail, "toastmasters", setDetail);
   const writtenEvalPolling = useWrittenEvalPolling(api, id, detail, setDetail);
@@ -125,6 +127,15 @@ export function ReviewToastmastersPage() {
     setPos(seconds);
     setPlaying(true);
   };
+
+  const sessionPlayer = (
+    <SessionAudioPlayer
+      ref={transcript.audio.playerRef}
+      audio={detail.audio}
+      markers={turnMarkers(detail.turns)}
+      onPosition={transcript.audio.onPosition}
+    />
+  );
 
   return (
     <main className="wrap">
@@ -147,9 +158,9 @@ export function ReviewToastmastersPage() {
           retryError={writtenEvalPolling.retryError}
           retrying={writtenEvalPolling.retrying}
           onRetry={writtenEvalPolling.handleRetry}
-          targetTabLabel="Written evaluation"
-          isTargetTabActive={activeTab === "summary"}
-          onOpenTargetTab={() => openTab("summary")}
+          targetTabLabel="Overview"
+          isTargetTabActive={activeTab === "overview"}
+          onOpenTargetTab={() => openTab("overview")}
         />
       )}
 
@@ -170,14 +181,17 @@ export function ReviewToastmastersPage() {
         />
       )}
 
-      {!isMock && activeTab === "transcript" && (
-        <SessionAudioPlayer
-          ref={transcript.audio.playerRef}
-          audio={detail.audio}
-          markers={turnMarkers(detail.turns)}
-          onPosition={transcript.audio.onPosition}
+      {!isMock && activeTab === "overview" && (
+        <SpeechOverview
+          detail={detail}
+          player={hasPlayableAudio(detail.audio) && sessionPlayer}
+          onRetry={writtenEvalPolling.handleRetry}
+          retrying={writtenEvalPolling.retrying}
+          retryError={writtenEvalPolling.retryError}
         />
       )}
+
+      {!isMock && activeTab === "transcript" && sessionPlayer}
 
       {activeTab === "transcript" && (
         <TranscriptCard
@@ -196,24 +210,11 @@ export function ReviewToastmastersPage() {
         <ReviewChatPanel sessionId={detail.session.id} mode="toastmasters" />
       )}
 
-      {activeTab === "report" &&
-        (isMock ? (
-          <ExampleDeliveryReport detail={detail} onPlayFrom={playExampleFrom} />
-        ) : (
-          <DeliveryReportPanel metrics={detail.metrics} />
-        ))}
+      {activeTab === "report" && (
+        <ExampleDeliveryReport detail={detail} onPlayFrom={playExampleFrom} />
+      )}
 
-      {activeTab === "summary" &&
-        (isMock ? (
-          <ExampleWrittenEvaluation detail={detail} />
-        ) : (
-          <WrittenEvaluationPanel
-            evaluation={detail.writtenEvaluation}
-            onRetry={writtenEvalPolling.handleRetry}
-            retrying={writtenEvalPolling.retrying}
-            retryError={writtenEvalPolling.retryError}
-          />
-        ))}
+      {activeTab === "summary" && <ExampleWrittenEvaluation detail={detail} />}
 
       {activeTab === "work" && !isMock && (
         <ReviewWorkSection

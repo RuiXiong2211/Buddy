@@ -138,7 +138,7 @@ function makeApi(overrides: Partial<VoiceAgentApi> = {}, status = makeModelsStat
 }
 
 describe("QA fix UI behaviors", () => {
-  it("shows Review-page scoring banner across tabs on System Design and switches to Scorecard", async () => {
+  it("shows Review-page scoring banner across tabs on System Design and switches to Overview", async () => {
     const retryScorecard = vi.fn(async () => ({ status: "pending" as const }));
     const api = makeApi({
       getSession: vi.fn(async () => makeSdDetail("running")),
@@ -159,10 +159,10 @@ describe("QA fix UI behaviors", () => {
 
     const banner = await screen.findByTestId("scoring-status-banner");
     expect(banner).toHaveTextContent("Scoring in progress, about a minute");
-    const viewBtn = screen.getByRole("button", { name: "View Scorecard" });
+    const viewBtn = screen.getByRole("button", { name: "View Overview" });
     fireEvent.click(viewBtn);
     await waitFor(() => {
-      expect(screen.getByRole("tab", { name: "Scorecard" })).toHaveAttribute(
+      expect(screen.getByRole("tab", { name: "Overview" })).toHaveAttribute(
         "aria-selected",
         "true",
       );
@@ -179,7 +179,7 @@ describe("QA fix UI behaviors", () => {
     const { unmount } = render(
       <ApiContext.Provider value={apiFailed}>
         <ModelsProvider>
-          <MemoryRouter initialEntries={["/review/toastmasters/tm-1"]}>
+          <MemoryRouter initialEntries={["/review/toastmasters/tm-1?tab=transcript"]}>
             <Routes>
               <Route path="/review/toastmasters/:id" element={<ReviewToastmastersPage />} />
             </Routes>
@@ -200,7 +200,7 @@ describe("QA fix UI behaviors", () => {
     render(
       <ApiContext.Provider value={apiDone}>
         <ModelsProvider>
-          <MemoryRouter initialEntries={["/review/toastmasters/tm-1"]}>
+          <MemoryRouter initialEntries={["/review/toastmasters/tm-1?tab=transcript"]}>
             <Routes>
               <Route path="/review/toastmasters/:id" element={<ReviewToastmastersPage />} />
             </Routes>

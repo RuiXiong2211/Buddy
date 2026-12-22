@@ -11,7 +11,7 @@ import {
   watchErrors,
 } from "./helpers";
 
-const REVIEW_TABS = ["Delivery report", "Written evaluation", "Chat", "Image review", "Transcript"];
+const REVIEW_TABS = ["Overview", "Chat", "Image review", "Transcript"];
 
 async function startSpeech(page: Page, title: string, tableTopics: boolean) {
   await page.goto("/");
@@ -54,7 +54,7 @@ test("toastmasters speech: live to review", async ({ page, request }) => {
 
   await page.waitForTimeout(4000);
   await check("live: Finish speech shows the evaluation and tiles", async () => {
-    await page.getByRole("button", { name: /Finish speech/ }).click();
+    await page.getByRole("button", { name: /Finish and hear evaluation/ }).click();
     await page
       .getByRole("button", { name: /End session and open review/ })
       .waitFor({ timeout: 60_000 });
@@ -81,9 +81,25 @@ test("toastmasters speech: live to review", async ({ page, request }) => {
     await page.locator("audio").first().evaluate((a: HTMLAudioElement) => a.pause());
   });
 
+  await check("review: Try it again starts the same speech", async () => {
+    await page.getByRole("tab", { name: "Overview" }).click();
+    await page.getByRole("link", { name: "Try it again" }).click();
+    await page.waitForURL(/live\/toastmasters/);
+    await expect(page.getByRole("button", { name: "Finish and hear evaluation" })).toBeVisible({
+      timeout: 15_000,
+    });
+    await page.waitForTimeout(3000);
+    await page.getByRole("button", { name: "Leave" }).click();
+    await page.getByRole("button", { name: "Pause and leave" }).click();
+  });
+
   await check("live: End session without finishing", async () => {
     await startSpeech(page, `Why I keep a paper notebook ${STAMP}`, false);
     await page.waitForTimeout(3000);
+    await page.getByRole("button", { name: "End without evaluation" }).click();
+    await page.getByRole("button", { name: "Keep speaking" }).click();
+    assert(page.url().includes("/live/"), "ended without asking");
+    await page.getByRole("button", { name: "End without evaluation" }).click();
     await page.getByRole("button", { name: "End session", exact: true }).click();
     await page.waitForURL(/review/, { timeout: 20_000 });
   });

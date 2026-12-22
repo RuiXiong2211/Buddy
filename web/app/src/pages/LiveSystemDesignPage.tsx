@@ -6,11 +6,12 @@ import { listMicDevices, startMicCapture, type MicDeviceInfo } from "../audio/ca
 import { InlineLoadModelsButton, useModelsLoadedRetry } from "../components/InlineLoadModelsButton";
 import { InterviewClock } from "../components/InterviewClock";
 import { ConversationLog } from "../components/live/ConversationLog";
+import { LiveSettings } from "../components/live/LiveSettings";
+import { LiveConfirm, LiveHeader, type LiveQuestion } from "../components/live/LiveShell";
 import { LowPowerBanner } from "../components/LowPowerBanner";
 import { MicMeter, createMicLevelBus } from "../components/MicMeter";
 import { PersonaAvatar } from "../components/PersonaAvatar";
 import { SplitView } from "../components/resize";
-import { Select } from "../components/Select";
 import { WorkspacePanel, type WorkspacePanelHandle } from "../components/WorkspacePanel";
 import { useLiveSession } from "../hooks/useLiveSession";
 import { useResumeRestore } from "../hooks/useResumeRestore";
@@ -24,6 +25,7 @@ import {
 import { SessionClient, type SessionSnapshot } from "../protocol/session-client";
 import { errorMessage } from "../utils/errors";
 import { defaultWsUrl } from "../utils/format";
+import type { DrillRequest } from "../utils/drill";
 import { restoredTranscript } from "../utils/restore";
 
 interface LiveRouteState {
@@ -32,11 +34,11 @@ interface LiveRouteState {
   headphones?: boolean;
   sessionId?: string;
   deviceId?: string;
+  drill?: DrillRequest;
   autoStart?: boolean;
 }
 
 interface StateUi {
-  pill: string;
   cls: string;
   main: string;
   sub: string;
@@ -45,30 +47,44 @@ interface StateUi {
 }
 
 const STATE_UI: Record<string, StateUi> = {
-  idle: { pill: "Ready", cls: "", main: "Ready", sub: "Connect microphone to begin." },
+  idle: { cls: "", main: "Ready", sub: "Connect microphone to begin." },
   active_listening: {
-    pill: "Listening",
     cls: "accent",
     main: "Listening",
     sub: "Speak when you're ready.",
     meter: true,
   },
-  active_thinking: { pill: "Thinking", cls: "", main: "Thinking", sub: "Working on a reply." },
+  active_thinking: { cls: "", main: "Thinking", sub: "Working on a reply." },
   active_speaking: {
-    pill: "Speaking",
     cls: "accent",
     main: "Speaking",
     sub: "Start talking to interrupt.",
     wave: true,
   },
-  paused: { pill: "Paused", cls: "warn", main: "Paused", sub: "Nothing is being recorded." },
+  paused: { cls: "warn", main: "Paused", sub: "Nothing is being recorded." },
   disconnected_grace: {
-    pill: "Reconnecting",
     cls: "warn",
     main: "Reconnecting",
     sub: "Your speech is kept for up to 30 s.",
   },
-  ended: { pill: "Ended", cls: "ok", main: "Ended", sub: "Session finished." },
+  ended: { cls: "ok", main: "Ended", sub: "Session finished." },
+};
+
+const QUESTIONS: Record<"end" | "leave", LiveQuestion> = {
+  end: {
+    title: "End this interview?",
+    detail: "Your transcript, notes and diagram are saved, then scored.",
+    confirmLabel: "End session",
+    cancelLabel: "Keep going",
+    danger: true,
+  },
+  leave: {
+    title: "Leave the interview?",
+    detail: "It will be paused. You can resume it from Home.",
+    confirmLabel: "Pause and leave",
+    cancelLabel: "Keep going",
+    danger: false,
+  },
 };
 
 const WAVE_BARS = Array.from({ length: 18 }, (_, index) => 25 + ((index * 17) % 65));
@@ -103,13 +119,17 @@ export function LiveSystemDesignPage() {
   const shouldAutoStart = Boolean(routeState?.autoStart || searchParams.get("ws"));
 
   const restore = useResumeRestore(routeState?.sessionId);
+  const drill = routeState?.drill;
+  const drillMinutes =
+    drill?.minutes ?? (restore.status === "ready" ? restore.info.drillMinutes : undefined);
   const [headphones, setHeadphones] = useState<boolean>(Boolean(routeState?.headphones));
   const [mics, setMics] = useState<MicDeviceInfo[]>([
     { deviceId: "default", label: "MacBook Pro Microphone" },
   ]);
   const [selectedMic, setSelectedMic] = useState<string>(routeState?.deviceId || "default");
   const [micError, setMicError] = useState<string | null>(null);
-  const [confirmEnd, setConfirmEnd] = useState(false);
+  const [asking, setAsking] = useState<"end" | "leave" | null>(null);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [ending, setEnding] = useState(false);
   const [retryingOpening, setRetryingOpening] = useState(false);
   const { toast, showToast } = useToast();
@@ -126,7 +146,7 @@ export function LiveSystemDesignPage() {
   const { sessionState, clientRef, captureRef, mountedRef } = live;
 
   const workspaceRef = useRef<WorkspacePanelHandle | null>(null);
-  const confirmRef = useRef<HTMLDivElement | null>(null);
+  const settingsButtonRef = useRef<HTMLButtonElement | null>(null);
   const micBusRef = useRef(createMicLevelBus());
 
   useEffect(() => {
@@ -147,10 +167,6 @@ export function LiveSystemDesignPage() {
     active: isAgentPartial,
     turnKey: isAgentPartial ? partial.turnId : undefined,
   });
-
-  useEffect(() => {
-    if (confirmEnd) confirmRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
-  }, [confirmEnd]);
 
   async function beginCapture(client: SessionClient, deviceId?: string) {
     const gen = live.nextCaptureGen();
@@ -202,6 +218,7 @@ export function LiveSystemDesignPage() {
       headphones,
       topic,
       persona,
+      ...(drill ? { modeConfig: { allow_repeat: true, drill } } : {}),
       ...(restore.status === "ready"
         ? {
             initialTranscript: restoredTranscript(restore.info),
@@ -249,14 +266,9 @@ export function LiveSystemDesignPage() {
   async function handleConfirmEnd() {
     if (ending) return;
     setEnding(true);
-    setConfirmEnd(false);
+    setAsking(null);
     try {
-      await live.stopCapture();
-      const workspace = workspaceRef.current;
-      const knownSessionId = clientRef.current?.getState().sessionId ?? sessionState.sessionId;
-      if (knownSessionId && workspace) {
-        await workspace.flushSave(await workspace.exportDiagramPng());
-      }
+      await stopAndSave();
       const liveSessionId = await live.finishClient();
       navigate(liveSessionId ? `/review/system-design/${liveSessionId}` : "/review/system-design");
     } catch (err) {
@@ -264,6 +276,42 @@ export function LiveSystemDesignPage() {
     } finally {
       if (mountedRef.current) setEnding(false);
     }
+  }
+
+  async function stopAndSave() {
+    await live.stopCapture();
+    const workspace = workspaceRef.current;
+    const knownSessionId = clientRef.current?.getState().sessionId ?? sessionState.sessionId;
+    if (!knownSessionId || !workspace) return;
+    await workspace.flushSave(await workspace.exportDiagramPng());
+  }
+
+  function handleLeave() {
+    if (isIdle || sessionState.connection === "superseded") {
+      navigate("/");
+      return;
+    }
+    if (!ending) setAsking("leave");
+  }
+
+  async function handleConfirmLeave() {
+    if (ending) return;
+    setEnding(true);
+    setAsking(null);
+    try {
+      await stopAndSave();
+      await live.pauseClient();
+      navigate("/");
+    } catch (err) {
+      if (mountedRef.current) showToast(errorMessage(err, "Could not save session. Try again."));
+    } finally {
+      if (mountedRef.current) setEnding(false);
+    }
+  }
+
+  function closeSettings() {
+    setSettingsOpen(false);
+    settingsButtonRef.current?.focus();
   }
 
   async function handleRetryOpening() {
@@ -316,8 +364,27 @@ export function LiveSystemDesignPage() {
   const canGoBack = Boolean(routeState?.sessionId) && sessionState.connection === "closed";
 
   return (
-    <main className="wrap">
-      <div>
+    <main className="live-shell">
+      <LiveHeader title={topic} meta={drillMinutes ? "Practice drill" : "System design interview"} onLeave={handleLeave}>
+        <InterviewClock
+          syncedMs={sessionState.sessionMs}
+          active={clockActive}
+          timerSignals={sessionState.timerSignals}
+          limitMinutes={drillMinutes}
+        />
+        <button
+          className="btn"
+          type="button"
+          ref={settingsButtonRef}
+          aria-expanded={settingsOpen}
+          aria-controls="live-settings"
+          onClick={() => setSettingsOpen((open) => !open)}
+        >
+          Settings
+        </button>
+      </LiveHeader>
+
+      <div className="live-banners">
         {sessionState.lowPowerWarning && <LowPowerBanner onToast={showToast} />}
 
         {reconnecting && (
@@ -383,180 +450,109 @@ export function LiveSystemDesignPage() {
       </div>
 
       {sessionState.connection === "superseded" ? (
-        <section className="card">
-          <div className="stack">
-            <span className="pill warn">Session open elsewhere</span>
-            <h2>This session was opened in another tab</h2>
-            <p className="dim">
-              Only one tab can talk to a session at a time. This tab stopped without losing
-              anything, and it will not reconnect on its own.
-            </p>
-            <div className="row">
-              <button
-                className="btn primary"
-                type="button"
-                onClick={() => clientRef.current?.takeOver()}
-              >
-                Take over in this tab
-              </button>
-              <span className="faint">Closes the other tab&apos;s connection.</span>
+        <div className="live-body">
+          <section className="card">
+            <div className="stack">
+              <span className="pill warn">Session open elsewhere</span>
+              <h2>This session was opened in another tab</h2>
+              <p className="dim">
+                Only one tab can talk to a session at a time. This tab stopped without losing
+                anything, and it will not reconnect on its own.
+              </p>
+              <div className="row">
+                <button
+                  className="btn primary"
+                  type="button"
+                  onClick={() => clientRef.current?.takeOver()}
+                >
+                  Take over in this tab
+                </button>
+                <span className="faint">Closes the other tab&apos;s connection.</span>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
       ) : (
         <>
           <SplitView storageKey="va.live.split">
-            <section className="card" aria-label="Conversation">
-              <div className="head">
-                <div className="grow">
-                  <div className="row gap-8">
-                    <div className="eyebrow">System design interview</div>
-                    <span className="tag persona-badge" data-testid="live-persona">
-                      <PersonaAvatar
-                        persona={persona}
-                        size={28}
-                        decorative
-                        speaking={isSpeaking}
-                      />
-                      <span>Interviewer: {personaLabel(persona)}</span>
-                    </span>
-                  </div>
-                  <h1 className="live-topic">{topic}</h1>
-                </div>
-                <span className={`pill ${ui.cls}`} data-testid="state-pill">
-                  {ui.pill}
-                </span>
-              </div>
-
-              <InterviewClock
-                syncedMs={sessionState.sessionMs}
-                active={clockActive}
-                timerSignals={sessionState.timerSignals}
-              />
-
+            <section className="live-talk" aria-label="Conversation">
               <ConversationLog
                 session={sessionState}
                 persona={persona}
                 agentReveal={agentReveal}
                 emptyMessage={emptyLogMessage(isIdle, openingFailed)}
               />
-
-              {confirmEnd && (
-                <div
-                  className="confirm"
-                  ref={confirmRef}
-                  onKeyDown={(event) => {
-                    if (event.key === "Escape" && !ending) setConfirmEnd(false);
-                  }}
-                >
-                  <span className="grow">
-                    End this session? Your transcript, notes and diagram will be saved.
-                  </span>
-                  <button
-                    className="btn danger"
-                    type="button"
-                    disabled={ending}
-                    onClick={() => void handleConfirmEnd()}
-                  >
-                    {ending ? "Ending…" : "End session"}
-                  </button>
-                  <button
-                    className="btn"
-                    type="button"
-                    disabled={ending}
-                    onClick={() => setConfirmEnd(false)}
-                  >
-                    Keep going
-                  </button>
-                </div>
-              )}
-
-              <div className="dock">
-                <div className="status">
-                  {ui.meter && <MicMeter bus={micBusRef.current} active />}
-                  {ui.wave && (
-                    <div className="wave" aria-hidden="true">
-                      {WAVE_BARS.map((height, index) => (
-                        <i key={index} style={{ height: `${height}%` }} />
-                      ))}
-                    </div>
-                  )}
-                  <div>
-                    <div className="dock-main">{ui.main}</div>
-                    <div className="dim small">{ui.sub}</div>
-                  </div>
-                </div>
-                {isIdle && (
-                  <button className="btn primary" type="button" onClick={handleConnect}>
-                    Connect
-                  </button>
-                )}
-                {!isIdle && isPaused && (
-                  <button className="btn primary" type="button" onClick={handleResume}>
-                    Resume
-                  </button>
-                )}
-                {!isIdle && !isPaused && (
-                  <button className="btn" type="button" onClick={handlePause}>
-                    Pause
-                  </button>
-                )}
-                <button
-                  className="btn danger"
-                  type="button"
-                  disabled={ending}
-                  onClick={() => setConfirmEnd(true)}
-                >
-                  {ending ? "Ending…" : "End session"}
-                </button>
-              </div>
             </section>
 
             <WorkspacePanel ref={workspaceRef} sessionId={workspaceSessionId} />
           </SplitView>
 
-          <aside className="below">
-            <section className="card">
-              <h3 className="kv-title">This session</h3>
-              <dl className="kv">
-                <dt>Mode</dt>
-                <dd>System design</dd>
-                <dt>Started</dt>
-                <dd>{startedAt}</dd>
-                <dt>Connection</dt>
-                <dd>{sessionState.connection}</dd>
-                <dt>Echo guard</dt>
-                <dd>{headphones ? "Headphones, 100 ms" : "Speakers, 200 ms"}</dd>
-              </dl>
-            </section>
-
-            <section className="card stack">
-              <h3>Audio</h3>
-              <label className="stack gap-6">
-                <span className="dim small">Microphone</span>
-                <Select
-                  label="Microphone"
-                  value={selectedMic}
-                  options={mics.map((device) => ({ value: device.deviceId, label: device.label }))}
-                  onChange={handleMicChange}
-                />
-              </label>
-              <label className="switch">
-                <input
-                  type="checkbox"
-                  checked={headphones}
-                  disabled={headphonesLocked}
-                  onChange={(event) => handleHeadphonesChange(event.target.checked)}
-                />
-                {headphonesLocked ? "Headphones mode (applies on reconnect)" : "Headphones mode"}
-              </label>
-              <p className="faint small">
-                Off: the agent filters its own voice, so interrupting takes about 200 ms of speech.
-                On: interrupts in about 100 ms. Use it only with headphones.
-              </p>
-            </section>
-          </aside>
+          {asking ? (
+            <LiveConfirm
+              question={QUESTIONS[asking]}
+              onConfirm={() => void (asking === "end" ? handleConfirmEnd() : handleConfirmLeave())}
+              onCancel={() => setAsking(null)}
+            />
+          ) : (
+            <div className="live-dock">
+              <div className={`live-status ${ui.cls}`} data-testid="live-persona">
+                <PersonaAvatar persona={persona} size={64} decorative speaking={isSpeaking} />
+                <div>
+                  <div className="live-state" data-testid="state-pill">
+                    {ui.main}
+                  </div>
+                  <div className="dim small">{ui.sub}</div>
+                  <div className="dim small">Interviewer: {personaLabel(persona)}</div>
+                </div>
+              </div>
+              {ui.meter && <MicMeter bus={micBusRef.current} active />}
+              {ui.wave && (
+                <div className="wave" aria-hidden="true">
+                  {WAVE_BARS.map((height, index) => (
+                    <i key={index} style={{ height: `${height}%` }} />
+                  ))}
+                </div>
+              )}
+              {isIdle && (
+                <button className="btn primary big" type="button" onClick={handleConnect}>
+                  Connect
+                </button>
+              )}
+              {!isIdle && isPaused && (
+                <button className="btn primary big" type="button" onClick={handleResume}>
+                  Resume
+                </button>
+              )}
+              {!isIdle && !isPaused && (
+                <button className="btn big" type="button" onClick={handlePause}>
+                  Pause
+                </button>
+              )}
+              <button
+                className="btn danger big"
+                type="button"
+                disabled={ending}
+                onClick={() => setAsking("end")}
+              >
+                {ending ? "Saving…" : "End session"}
+              </button>
+            </div>
+          )}
         </>
+      )}
+
+      {settingsOpen && (
+        <LiveSettings
+          mics={mics}
+          selectedMic={selectedMic}
+          onMicChange={handleMicChange}
+          headphones={headphones}
+          headphonesLocked={headphonesLocked}
+          onHeadphonesChange={handleHeadphonesChange}
+          startedAt={startedAt}
+          connection={sessionState.connection}
+          onClose={closeSettings}
+        />
       )}
 
       {toast && (

@@ -69,7 +69,9 @@ async def plan_resume(
     persona = persona or personas.get(DEFAULT_PERSONA_ID)
     if base is None or persona is None:
         return None
-    mode = mode_with_persona_and_topic(base, persona, record.get("topic"))
+    mode = mode_with_persona_and_topic(
+        base, persona, record.get("topic"), record.get("mode_config")
+    )
     turns = stored_turns(record)
     existing = parse_context_summary(record.get("context_summary"))
     over_cap = history_tokens(mode.system_prompt, turns) > LIVE_CONTEXT_TOKEN_CAP

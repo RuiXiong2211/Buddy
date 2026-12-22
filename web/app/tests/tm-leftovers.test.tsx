@@ -290,7 +290,7 @@ describe("Home and Live Toastmasters timing chimes & evaluation edge cases", () 
     fireEvent.click(chimeToggle);
     expect(chimeToggle.checked).toBe(true);
 
-    const topicInput = screen.getByPlaceholderText(/Type your own/i);
+    const topicInput = screen.getByPlaceholderText(/Type a topic/i);
     fireEvent.change(topicInput, { target: { value: "My timed speech" } });
     const startBtn = screen.getByRole("button", { name: /Start session/i }) as HTMLButtonElement;
     await waitFor(() =>
@@ -298,11 +298,7 @@ describe("Home and Live Toastmasters timing chimes & evaluation edge cases", () 
     );
     fireEvent.click(startBtn);
 
-    const liveChimes = await screen.findByTestId("live-timing-chimes");
-    const liveInput = liveChimes.querySelector("input") as HTMLInputElement;
-    expect(liveInput.checked).toBe(true);
-    expect(liveInput.disabled).toBe(true);
-    expect(liveChimes.textContent).toContain(CHIME_WARNING_TEXT);
+    expect(await screen.findByText(/Timing chimes on/)).toBeInTheDocument();
 
     const ws = await waitFor(() => {
       const socket = FakeWebSocket.instances[0];
@@ -391,7 +387,7 @@ describe("Home and Live Toastmasters timing chimes & evaluation edge cases", () 
       });
     });
 
-    const finishBtn = screen.getByRole("button", { name: "Finish speech" });
+    const finishBtn = screen.getByRole("button", { name: "Finish and hear evaluation" });
     fireEvent.click(finishBtn);
     const finishCallsBefore = ws.sentText.filter(
       (t) => JSON.parse(t).type === "toastmasters.finish_speech",

@@ -254,6 +254,24 @@ def test_resume_after_explicit_pause_survives_grace_expiry(tmp_path):
             receive_until_state(ws2, "ended")
 
 
+def test_drill_can_repeat_a_topic_and_keeps_its_prompt_after_resume(tmp_path):
+    drill = {"task": "Size the cache for peak load.", "success": "Shows sums.", "minutes": 10}
+    config = {"allow_repeat": True, "drill": drill}
+    with live_app(tmp_path) as (client, manager, bundle, store):
+        assert isinstance(bundle.llm, FakeLLM)
+        for _ in range(2):
+            sid = play_conversation(client, mode_config=config)
+            wait_released(manager, store, sid)
+        assert drill["task"] in bundle.llm.calls[-1][0]["content"]
+        with hello_resume(client, sid) as ws:
+            receive_json_until(ws, is_restoring("ready"))
+            speak(ws)
+            receive_and_ack_turn(ws, ctrl_seq=1)
+        assert drill["task"] in bundle.llm.calls[-1][0]["content"]
+        record = store.get_session(sid)
+        assert record is not None and record["mode_config"] == config
+
+
 def test_in_memory_pause_resume_still_works_without_disk_rehydration(tmp_path):
     with live_app(tmp_path, grace_s=5.0) as (client, manager, bundle, store):
         with session_ws(client) as (ws, sid):

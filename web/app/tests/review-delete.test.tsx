@@ -136,7 +136,7 @@ describe("ReviewListPage delete flow", () => {
     renderApp(api, "/review/system-design");
 
     expect(await screen.findByText("Design a rate limiter")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /System design 3/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Interviews 3/i })).toHaveAttribute(
       "aria-current",
       "true",
     );
@@ -151,7 +151,7 @@ describe("ReviewListPage delete flow", () => {
     await user.click(screen.getByRole("button", { name: "Cancel" }));
     expect(screen.queryByText(CONFIRM_TEXT)).not.toBeInTheDocument();
     expect(screen.getByText("Design a rate limiter")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /System design 3/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Interviews 3/i })).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Delete Design a rate limiter" }));
     await user.click(screen.getByRole("button", { name: "Delete" }));
@@ -159,7 +159,7 @@ describe("ReviewListPage delete flow", () => {
     await waitFor(() => {
       expect(screen.queryByText("Design a rate limiter")).not.toBeInTheDocument();
     });
-    expect(screen.getByRole("link", { name: /System design 2/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Interviews 2/i })).toHaveAttribute(
       "aria-current",
       "true",
     );
@@ -190,7 +190,7 @@ describe("ReviewListPage delete flow", () => {
 
     expect(await screen.findByRole("alert")).toHaveTextContent("Disk busy, could not delete");
     expect(screen.getByText("Design a rate limiter")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /System design 3/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Interviews 3/i })).toBeInTheDocument();
   });
 
   it("disables delete button only for in_progress and allows deleting paused real sessions (showing 409 inline)", async () => {
@@ -322,7 +322,7 @@ describe("Review detail pages delete flow", () => {
     resolveDelete();
 
     expect(await screen.findByRole("heading", { name: "Review" })).toBeInTheDocument();
-    expect(await screen.findByRole("link", { name: /System design 2/i })).toHaveAttribute(
+    expect(await screen.findByRole("link", { name: /Interviews 2/i })).toHaveAttribute(
       "aria-current",
       "true",
     );
@@ -344,7 +344,7 @@ describe("Review detail pages delete flow", () => {
     await user.click(screen.getByRole("button", { name: "Delete" }));
 
     expect(await screen.findByRole("heading", { name: "Review" })).toBeInTheDocument();
-    expect(await screen.findByRole("link", { name: /Toastmasters 2/i })).toHaveAttribute(
+    expect(await screen.findByRole("link", { name: /Speeches 2/i })).toHaveAttribute(
       "aria-current",
       "true",
     );

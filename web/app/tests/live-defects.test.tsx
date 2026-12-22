@@ -189,7 +189,7 @@ describe("Live page defects (#1-#6, #13-#15, #21-#22)", () => {
     await client.close();
   });
 
-  it("#3 & #5 & #21: Toastmasters shows mic error banner, locks setup when connected, hides Chimes, and has single End/Review button", async () => {
+  it("#3 & #5 & #21: Toastmasters shows mic error banner, replaces setup with a header when connected, and has single End/Review button", async () => {
     const user = userEvent.setup();
     startMicCaptureMock.mockRejectedValueOnce(new Error("Permission denied"));
 
@@ -205,10 +205,9 @@ describe("Live page defects (#1-#6, #13-#15, #21-#22)", () => {
     );
 
     expect(await screen.findByText(/Microphone unavailable/i)).toBeInTheDocument();
-    expect(screen.getByLabelText("Speech title")).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Standard 5 to 7 min" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Table Topics 1 to 2 min" })).toBeDisabled();
-    expect(screen.getByRole("checkbox", { name: /Timing chimes/i })).toBeDisabled();
+    expect(screen.queryByLabelText("Speech title")).not.toBeInTheDocument();
+    expect(screen.queryByRole("group", { name: "Speech length" })).not.toBeInTheDocument();
+    expect(screen.getByText("Standard 5 to 7 min")).toBeInTheDocument();
 
     act(() => {
       sockets[0].open();
@@ -224,7 +223,7 @@ describe("Live page defects (#1-#6, #13-#15, #21-#22)", () => {
       });
     });
 
-    await user.click(screen.getByRole("button", { name: "Finish speech" }));
+    await user.click(screen.getByRole("button", { name: "Finish and hear evaluation" }));
     expect(screen.getByRole("button", { name: "End session and open review" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Open review" })).not.toBeInTheDocument();
   });
@@ -397,6 +396,7 @@ describe("Live page defects (#1-#6, #13-#15, #21-#22)", () => {
       });
     });
 
+    await user.click(screen.getByRole("button", { name: "Settings" }));
     expect(screen.getByRole("checkbox", { name: /Headphones mode/i })).toBeDisabled();
     await user.click(screen.getByRole("combobox", { name: "Microphone" }));
     await user.click(screen.getByRole("option", { name: "USB Mic" }));

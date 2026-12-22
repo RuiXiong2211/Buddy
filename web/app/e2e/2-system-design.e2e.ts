@@ -7,20 +7,20 @@ import {
   endLiveSession,
   ensureModelsLoaded,
   mainText,
+  openMenu,
   startButton,
   topicInput,
   watchErrors,
 } from "./helpers";
 
 const NOTE = "- cache hot garages";
-const TEMPLATES = ["API and entities", "Functional", "Non-functional", "High level design", "Deep dives"];
+const SECTIONS = ["Functional", "Non-functional", "API and entities", "High level design", "Deep dives"];
 const REVIEW_TABS: Array<[string, string | null]> = [
   ["Transcript", "transcript"],
   ["Chat", "chat"],
-  ["Scorecard", "scorecard"],
   ["Notes and diagram", "work"],
   ["Image review", "image"],
-  ["Overview", null],
+  ["Overview", "overview"],
 ];
 
 const notes = (page: Page) => page.getByLabel("Notes", { exact: true }).last();
@@ -73,11 +73,12 @@ test("system design session: live to review", async ({ page, request }, testInfo
     await expect(page.locator("main")).toContainText("Saved", { timeout: 5_000 });
   });
 
-  for (const name of TEMPLATES) {
-    await check(`live: notes template "${name}"`, async () => {
+  for (const name of SECTIONS) {
+    await check(`live: notes section "${name}"`, async () => {
       const before = await notes(page).inputValue();
       await page.getByRole("button", { name, exact: true }).click();
-      assert((await notes(page).inputValue()).length > before.length, "notes unchanged");
+      assert((await notes(page).inputValue()) === before, "section was duplicated");
+      await expect(notes(page)).toBeFocused();
     });
   }
 
@@ -93,6 +94,26 @@ test("system design session: live to review", async ({ page, request }, testInfo
     assert(ok, `only ${await countUserTurns(page)} user turns`);
   });
   await audit(page, "live system design");
+
+  await check("live: Leave pauses, and Home resumes with the notes", async () => {
+    const turns = await countUserTurns(page);
+    await page.getByRole("button", { name: "Leave" }).click();
+    await page.getByRole("button", { name: "Pause and leave" }).click();
+    await page.getByRole("link", { name: "Resume" }).click({ timeout: 10_000 });
+    await page.waitForURL(/live\/system-design/);
+    await expect(page.getByTestId("state-pill")).toHaveText(/Listening|Thinking|Speaking/, {
+      timeout: 20_000,
+    });
+    await expect(notes(page)).toHaveValue(new RegExp(NOTE));
+    assert((await countUserTurns(page)) >= turns, "transcript was lost");
+  });
+
+  await check("live: controls stay on screen while asking to end", async () => {
+    await page.getByRole("button", { name: "End session" }).click();
+    const box = await page.getByRole("button", { name: "Keep going" }).boundingBox();
+    assert(box && box.y + box.height <= 900, "confirmation is off screen");
+    await page.getByRole("button", { name: "Keep going" }).click();
+  });
 
   await check("live: End session then Keep going stays live", async () => {
     await page.getByRole("button", { name: "End session" }).last().click();
@@ -112,7 +133,7 @@ test("system design session: live to review", async ({ page, request }, testInfo
     const ok = await waitUntil(page, 120_000, async () => {
       const text = await mainText(page);
       if (/failed/i.test(text)) throw new Error(`scoring failed: ${text.slice(0, 200)}`);
-      return /Requirements/.test(text) && /drill/i.test(text);
+      return /Requirements/.test(text) && /Practise next/.test(text);
     });
     assert(ok, "no scorecard after 120 s");
   });
@@ -121,6 +142,8 @@ test("system design session: live to review", async ({ page, request }, testInfo
   await check("review: evidence quote seeks the audio", async () => {
     const quotes = page.locator("main button").filter({ hasText: /"|“/ });
     assert((await quotes.count()) > 0, "no evidence buttons");
+    const closed = page.locator("main details.ov-skill:not([open]) > summary");
+    while (await closed.count()) await closed.first().click();
     await quotes.last().click();
   });
 
@@ -148,8 +171,8 @@ test("system design session: live to review", async ({ page, request }, testInfo
     });
   }
 
-  await check("review: Scorecard tab shows the axes", async () => {
-    await page.getByRole("tab", { name: "Scorecard" }).click();
+  await check("review: Overview shows the axes", async () => {
+    await page.getByRole("tab", { name: "Overview" }).click();
     await expect(page.locator("main")).toContainText("Capacity");
     await expect(page.locator("main")).toContainText("Communication");
   });
@@ -211,9 +234,26 @@ test("system design session: live to review", async ({ page, request }, testInfo
   await check("review: Export downloads", async () => {
     const [download] = await Promise.all([
       page.waitForEvent("download", { timeout: 15_000 }),
-      page.getByRole("link", { name: "Export" }).click(),
+      openMenu(page, "Export", "link"),
     ]);
     assert(download.suggestedFilename(), "no file name");
+  });
+
+  await check("review: a drill starts, and can be repeated", async () => {
+    for (let round = 0; round < 2; round += 1) {
+      await page.goto(reviewUrl);
+      await page.getByRole("link", { name: /^Practise, / }).first().click();
+      await page.waitForURL(/live\/system-design/);
+      await expect(page.getByTestId("state-pill")).toHaveText(/Listening|Thinking|Speaking/, {
+        timeout: 20_000,
+      });
+      await expect(page.locator("main")).toContainText("Practice drill");
+      await page.waitForTimeout(4000);
+      await page.getByRole("button", { name: "Leave" }).click();
+      await page.getByRole("button", { name: "Pause and leave" }).click();
+      await page.waitForURL((url) => !url.hash.includes("live"));
+    }
+    await page.goto(reviewUrl);
   });
 
   await check("review: back link to the list", async () => {
@@ -223,14 +263,17 @@ test("system design session: live to review", async ({ page, request }, testInfo
 
   await check("home: Next drill card after a scored session", async () => {
     await page.goto("/");
-    await expect(page.locator("main")).toContainText(/Next drill/i, { timeout: 10_000 });
+    await expect(page.getByRole("heading", { name: "Your next drill" })).toBeVisible({
+      timeout: 10_000,
+    });
+    await expect(page.getByRole("link", { name: /^Practise, / })).toBeVisible();
   });
   await audit(page, "home with history");
 
   await check("review: Delete session button", async () => {
     await page.goto(reviewUrl);
     const id = reviewUrl.split("/").pop() ?? "";
-    await page.getByRole("button", { name: "Delete session" }).click();
+    await openMenu(page, "Delete session", "button");
     await page.getByRole("button", { name: /^(Delete|Delete session|Yes, delete)$/ }).last().click();
     await page.waitForURL((url) => !url.hash.includes(id), { timeout: 10_000 });
     const ids = await page.evaluate(async () =>

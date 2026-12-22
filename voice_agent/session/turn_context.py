@@ -41,6 +41,7 @@ TIME_UP_CLOSING_LINE = (
     "That brings us to the one-hour mark. Feel free to wrap up your final thoughts "
     "or end the session whenever you are ready."
 )
+FULL_INTERVIEW_S = 3600
 SPOKEN_EVAL_PROMPT_SUFFIX = (
     "The speech is finished. Give your spoken Commend, Recommend, Commend evaluation now, "
     "quoting specific numbers from the metrics. Keep it under about 45 seconds when spoken."
@@ -54,6 +55,15 @@ def build_spoken_evaluation_instruction(metrics: Mapping[str, Any]) -> str:
         f"{METRICS_PLAIN_LANGUAGE_RULE}\n"
         f"{SPOKEN_NUMBERS_RULE}\n"
         f"{SPOKEN_EVAL_PROMPT_SUFFIX}"
+    )
+
+
+def time_up_closing_line(target_s: int | None) -> str:
+    if target_s is None or target_s == FULL_INTERVIEW_S:
+        return TIME_UP_CLOSING_LINE
+    return (
+        f"That's our {target_s // 60} minutes. Finish your last thought, "
+        "or end the session whenever you are ready."
     )
 
 

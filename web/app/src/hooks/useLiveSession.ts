@@ -10,17 +10,18 @@ interface LiveSessionOptions {
   sessionId?: string;
   onMount: () => void;
   onTeardown?: () => void;
+  endOnLeave?: () => boolean;
 }
 
-export function useLiveSession({ mode, sessionId, onMount, onTeardown }: LiveSessionOptions) {
+export function useLiveSession({ mode, sessionId, onMount, onTeardown, endOnLeave }: LiveSessionOptions) {
   const [sessionState, setSessionState] = useState(() => initialSnapshot(mode, { sessionId }));
   const clientRef = useRef<SessionClient | null>(null);
   const captureRef = useRef<MicCaptureHandle | null>(null);
   const mountedRef = useRef(true);
   const captureGenRef = useRef(0);
   const unmountTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const callbacksRef = useRef({ onMount, onTeardown });
-  callbacksRef.current = { onMount, onTeardown };
+  const callbacksRef = useRef({ onMount, onTeardown, endOnLeave });
+  callbacksRef.current = { onMount, onTeardown, endOnLeave };
 
   useEffect(() => {
     mountedRef.current = true;
@@ -40,7 +41,9 @@ export function useLiveSession({ mode, sessionId, onMount, onTeardown }: LiveSes
         callbacksRef.current.onTeardown?.();
         const client = clientRef.current;
         clientRef.current = null;
-        if (client) void client.endAndClose();
+        if (!client) return;
+        if (callbacksRef.current.endOnLeave?.()) void client.endAndClose();
+        else void client.pauseAndClose();
       }, 0);
     };
   }, []);
@@ -79,6 +82,12 @@ export function useLiveSession({ mode, sessionId, onMount, onTeardown }: LiveSes
     return liveSessionId;
   }
 
+  async function pauseClient() {
+    const client = clientRef.current;
+    clientRef.current = null;
+    if (client) await client.pauseAndClose();
+  }
+
   function dropClient() {
     const client = clientRef.current;
     clientRef.current = null;
@@ -107,6 +116,7 @@ export function useLiveSession({ mode, sessionId, onMount, onTeardown }: LiveSes
     isCurrentCapture,
     stopCapture,
     finishClient,
+    pauseClient,
     dropClient,
     seedFromRestore,
     isModelsUnloadedError,

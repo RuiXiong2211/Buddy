@@ -11,7 +11,7 @@ import { errorMessage, isAbortError } from "../utils/errors";
 import { useMountedRef } from "./useMountedRef";
 
 const CHECK_DEBOUNCE_MS = 180;
-const SUGGESTION_COUNT = 6;
+const SUGGESTION_COUNT = 4;
 const TOPIC_OK: CheckTopicResponse = { ok: true };
 
 export function useHomeTopic(api: VoiceAgentApi, mode: SessionMode, preset: ToastmastersPreset) {
@@ -99,8 +99,15 @@ export function useHomeTopic(api: VoiceAgentApi, mode: SessionMode, preset: Toas
     }
   }
 
-  function changeTopic(next: string) {
+  function typeTopic(next: string) {
     setTopic(next);
+    setTheme(next);
+    setGenError(null);
+  }
+
+  function pickTopic(next: string) {
+    setTopic(next);
+    setTheme("");
     setGenError(null);
   }
 
@@ -108,15 +115,15 @@ export function useHomeTopic(api: VoiceAgentApi, mode: SessionMode, preset: Toas
     genSeqRef.current += 1;
     setGenerating(false);
     setTopic("");
+    setTheme("");
     setGenError(null);
     setFallbackReason(null);
   }
 
   return {
     topic,
-    changeTopic,
-    theme,
-    setTheme,
+    typeTopic,
+    pickTopic,
     generating,
     genError,
     source,

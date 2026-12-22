@@ -22,7 +22,7 @@ describe("ReviewListPage tabs and links", () => {
     expect(rateLimiter.closest("a")).toHaveAttribute("href", "/review/system-design/3");
     expect(screen.queryByText("Why cities need night buses")).not.toBeInTheDocument();
 
-    const tmTab = screen.getByRole("link", { name: /Toastmasters 3/i });
+    const tmTab = screen.getByRole("link", { name: /Speeches 3/i });
     await user.click(tmTab);
 
     const nightBuses = await screen.findByText("Why cities need night buses");

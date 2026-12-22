@@ -82,7 +82,7 @@
 }
 
 .home-main {
-  gap: 12px;
+  gap: 18px;
 }
 
 .home-main h1 {
@@ -196,11 +196,6 @@
   font-size: 1rem;
 }
 
-.home-h-sub {
-  font-size: 0.75rem;
-  font-weight: 500;
-}
-
 .home-side-title {
   font-weight: 600;
 }
@@ -216,15 +211,17 @@
 }
 
 .home-drill {
-  border-left: 3px solid var(--accent);
   background: var(--accent-soft);
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
+  border-color: transparent;
 }
 
-.home-drill p {
-  margin: 4px 0 0;
-  font-size: 0.875rem;
+.home-drill h2 {
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.home-drill .home-side-title {
+  font-size: 1.125rem;
 }
 
 @media (max-width: 900px) {
@@ -250,6 +247,15 @@
   margin-bottom: 0;
 }
 
-.home-theme-input {
-  min-width: 200px;
+@media (max-width: 520px) {
+  .home-mode-seg {
+    align-self: stretch;
+    flex-wrap: nowrap;
+  }
+
+  .home-mode-seg button {
+    flex: 1 1 auto;
+    padding: 9px 6px;
+    font-size: 0.8125rem;
+  }
 }

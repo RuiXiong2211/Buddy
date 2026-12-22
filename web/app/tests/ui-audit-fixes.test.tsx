@@ -88,7 +88,7 @@ describe("UI audit fixes (#7-#9, #11-#12, #16-#20, copy 4-10, WorkspacePanel)", 
       </ApiContext.Provider>,
     );
 
-    await user.click(await screen.findByRole("button", { name: /Generate with the local model/i }));
+    await user.click(await screen.findByRole("button", { name: /Write one for me/i }));
     await user.click(screen.getByRole("button", { name: /Toastmasters speech/i }));
 
     await act(async () => {
@@ -130,7 +130,7 @@ describe("UI audit fixes (#7-#9, #11-#12, #16-#20, copy 4-10, WorkspacePanel)", 
 
     expect(await screen.findByText("Starting up")).toBeInTheDocument();
     expect(screen.queryByText(/Database/i)).not.toBeInTheDocument();
-    fireEvent.change(screen.getByPlaceholderText(/Type your own/i), {
+    fireEvent.change(screen.getByPlaceholderText(/Type a topic/i), {
       target: { value: "Design a cache" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Start session" }));
@@ -152,7 +152,7 @@ describe("UI audit fixes (#7-#9, #11-#12, #16-#20, copy 4-10, WorkspacePanel)", 
 
     expect(await screen.findByText(/The local server is not reachable/i)).toBeInTheDocument();
     expect(screen.queryByText(/postgresql/i)).not.toBeInTheDocument();
-    fireEvent.change(screen.getByPlaceholderText(/Type your own/i), {
+    fireEvent.change(screen.getByPlaceholderText(/Type a topic/i), {
       target: { value: "Design a cache" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Start session" }));
@@ -263,7 +263,7 @@ describe("UI audit fixes (#7-#9, #11-#12, #16-#20, copy 4-10, WorkspacePanel)", 
 
     render(
       <ApiContext.Provider value={api}>
-        <MemoryRouter initialEntries={["/review/toastmasters/tm-real-1"]}>
+        <MemoryRouter initialEntries={["/review/toastmasters/tm-real-1?tab=transcript"]}>
           <Routes>
             <Route path="/review/toastmasters/:id" element={<ReviewToastmastersPage />} />
           </Routes>
@@ -344,9 +344,8 @@ describe("UI audit fixes (#7-#9, #11-#12, #16-#20, copy 4-10, WorkspacePanel)", 
     expect(appCss).toContain(".review-header-title {\n  flex: 1 1 240px;");
     expect(appCss).toContain(".ticks .tick-over {\n    display: none;");
     expect(appCss).toContain("overflow-wrap: anywhere;");
-    expect(appCss).toContain("--fg-faint: #5e6a7a;");
-    expect(appCss).toContain("--fg-faint: #8591a2;");
+    expect(appCss).toContain("--fg-faint: #6f5c70;");
+    expect(appCss).toContain("--fg-faint: #ab96ab;");
     expect(resizeCss).toContain("minmax(320px, var(--split-left, 0.45fr))");
-    expect(resizeCss).toContain("body:has(.work.split) .topbar");
   });
 });

@@ -74,7 +74,7 @@ export async function waitForModels(
   throw new Error(`models never became ${state} (now ${current})`);
 }
 
-export const topicInput = (page: Page) => page.getByPlaceholder(/Type your own/i);
+export const topicInput = (page: Page) => page.getByPlaceholder(/Type a topic/i);
 export const startButton = (page: Page) => page.getByRole("button", { name: "Start session" });
 export const readinessPill = (page: Page) => page.getByTestId("readiness-badge");
 export const mainText = (page: Page) => page.locator("main").innerText();
@@ -91,6 +91,11 @@ export async function ensureModelsLoaded(page: Page, request: APIRequestContext)
     }),
   );
   await waitForModels(page, request, "loaded", 60_000);
+}
+
+export async function openMenu(page: Page, name: string, role: "link" | "button") {
+  await page.locator("summary", { hasText: "More" }).click();
+  await page.getByRole(role, { name }).click();
 }
 
 export async function endLiveSession(page: Page, reviewPattern: RegExp) {

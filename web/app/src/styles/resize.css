@@ -22,39 +22,7 @@
 
 .split-handle:hover::before,
 .split-handle:focus-visible::before {
-  background: var(--accent, #4f46e5);
-}
-
-.height-handle {
-  height: 24px;
-  margin-top: -3px;
-  cursor: row-resize;
-  touch-action: none;
-  position: relative;
-  border-radius: 6px;
-}
-
-.height-handle::before {
-  content: "";
-  position: absolute;
-  inset: 10px 0;
-  border-radius: 2px;
-  background: var(--line);
-}
-
-.height-handle:hover::before,
-.height-handle:focus-visible::before {
-  background: var(--accent, #4f46e5);
-}
-
-.ws .whiteboard-shell {
-  height: var(--ws-height, 560px);
-}
-
-.ws .notes-editor {
-  height: var(--ws-height, 560px);
-  min-height: 0;
-  resize: none;
+  background: var(--accent);
 }
 
 @media (max-width: 980px) {
@@ -66,9 +34,4 @@
   .split-handle {
     display: none;
   }
-}
-
-.wrap:has(.work.split),
-body:has(.work.split) .topbar {
-  max-width: min(1760px, 96vw);
 }

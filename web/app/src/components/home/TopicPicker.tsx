@@ -10,62 +10,46 @@ interface TopicPickerProps {
 }
 
 export function TopicPicker({ label, topic, inputRef, showHint, onEdited }: TopicPickerProps) {
-  function choose(next: string) {
-    topic.changeTopic(next);
-    onEdited();
-  }
-
   return (
-    <>
-      <div className="stack gap-6">
-        <label className="dim home-field-label" htmlFor="topic-input">
-          {label}
-        </label>
-        <input
-          id="topic-input"
-          ref={inputRef}
-          type="text"
-          autoComplete="off"
-          placeholder="Type your own, or generate one"
-          aria-invalid={showHint}
-          aria-describedby={showHint ? "topic-hint" : undefined}
-          value={topic.topic}
-          onChange={(event) => choose(event.target.value)}
-        />
-        {showHint && (
-          <span className="home-inline-msg" id="topic-hint" role="alert">
-            Pick or type a topic
-          </span>
-        )}
-      </div>
-
-      <div className="topic-suggestions stack gap-8">
-        <div className="row gap-10">
-          <span className="dim home-field-label" id="pick-one-label">
-            Pick one
-          </span>
-          <button
-            className="btn topic-shuffle-btn"
-            type="button"
-            disabled={topic.loadingSuggestions}
-            onClick={() => topic.reloadSuggestions()}
-          >
-            {topic.loadingSuggestions ? "Shuffling…" : "Shuffle"}
-          </button>
-        </div>
-        <Suggestions topic={topic} onPick={choose} />
-      </div>
-
-      <div className="row">
-        <input
-          type="text"
-          className="grow home-theme-input"
-          autoComplete="off"
-          aria-label="Theme for the generated topic (optional)"
-          placeholder="Optional theme (e.g. caching)"
-          value={topic.theme}
-          onChange={(event) => topic.setTheme(event.target.value)}
-        />
+    <div className="stack gap-10">
+      <label className="dim home-field-label" htmlFor="topic-input">
+        {label}
+      </label>
+      <input
+        id="topic-input"
+        ref={inputRef}
+        type="text"
+        autoComplete="off"
+        placeholder="Type a topic or a theme"
+        aria-invalid={showHint}
+        aria-describedby={showHint ? "topic-hint" : undefined}
+        value={topic.topic}
+        onChange={(event) => {
+          topic.typeTopic(event.target.value);
+          onEdited();
+        }}
+      />
+      {showHint && (
+        <span className="home-inline-msg" id="topic-hint" role="alert">
+          Pick or type a topic
+        </span>
+      )}
+      <Suggestions
+        topic={topic}
+        onPick={(item) => {
+          topic.pickTopic(item);
+          onEdited();
+        }}
+      />
+      <div className="row gap-8">
+        <button
+          className="btn"
+          type="button"
+          disabled={topic.loadingSuggestions}
+          onClick={() => topic.reloadSuggestions()}
+        >
+          {topic.loadingSuggestions ? "Shuffling…" : "Shuffle"}
+        </button>
         <button
           className="btn topic-generate-btn"
           type="button"
@@ -76,12 +60,12 @@ export function TopicPicker({ label, topic, inputRef, showHint, onEdited }: Topi
           {topic.generating ? "Writing a topic…" : generateLabel(topic)}
         </button>
       </div>
-    </>
+    </div>
   );
 }
 
 function generateLabel(topic: HomeTopic): string {
-  return topic.source === "list" ? "Pick a random topic" : "Generate with the local model";
+  return topic.source === "list" ? "Pick a random topic" : "Write one for me";
 }
 
 function Suggestions({ topic, onPick }: { topic: HomeTopic; onPick: (item: string) => void }) {
@@ -89,13 +73,13 @@ function Suggestions({ topic, onPick }: { topic: HomeTopic; onPick: (item: strin
     if (topic.loadingSuggestions) return null;
     return (
       <div className="faint small">
-        No unused suggestions left in the built-in list. Type your own or generate one.
+        No unused suggestions left in the built-in list. Type your own or have one written.
       </div>
     );
   }
   const current = topic.topic.trim();
   return (
-    <div className="topic-chips" role="group" aria-labelledby="pick-one-label">
+    <div className="topic-chips" role="group" aria-label="Suggested topics">
       {topic.suggestions.map((item) => (
         <button
           key={item}

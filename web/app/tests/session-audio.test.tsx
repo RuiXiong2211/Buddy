@@ -325,7 +325,7 @@ function renderReview(path: string, detail: unknown, extra?: (url: string) => Re
 
 describe.each([
   ["system_design", SD_ID, `/review/system-design/${SD_ID}?tab=transcript`],
-  ["toastmasters", TM_ID, `/review/toastmasters/${TM_ID}`],
+  ["toastmasters", TM_ID, `/review/toastmasters/${TM_ID}?tab=transcript`],
 ] as const)("%s review page with recorded audio", (mode, id, path) => {
   it("clicking a transcript label seeks to that turn and plays", async () => {
     renderReview(path, serverSession(mode, id, serverAudio()));

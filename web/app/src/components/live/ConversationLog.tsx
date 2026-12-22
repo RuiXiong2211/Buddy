@@ -165,9 +165,6 @@ function PartialTurn({ session, persona, agentReveal, speaking }: PartialTurnPro
         )}
       </div>
       <div className="time">live</div>
-      <div className="meta">
-        <span className="tag">Partial</span>
-      </div>
     </div>
   );
 }

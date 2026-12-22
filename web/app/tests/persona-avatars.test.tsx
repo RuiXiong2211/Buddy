@@ -212,7 +212,7 @@ describe("Persona avatars across Home, Live, and Review pages", () => {
     const headerAvatar = badge.querySelector("svg.persona-avatar");
     expect(headerAvatar).not.toBeNull();
     expect(headerAvatar).toHaveAttribute("data-persona", "strict");
-    expect(headerAvatar).toHaveAttribute("width", "28");
+    expect(headerAvatar).toHaveAttribute("width", "64");
     expect(headerAvatar).toHaveAttribute("aria-hidden", "true");
 
     await act(async () => {

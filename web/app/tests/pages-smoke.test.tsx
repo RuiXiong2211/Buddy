@@ -33,7 +33,7 @@ describe("all pages render without console errors", () => {
     renderRoute("/");
 
     expect(await screen.findByRole("heading", { name: "What are we practising?" })).toBeInTheDocument();
-    const input = screen.getByPlaceholderText("Type your own, or generate one");
+    const input = screen.getByPlaceholderText("Type a topic or a theme");
     await user.type(input, "Design a link shortener");
     expect(
       await screen.findByText("You already did this on Today, 09:15. Pick a different one."),
@@ -55,7 +55,7 @@ describe("all pages render without console errors", () => {
     const user = userEvent.setup();
     renderRoute("/live/toastmasters");
     expect(screen.getByLabelText("Elapsed time")).toHaveTextContent("00:00");
-    await user.click(screen.getByRole("button", { name: "Finish speech" }));
+    await user.click(screen.getByRole("button", { name: "Finish and hear evaluation" }));
     expect(screen.getByRole("heading", { name: "Spoken evaluation" })).toBeInTheDocument();
     expect(screen.queryByText(/2 a\.m\. cleaner/i)).not.toBeInTheDocument();
   });

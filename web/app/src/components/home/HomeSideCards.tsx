@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
-import { useApi, type ScorecardDrill, type SessionListItem } from "../../api";
+import { loadStoredPersona, useApi, type ScorecardDrill, type SessionListItem } from "../../api";
 import { ResumeSessionLink } from "../ResumeSessionLink";
-import { AXIS_LABELS } from "../ScorecardPanel";
+import { scoredInterviews } from "../../utils/progress";
+import { OverallTrend } from "../ProgressCharts";
+import { DrillLink } from "../review/PractiseLinks";
 
 function byRecent(a: SessionListItem, b: SessionListItem): number {
   return (b.startedAt ?? "").localeCompare(a.startedAt ?? "");
@@ -39,6 +41,7 @@ function ResumeCard({ session }: { session: SessionListItem }) {
 }
 
 function NextDrillCard({ sources }: { sources: SessionListItem[] }) {
+  const persona = loadStoredPersona();
   const api = useApi();
   const [drill, setDrill] = useState<ScorecardDrill | null>(null);
   const sourceKey = sources.map((s) => s.id).join(",");
@@ -66,17 +69,12 @@ function NextDrillCard({ sources }: { sources: SessionListItem[] }) {
 
   if (!drill) return null;
   return (
-    <section className="card home-side-card" aria-labelledby="drill-h">
-      <h2 id="drill-h">
-        Next drill <span className="faint home-h-sub">from your last scorecard</span>
-      </h2>
-      <div className="home-drill">
-        <div className="home-side-title">
-          {AXIS_LABELS[drill.axis] ?? drill.axis} · {drill.title}
-        </div>
-        <p>
-          {drill.task} <span className="dim">{drill.minutes} min</span>
-        </p>
+    <section className="card home-side-card home-drill" aria-labelledby="drill-h">
+      <h2 id="drill-h">Your next drill</h2>
+      <div className="home-side-title">{drill.title}</div>
+      <p>{drill.task}</p>
+      <div>
+        <DrillLink drill={drill} persona={persona} primary />
       </div>
     </section>
   );
@@ -85,11 +83,13 @@ function NextDrillCard({ sources }: { sources: SessionListItem[] }) {
 export function HomeSideCards({ sessions }: { sessions: SessionListItem[] }) {
   const resumable = pickResumable(sessions);
   const drillSources = pickDrillSources(sessions);
-  if (!resumable && drillSources.length === 0) return null;
+  const interviews = scoredInterviews(sessions);
+  if (!resumable && drillSources.length === 0 && interviews.length < 2) return null;
   return (
     <aside className="home-side" aria-label="Continue practising">
       {resumable && <ResumeCard session={resumable} />}
       {drillSources.length > 0 && <NextDrillCard sources={drillSources} />}
+      <OverallTrend interviews={interviews} />
     </aside>
   );
 }

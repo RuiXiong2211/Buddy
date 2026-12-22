@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { DeliveryMetrics } from "../api";
 import { formatMmSs } from "../utils/format";
 
@@ -7,13 +8,19 @@ function windowLabel(within: DeliveryMetrics["within_window"]): string {
   return "Within target window";
 }
 
-export function DeliveryReportPanel({ metrics }: { metrics?: DeliveryMetrics | null }) {
+export function DeliveryReportPanel({
+  metrics,
+  track,
+}: {
+  metrics?: DeliveryMetrics | null;
+  track?: ReactNode;
+}) {
   if (!metrics) {
     return (
-      <section className="card" style={{ marginTop: 16 }}>
+      <section className="card">
         <p className="dim">
-          No delivery metrics were recorded. Click Finish speech during a Toastmasters session to
-          compute pace and filler counts.
+          No delivery metrics were recorded. Press Finish and hear evaluation at the end of a speech
+          to get pace and filler counts.
         </p>
       </section>
     );
@@ -29,10 +36,10 @@ export function DeliveryReportPanel({ metrics }: { metrics?: DeliveryMetrics | n
   const hasTrailing = typeof metrics.trailing_s === "number";
 
   return (
-    <section className="stack" style={{ marginTop: 16 }}>
+    <section className="stack">
       <div className="card stack">
         <div className="row">
-          <h2>Delivery metrics</h2>
+          <h2>Delivery</h2>
           <span className="tag">{windowLabel(metrics.within_window)}</span>
         </div>
         <div className="tiles">
@@ -61,6 +68,7 @@ export function DeliveryReportPanel({ metrics }: { metrics?: DeliveryMetrics | n
             </span>
           </div>
         </div>
+        {track}
         {(hasLeadIn || hasTrailing) && (
           <p className="dim" style={{ fontSize: "0.8125rem" }} data-testid="silence-summary">
             {hasLeadIn ? `Lead-in silence: ${metrics.lead_in_s!.toFixed(1)} s` : ""}

@@ -1,0 +1,343 @@
+body:has(.live-shell) {
+  padding: 0;
+}
+
+.live-shell {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.live-shell > * {
+  flex: none;
+}
+
+.live-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 10px max(20px, env(safe-area-inset-right, 0px)) 10px
+    max(20px, env(safe-area-inset-left, 0px));
+  background: var(--bar);
+  color: var(--bar-fg);
+}
+
+.live-leave {
+  font: inherit;
+  font-size: 0.875rem;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--bar-dim);
+  cursor: pointer;
+}
+
+.live-leave:hover {
+  background: color-mix(in srgb, var(--bar-fg) 14%, transparent);
+  color: var(--bar-fg);
+}
+
+.live-title {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.live-title h1 {
+  font-size: 1.125rem;
+}
+
+.live-title p {
+  color: var(--bar-dim);
+  font-size: 0.8125rem;
+}
+
+.live-head .clock {
+  font-size: 1.125rem;
+}
+
+.live-head .clock .of {
+  color: var(--bar-dim);
+}
+
+.live-head .tbar {
+  width: 120px;
+  margin: 0;
+  background: color-mix(in srgb, var(--bar-fg) 24%, transparent);
+}
+
+.live-head .tbar i {
+  background: var(--bar-on);
+}
+
+.live-head .banner {
+  order: 1;
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.live-banners {
+  padding: 14px 20px 0;
+}
+
+.live-banners:empty {
+  display: none;
+}
+
+.live-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.live-body > .card {
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.live-shell > .work.split {
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+  background: var(--surface);
+}
+
+.live-talk {
+  min-height: 0;
+  display: flex;
+}
+
+.live-talk .log {
+  flex: 1;
+  max-height: none;
+  padding: 10px 8px 10px 20px;
+}
+
+.live-shell .split-handle::before {
+  inset: 0 11px;
+}
+
+.live-shell .turn {
+  grid-template-columns: 36px auto minmax(0, 1fr);
+  gap: 3px 10px;
+  align-items: baseline;
+  padding: 10px 0;
+  border: 0;
+}
+
+.live-shell .turn .who {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 0;
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.live-shell .turn .time {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.live-shell .turn .turn-avatar {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: start;
+}
+
+.live-shell .turn .body {
+  grid-column: 2 / -1;
+  grid-row: 2;
+  justify-self: start;
+}
+
+.live-shell .turn .meta {
+  grid-column: 2 / -1;
+}
+
+.live-shell .turn:not(.agent) .body {
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.live-shell .ws {
+  min-height: 0;
+  padding: 14px 20px 12px 8px;
+  border: 0;
+  border-radius: 0;
+}
+
+.live-shell .ws > .stack {
+  flex: 1;
+  min-height: 0;
+}
+
+.live-shell .ws .notes-editor,
+.live-shell .ws .whiteboard-shell {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  resize: none;
+}
+
+.live-dock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+  min-height: 88px;
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.live-dock .btn.big {
+  min-height: 48px;
+}
+
+.live-status {
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.live-status .persona-avatar {
+  box-shadow: 0 0 0 3px var(--accent);
+}
+
+.live-status.warn .persona-avatar {
+  box-shadow: 0 0 0 3px var(--warn);
+}
+
+.live-state {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.live-ask {
+  background: var(--accent-soft);
+}
+
+.live-ask.danger {
+  background: var(--bad-soft);
+}
+
+.live-ask-text {
+  flex: 1 1 280px;
+}
+
+.btn.danger-solid,
+.btn.danger-solid:hover {
+  background: var(--bad);
+  border-color: var(--bad);
+  color: var(--surface);
+}
+
+.live-settings {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 500;
+  width: min(360px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  overflow-y: auto;
+  background: var(--surface);
+  border-left: 1px solid var(--line);
+  box-shadow: -12px 0 30px rgba(0, 0, 0, 0.2);
+}
+
+.live-shell .toast {
+  bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+}
+
+.live-speech {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: var(--surface);
+}
+
+.live-speech .setup {
+  padding: 14px 20px;
+}
+
+.live-speech .timing-card {
+  flex: 1 0 auto;
+  justify-content: center;
+  border-inline: 0;
+  border-top: 0;
+  border-radius: 0;
+}
+
+.live-speech .timing-readout {
+  font-size: clamp(4.5rem, min(21vw, 36vh), 16rem);
+}
+
+.live-speech .timing-state {
+  font-size: 1.625rem;
+  letter-spacing: 0.02em;
+}
+
+.live-speech .timing-next {
+  font-size: 1.0625rem;
+}
+
+.live-track {
+  padding: 14px 20px 0;
+}
+
+.live-speech .captions {
+  margin: 8px 20px 14px;
+}
+
+@media (max-width: 980px) {
+  .live-shell {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .live-talk .log {
+    max-height: 50vh;
+    padding-right: 20px;
+  }
+
+  .live-shell .ws {
+    padding-left: 20px;
+  }
+
+  .live-shell .ws .notes-editor,
+  .live-shell .ws .whiteboard-shell {
+    flex: none;
+    height: 440px;
+  }
+
+  .live-dock {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+  }
+}
+
+@media (max-width: 520px) {
+  .live-dock .meter,
+  .live-dock .wave {
+    display: none;
+  }
+
+  .live-dock > .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}

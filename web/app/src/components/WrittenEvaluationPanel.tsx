@@ -29,7 +29,7 @@ export function useWrittenEvalPolling(
   return { retrying, retryError, handleRetry };
 }
 
-export function WrittenEvaluationPanel({
+export function EvaluationStatus({
   evaluation,
   onRetry,
   retrying = false,
@@ -46,7 +46,7 @@ export function WrittenEvaluationPanel({
 
   if (status === "pending" && modelsState === "unloaded") {
     return (
-      <section className="card row" style={{ marginTop: 16 }} aria-live="polite">
+      <section className="card row" aria-live="polite">
         <p className="dim grow">Waiting for models. Load models to generate the evaluation.</p>
         <button
           className="btn primary"
@@ -62,7 +62,7 @@ export function WrittenEvaluationPanel({
 
   if (status === "pending" || status === "running") {
     return (
-      <section className="card" style={{ marginTop: 16 }} aria-live="polite">
+      <section className="card" aria-live="polite">
         <p className="dim">Written evaluation in progress, about a minute</p>
       </section>
     );
@@ -70,7 +70,7 @@ export function WrittenEvaluationPanel({
 
   if (status === "skipped") {
     return (
-      <section className="card" style={{ marginTop: 16 }}>
+      <section className="card">
         <p className="dim">{evaluation?.reason || "No speech was recorded to evaluate"}</p>
       </section>
     );
@@ -78,7 +78,7 @@ export function WrittenEvaluationPanel({
 
   if (status === "failed") {
     return (
-      <section className="card stack" style={{ marginTop: 16, gap: 8 }} role="status">
+      <section className="card stack" style={{ gap: 8 }} role="status">
         <div className="row">
           <p className="dim grow">
             Written evaluation failed{evaluation?.error ? ` (${evaluation.error})` : ""}.
@@ -108,32 +108,27 @@ export function WrittenEvaluationPanel({
     );
   }
 
-  if (status !== "done") {
-    return (
-      <section className="card" style={{ marginTop: 16 }}>
-        <p className="dim">
-          No written evaluation yet. End the session to generate one automatically.
-        </p>
-      </section>
-    );
-  }
-
   return (
-    <section className="card sum stack" style={{ marginTop: 16 }}>
-      <div className="row">
-        <h2>Written evaluation</h2>
-        <span className="tag">Deep CRC</span>
-      </div>
-      <h3>Commend</h3>
-      <p>{evaluation?.commend_1}</p>
-      <h3>Recommend</h3>
-      <p>{evaluation?.recommend}</p>
-      <h3>Commend</h3>
-      <p>{evaluation?.commend_2}</p>
-      <h3>Summary</h3>
-      <p>{evaluation?.summary}</p>
-      <h3>Focus next time</h3>
-      <p>{evaluation?.focus_next}</p>
+    <section className="card">
+      <p className="dim">No written evaluation yet. End the session to generate one automatically.</p>
     </section>
+  );
+}
+
+export function EvaluationCards({ evaluation }: { evaluation: WrittenEvaluation }) {
+  const parts = [
+    ["Commend", evaluation.commend_1],
+    ["Recommend", evaluation.recommend],
+    ["Commend", evaluation.commend_2],
+  ];
+  return (
+    <div className="ov-crc" role="group" aria-label="Written evaluation">
+      {parts.map(([title, text], idx) => (
+        <section className="card" key={idx}>
+          <h2>{title}</h2>
+          <p>{text}</p>
+        </section>
+      ))}
+    </div>
   );
 }

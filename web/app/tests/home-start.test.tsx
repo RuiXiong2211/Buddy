@@ -69,7 +69,7 @@ describe("Home start flow", () => {
     await waitFor(() =>
       expect(screen.getByTestId("readiness-badge")).toHaveTextContent(/^Ready/),
     );
-    await user.type(screen.getByPlaceholderText(/Type your own/i), "Design a tide gauge network");
+    await user.type(screen.getByPlaceholderText(/Type a topic/i), "Design a tide gauge network");
     await user.click(screen.getByRole("button", { name: "Start session" }));
     expect(await screen.findByText("Checking the topic…")).toBeInTheDocument();
     expect(screen.queryByText("live page")).toBeNull();
@@ -174,8 +174,12 @@ describe("Home start flow", () => {
     expect(await screen.findByText("Pick up where you left off")).toBeInTheDocument();
     expect(screen.getByText("Design a job scheduler")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Resume" })).toBeInTheDocument();
-    expect(await screen.findByText(/Capacity and estimates · Estimate driver-location QPS/)).toBeInTheDocument();
+    expect(await screen.findByText("Estimate driver-location QPS")).toBeInTheDocument();
     expect(screen.getByText("Work out writes per second.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /^Practise, 10 min/ })).toHaveAttribute(
+      "href",
+      "/live/system-design",
+    );
     expect(api.getSession).toHaveBeenCalledTimes(1);
     expect(api.getSession).toHaveBeenCalledWith("s-old");
     cleanup();
@@ -183,7 +187,7 @@ describe("Home start flow", () => {
     renderHome({ ...base, listSessions: async () => [] });
     await screen.findByLabelText("Topic");
     expect(screen.queryByText("Pick up where you left off")).toBeNull();
-    expect(screen.queryByText(/Next drill/)).toBeNull();
+    expect(screen.queryByText(/next drill/i)).toBeNull();
   });
 
   it("hides the drill card when detail fails", async () => {
@@ -196,7 +200,7 @@ describe("Home start flow", () => {
       },
     });
     await screen.findByLabelText("Topic");
-    await waitFor(() => expect(screen.queryByText(/Next drill/)).toBeNull());
+    await waitFor(() => expect(screen.queryByText(/next drill/i)).toBeNull());
   });
 
   it("tab order runs mode, topic, persona, Start", async () => {

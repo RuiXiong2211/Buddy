@@ -2,14 +2,16 @@ import { useEffect, useState } from "react";
 import type { TimerSignalKind } from "../protocol/messages";
 import { formatClock } from "../utils/format";
 
-export const INTERVIEW_WRAP_UP_SECONDS = 3300;
-export const INTERVIEW_LIMIT_SECONDS = 3600;
+const INTERVIEW_MINUTES = 60;
+const INTERVIEW_WRAP_UP_LEAD_MINUTES = 5;
+const DRILL_WRAP_UP_LEAD_MINUTES = 1;
 
 export interface InterviewClockProps {
   initialSeconds?: number;
   syncedMs?: number;
   active: boolean;
   timerSignals?: TimerSignalKind[];
+  limitMinutes?: number;
 }
 
 export function InterviewClock({
@@ -17,6 +19,7 @@ export function InterviewClock({
   syncedMs,
   active,
   timerSignals = [],
+  limitMinutes = INTERVIEW_MINUTES,
 }: InterviewClockProps) {
   const [seconds, setSeconds] = useState<number>(initialSeconds);
 
@@ -34,18 +37,21 @@ export function InterviewClock({
     return () => clearInterval(timer);
   }, [active]);
 
-  const timeUp = seconds >= INTERVIEW_LIMIT_SECONDS || timerSignals.includes("time_up");
+  const isFullInterview = limitMinutes === INTERVIEW_MINUTES;
+  const wrapUpLead = isFullInterview ? INTERVIEW_WRAP_UP_LEAD_MINUTES : DRILL_WRAP_UP_LEAD_MINUTES;
+  const limitSeconds = limitMinutes * 60;
+  const timeUp = seconds >= limitSeconds || timerSignals.includes("time_up");
   const wrapUp =
-    !timeUp && (seconds >= INTERVIEW_WRAP_UP_SECONDS || timerSignals.includes("wrap_up"));
-  const pct = Math.min(100, (seconds / INTERVIEW_LIMIT_SECONDS) * 100);
+    !timeUp && (seconds >= limitSeconds - wrapUpLead * 60 || timerSignals.includes("wrap_up"));
+  const pct = Math.min(100, (seconds / limitSeconds) * 100);
   const barClass = timeUp ? "tbar over" : wrapUp ? "tbar wrap" : "tbar";
 
   return (
     <>
       <div className="row" style={{ gap: 8, alignItems: "baseline" }}>
-        <span className="clock" aria-label="Active time, of 60 minutes">
+        <span className="clock" aria-label={`Active time, of ${limitMinutes} minutes`}>
           <span data-testid="interview-clock">{formatClock(seconds)}</span>
-          <span className="of"> / 1 h</span>
+          <span className="of"> / {isFullInterview ? "1 h" : `${limitMinutes} min`}</span>
         </span>
       </div>
       <div
@@ -53,7 +59,7 @@ export function InterviewClock({
         role="progressbar"
         aria-label="Interview time used"
         aria-valuemin={0}
-        aria-valuemax={60}
+        aria-valuemax={limitMinutes}
         aria-valuenow={Math.round(seconds / 60)}
       >
         <i style={{ width: `${pct}%` }} />
@@ -61,7 +67,9 @@ export function InterviewClock({
       {wrapUp && (
         <div className="banner warn" role="status" data-testid="wrap-up-banner">
           <div className="grow">
-            <b>5 minutes left.</b> The agent is wrapping up: it stops opening new topics and asks
+            <b>
+              {wrapUpLead} {wrapUpLead === 1 ? "minute" : "minutes"} left.
+            </b> The agent is wrapping up: it stops opening new topics and asks
             for your summary and biggest risk.
           </div>
         </div>

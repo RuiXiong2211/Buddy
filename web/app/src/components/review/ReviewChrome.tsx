@@ -8,6 +8,7 @@ import {
 } from "../DeleteSessionConfirm";
 import { PersonaAvatar } from "../PersonaAvatar";
 import { ResumeSessionLink } from "../ResumeSessionLink";
+import { MoreMenu } from "./MoreMenu";
 
 export interface ReviewTab<T extends string> {
   id: T;
@@ -93,20 +94,22 @@ export function ReviewHeader({ detail, back, eyebrow, personaRole, children }: R
           {session.resumable && (
             <ResumeSessionLink session={session}>Resume this session</ResumeSessionLink>
           )}
-          {!detail.isMock && api.exportSessionUrl && (
-            <a className="btn" href={api.exportSessionUrl(session.id)} download="transcript.json">
-              Export
-            </a>
-          )}
-          <button
-            className="btn danger"
-            type="button"
-            disabled={inProgress || sessionDelete.deleting}
-            title={inProgress ? IN_PROGRESS_DELETE_REASON : undefined}
-            onClick={sessionDelete.openConfirm}
-          >
-            Delete session
-          </button>
+          <MoreMenu>
+            {!detail.isMock && api.exportSessionUrl && (
+              <a className="btn" href={api.exportSessionUrl(session.id)} download="transcript.json">
+                Export
+              </a>
+            )}
+            <button
+              className="btn danger"
+              type="button"
+              disabled={inProgress || sessionDelete.deleting}
+              title={inProgress ? IN_PROGRESS_DELETE_REASON : undefined}
+              onClick={sessionDelete.openConfirm}
+            >
+              Delete session
+            </button>
+          </MoreMenu>
         </div>
       </div>
       {sessionDelete.confirming && (

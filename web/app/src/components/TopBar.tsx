@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { applyTheme, loadTheme, nextTheme, saveTheme, type ThemeMode } from "../utils/theme";
+import { useTheme } from "../hooks/useTheme";
+import { nextTheme } from "../utils/theme";
 import { ModelsChip } from "./ModelsChip";
 
 const NAV_ITEMS = [
-  { to: "/", label: "Start", match: (path: string) => path === "/" || path.startsWith("/live") },
+  { to: "/", label: "Start", match: (path: string) => path === "/" },
   {
     to: "/review",
     label: "Review",
@@ -15,17 +15,7 @@ const NAV_ITEMS = [
 
 export function TopBar() {
   const location = useLocation();
-  const [theme, setTheme] = useState<ThemeMode>(() => loadTheme());
-
-  useEffect(() => {
-    applyTheme(theme);
-  }, [theme]);
-
-  function handleCycleTheme() {
-    const next = nextTheme(theme);
-    setTheme(next);
-    saveTheme(next);
-  }
+  const [theme, changeTheme] = useTheme();
 
   return (
     <header className="topbar">
@@ -45,12 +35,12 @@ export function TopBar() {
         ))}
       </nav>
       <div className="topbar-actions">
-        <ModelsChip />
+        {location.pathname !== "/" && <ModelsChip />}
         <button
           className="btn"
           type="button"
           aria-label={`Theme: ${theme}, change colour theme`}
-          onClick={handleCycleTheme}
+          onClick={() => changeTheme(nextTheme(theme))}
         >
           Theme: {theme}
         </button>

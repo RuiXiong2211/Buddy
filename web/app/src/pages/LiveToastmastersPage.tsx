@@ -3,9 +3,10 @@ import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { DEFAULT_PERSONA_ID, isPersonaId, personaLabel, type PersonaId } from "../api/personas";
 import type { ToastmastersPreset } from "../api/types";
 import { startMicCapture } from "../audio/capture";
-import { CHIME_WARNING_TEXT, TOASTMASTERS_PRESETS, TimingChimePlayer } from "../audio/chimes";
+import { TOASTMASTERS_PRESETS, TimingChimePlayer } from "../audio/chimes";
 import { InlineLoadModelsButton, useModelsLoadedRetry } from "../components/InlineLoadModelsButton";
 import { RevealText } from "../components/live/ConversationLog";
+import { LiveConfirm, LiveHeader, type LiveQuestion } from "../components/live/LiveShell";
 import { DeliveryTiles, SpeechTrack } from "../components/live/ToastmastersPanels";
 import { LowPowerBanner } from "../components/LowPowerBanner";
 import { PersonaAvatar } from "../components/PersonaAvatar";
@@ -28,10 +29,39 @@ interface ToastmastersRouteState {
   headphones?: boolean;
   timingChimes?: boolean;
   deviceId?: string;
+  allowRepeat?: boolean;
   autoStart?: boolean;
 }
 
 const PRESETS = TOASTMASTERS_PRESETS;
+const PRESET_IDS: ToastmastersPreset[] = ["tm_standard", "tm_topics"];
+const PRESET_LABELS: Record<ToastmastersPreset, string> = {
+  tm_standard: "Standard 5 to 7 min",
+  tm_topics: "Table Topics 1 to 2 min",
+};
+
+const END_QUESTION: LiveQuestion = {
+  title: "End without an evaluation?",
+  detail: "Your recording and transcript are saved, but you won't hear the spoken evaluation.",
+  confirmLabel: "End session",
+  cancelLabel: "Keep speaking",
+  danger: true,
+};
+const LEAVE_QUESTION: LiveQuestion = {
+  title: "Leave the speech?",
+  detail: "It will be paused. You can resume it from Home.",
+  confirmLabel: "Pause and leave",
+  cancelLabel: "Keep speaking",
+  danger: false,
+};
+const LEAVE_FINISHED_QUESTION: LiveQuestion = {
+  title: "Leave now?",
+  detail: "Your speech is saved and the session ends. Find it under Review.",
+  confirmLabel: "End and leave",
+  cancelLabel: "Stay here",
+  danger: false,
+};
+
 const SIGNAL_ORDER: Array<Exclude<TimingSignal, "none">> = ["overtime", "red", "yellow", "green"];
 const EVAL_WAVE_BARS = Array.from({ length: 14 }, (_, index) => 25 + ((index * 19) % 65));
 
@@ -81,6 +111,7 @@ export function LiveToastmastersPage() {
   const [paused, setPaused] = useState(!shouldAutoStart);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [ending, setEnding] = useState(false);
+  const [asking, setAsking] = useState<LiveQuestion | null>(null);
   const [micError, setMicError] = useState<string | null>(null);
   const { toast, showToast } = useToast();
   const chimesRef = useRef<TimingChimePlayer | null>(null);
@@ -91,6 +122,7 @@ export function LiveToastmastersPage() {
     onMount: () => {
       if (shouldAutoStart && !routeState?.sessionId && !live.clientRef.current) connectSession();
     },
+    endOnLeave: () => speechFinished,
     onTeardown: () => {
       chimesRef.current?.close();
       chimesRef.current = null;
@@ -122,6 +154,7 @@ export function LiveToastmastersPage() {
         target_mid_s: cfg.yellow,
         target_max_s: cfg.red,
         timing_chimes: timingChimes,
+        ...(routeState?.allowRepeat ? { allow_repeat: true } : {}),
       },
     });
     live.attach(client);
@@ -202,6 +235,36 @@ export function LiveToastmastersPage() {
     else connectSession();
   }
 
+  function handleLeave() {
+    if (!clientRef.current || sessionState.connection === "superseded") {
+      navigate("/");
+      return;
+    }
+    if (!ending) setAsking(speechFinished ? LEAVE_FINISHED_QUESTION : LEAVE_QUESTION);
+  }
+
+  function handleConfirm() {
+    const question = asking;
+    setAsking(null);
+    if (question === END_QUESTION) void handleEndSession();
+    else void leaveSession();
+  }
+
+  async function leaveSession() {
+    if (ending) return;
+    setEnding(true);
+    try {
+      await live.stopCapture();
+      if (speechFinished) await live.finishClient();
+      else await live.pauseClient();
+      navigate("/");
+    } catch (err) {
+      if (mountedRef.current) showToast(errorMessage(err, "Could not save session. Try again."));
+    } finally {
+      if (mountedRef.current) setEnding(false);
+    }
+  }
+
   async function handleEndSession() {
     if (ending) return;
     setEnding(true);
@@ -246,10 +309,16 @@ export function LiveToastmastersPage() {
   const errorShownInCard =
     showEvaluationCard && !hasEvaluation && sessionState.lastInfo === null;
   const canGoBack = Boolean(routeState?.sessionId) && sessionState.connection === "closed";
+  const headerMeta = `${PRESET_LABELS[preset]}${timingChimes ? " · Timing chimes on" : ""}`;
   const tiles = speechMetrics && <DeliveryTiles metrics={speechMetrics} />;
 
   return (
-    <main className="wrap stack">
+    <main className="live-shell">
+      <LiveHeader title={title.trim() || "Untitled speech"} meta={headerMeta} onLeave={handleLeave}>
+        <EvaluatorBadge persona={persona} speaking={isSpeaking} />
+      </LiveHeader>
+
+      <div className="live-banners">
       {sessionState.lowPowerWarning && <LowPowerBanner onToast={showToast} />}
 
       {sessionState.connection === "reconnecting" &&
@@ -313,162 +382,159 @@ export function LiveToastmastersPage() {
         </div>
       )}
 
-      {showSpeechPhase && (
-        <section className="card setup" aria-label="Speech setup">
-          <div className="row gap-8 full-width">
-            <span className="eyebrow">Toastmasters speech</span>
-            <EvaluatorBadge persona={persona} />
-          </div>
-          <input
-            type="text"
-            aria-label="Speech title"
-            placeholder="Speech title (optional)"
-            value={title}
-            disabled={setupLocked}
-            onChange={(event) => setTitle(event.target.value)}
-          />
-          <div className="seg" role="group" aria-label="Speech length">
-            <button
-              type="button"
-              disabled={setupLocked}
-              aria-pressed={preset === "tm_standard"}
-              onClick={() => setPreset("tm_standard")}
-            >
-              Standard 5 to 7 min
-            </button>
-            <button
-              type="button"
-              disabled={setupLocked}
-              aria-pressed={preset === "tm_topics"}
-              onClick={() => setPreset("tm_topics")}
-            >
-              Table Topics 1 to 2 min
-            </button>
-          </div>
-          <div className="stack gap-4" data-testid="live-timing-chimes">
-            <label className="switch">
-              <input type="checkbox" checked={timingChimes} disabled readOnly />
-              Timing chimes: {timingChimes ? "On" : "Off"}
-            </label>
-            {timingChimes && <span className="faint small">{CHIME_WARNING_TEXT}</span>}
-          </div>
-        </section>
-      )}
+      </div>
 
       {showSpeechPhase && (
-        <section className="card stack" aria-label="Timer">
-          <TimingLight signal={signal} elapsedSeconds={elapsedSeconds} cfg={cfg} />
-          <SpeechTrack cfg={cfg} elapsedSeconds={elapsedSeconds} />
-          {tiles}
-          <div className="row">
-            <button className="btn primary big" type="button" onClick={handleFinishSpeech}>
-              Finish speech
-            </button>
-            <button className="btn" type="button" onClick={handleTogglePause}>
-              {paused ? "Resume" : "Pause"}
-            </button>
-            <button
-              className="btn danger"
-              type="button"
-              disabled={ending}
-              onClick={() => void handleEndSession()}
-            >
-              {ending ? "Ending…" : "End session"}
-            </button>
-            <label className="switch push-right">
+        <section className="live-speech" aria-label="Timer">
+          {!setupLocked && (
+            <div className="setup">
               <input
-                type="checkbox"
-                checked={showCaptions}
-                onChange={(event) => setShowCaptions(event.target.checked)}
+                type="text"
+                aria-label="Speech title"
+                placeholder="Speech title (optional)"
+                value={title}
+                onChange={(event) => setTitle(event.target.value)}
               />
-              Show live captions
-            </label>
+              <div className="seg" role="group" aria-label="Speech length">
+                {PRESET_IDS.map((id) => (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={preset === id}
+                    onClick={() => setPreset(id)}
+                  >
+                    {PRESET_LABELS[id]}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          <TimingLight signal={signal} elapsedSeconds={elapsedSeconds} cfg={cfg} />
+          <div className="live-track">
+            <SpeechTrack cfg={cfg} elapsedSeconds={elapsedSeconds} />
           </div>
           {showCaptions && (
             <div className="captions" aria-live="off">
-              {partial?.text || "Listening for speech… captions appear here as live partials."}
+              {partial?.text || "Listening for speech… captions appear here as you speak."}
               <span className="caret" />
             </div>
           )}
         </section>
       )}
 
-      {isEvaluating && (
-        <section className="card stack" aria-live="polite">
-          <div className="row">
-            <h2>Evaluating…</h2>
-            <EvaluatorBadge persona={persona} />
-            <span className="pill accent">
-              {formatMmSs(elapsedSeconds).replace(/^0/, "")} recorded
-            </span>
-          </div>
-          {tiles}
-          <p className="dim">Preparing your spoken Commend, Recommend, Commend evaluation.</p>
-        </section>
+      {!showSpeechPhase && (
+        <div className="live-body">
+          {isEvaluating && (
+            <section className="card stack" aria-live="polite">
+              <div className="row">
+                <h2>Evaluating…</h2>
+                <span className="pill accent">
+                  {formatMmSs(elapsedSeconds).replace(/^0/, "")} recorded
+                </span>
+              </div>
+              {tiles}
+              <p className="dim">Preparing your spoken Commend, Recommend, Commend evaluation.</p>
+            </section>
+          )}
+
+          {showEvaluationCard && (
+            <section className="card stack">
+              <div className="row">
+                <h2>Spoken evaluation</h2>
+                {isSpeaking && <span className="pill accent">Speaking</span>}
+                {isSpeaking && (
+                  <div className="wave push-right" aria-hidden="true">
+                    {EVAL_WAVE_BARS.map((height, index) => (
+                      <i key={index} style={{ height: `${height}%` }} />
+                    ))}
+                  </div>
+                )}
+              </div>
+              {tiles}
+              {hasEvaluation ? (
+                <div className="crc">
+                  {evalTurns.map((turn, idx) => (
+                    <div key={turn.id} className="crc-turn">
+                      <PersonaAvatar
+                        persona={persona}
+                        size={32}
+                        speaking={isSpeaking && !isAgentPartial && idx === evalTurns.length - 1}
+                      />
+                      <p>{turn.text}</p>
+                    </div>
+                  ))}
+                  {isAgentPartial && (
+                    <div className="crc-turn">
+                      <PersonaAvatar persona={persona} size={32} speaking={isSpeaking} />
+                      <p data-testid="live-partial">
+                        <RevealText reveal={agentReveal} />
+                      </p>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <EvaluationPlaceholder session={sessionState} hasClient={Boolean(clientRef.current)} />
+              )}
+              <div className="row">
+                {sessionState.lastError &&
+                  !sessionState.speechEvalDelivered &&
+                  sessionState.connection === "connected" && (
+                    <button
+                      className="btn"
+                      type="button"
+                      disabled={ending}
+                      onClick={requestEvaluation}
+                    >
+                      Try the evaluation again
+                    </button>
+                  )}
+              </div>
+            </section>
+          )}
+
+        </div>
       )}
 
-      {showEvaluationCard && (
-        <section className="card stack">
-          <div className="row">
-            <h2>Spoken evaluation</h2>
-            <EvaluatorBadge persona={persona} speaking={isSpeaking} />
-            {isSpeaking && <span className="pill accent">Speaking</span>}
-            {isSpeaking && (
-              <div className="wave push-right" aria-hidden="true">
-                {EVAL_WAVE_BARS.map((height, index) => (
-                  <i key={index} style={{ height: `${height}%` }} />
-                ))}
-              </div>
-            )}
-          </div>
-          {tiles}
-          {hasEvaluation ? (
-            <div className="crc">
-              {evalTurns.map((turn, idx) => (
-                <div key={turn.id} className="crc-turn">
-                  <PersonaAvatar
-                    persona={persona}
-                    size={32}
-                    speaking={isSpeaking && !isAgentPartial && idx === evalTurns.length - 1}
-                  />
-                  <p>{turn.text}</p>
-                </div>
-              ))}
-              {isAgentPartial && (
-                <div className="crc-turn">
-                  <PersonaAvatar persona={persona} size={32} speaking={isSpeaking} />
-                  <p data-testid="live-partial">
-                    <RevealText reveal={agentReveal} />
-                  </p>
-                </div>
-              )}
-            </div>
+      {asking ? (
+        <LiveConfirm question={asking} onConfirm={handleConfirm} onCancel={() => setAsking(null)} />
+      ) : (
+        <div className="live-dock">
+          {showSpeechPhase ? (
+            <>
+              <button className="btn primary big" type="button" onClick={handleFinishSpeech}>
+                Finish and hear evaluation
+              </button>
+              <button className="btn big" type="button" onClick={handleTogglePause}>
+                {paused ? "Resume" : "Pause"}
+              </button>
+              <label className="switch push-right">
+                <input
+                  type="checkbox"
+                  checked={showCaptions}
+                  onChange={(event) => setShowCaptions(event.target.checked)}
+                />
+                Show live captions
+              </label>
+              <button
+                className="btn danger big"
+                type="button"
+                disabled={ending}
+                onClick={() => setAsking(END_QUESTION)}
+              >
+                {ending ? "Saving…" : "End without evaluation"}
+              </button>
+            </>
           ) : (
-            <EvaluationPlaceholder session={sessionState} hasClient={Boolean(clientRef.current)} />
-          )}
-          <div className="row">
-            {sessionState.lastError &&
-              !sessionState.speechEvalDelivered &&
-              sessionState.connection === "connected" && (
-                <button
-                  className="btn"
-                  type="button"
-                  disabled={ending}
-                  onClick={requestEvaluation}
-                >
-                  Try the evaluation again
-                </button>
-              )}
             <button
-              className="btn primary"
+              className="btn primary big push-right"
               type="button"
               disabled={ending}
               onClick={() => void handleEndSession()}
             >
               {ending ? "Ending…" : "End session and open review"}
             </button>
-          </div>
-        </section>
+          )}
+        </div>
       )}
 
       {toast && (

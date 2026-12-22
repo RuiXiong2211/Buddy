@@ -84,13 +84,11 @@ describe("resume actions on session lists and detail pages", () => {
     renderApp(apiWithRestore(RESTORE), "/review/system-design");
 
     const row = (await screen.findByText("Design a link shortener")).closest(".sess-item") as HTMLElement;
-    expect(within(row).getByText(/Resume or review/)).toBeInTheDocument();
     const resume = within(row).getByRole("link", { name: "Resume" });
     expect(resume).toHaveAttribute("href", "/live/system-design");
 
     const endedRow = screen.getByText("Design a rate limiter").closest(".sess-item") as HTMLElement;
     expect(within(endedRow).queryByRole("link", { name: "Resume" })).not.toBeInTheDocument();
-    expect(within(endedRow).getByText(/Open/)).toBeInTheDocument();
 
     await user.click(resume);
     expect(await screen.findByText("Where would you start with the key space?")).toBeInTheDocument();
