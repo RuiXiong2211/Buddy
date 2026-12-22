@@ -1,14 +1,45 @@
 # Buddy
 
+**Practise system design interviews out loud with an AI interviewer that runs entirely on your Mac.** It listens, asks follow-up questions, lets you interrupt, and scores you at the end. No cloud and no accounts, and once the models are downloaded it works offline.
+
 ![Buddy demo: the interviewer asks a question, live captions follow the spoken answer, the interviewer follows up, then the scorecard](docs/media/buddy-demo.gif)
 
 *Conversation sped up 4x.*
 
-Demo with sound (90 seconds, real models, waits between turns trimmed): a system design interview on a URL shortener, then the scorecard.
+**Watch with sound (90 seconds, real models, waits between turns trimmed):**
 
 https://github.com/user-attachments/assets/cdb7eb3f-b2d9-4d42-8222-34f29fbd0285
 
-Buddy is a personal tool for practising system design interviews and Toastmasters speeches with a voice agent that runs fully on this Mac: speech in, speech out, local models, no cloud. Each turn goes through a local cascade: voice activity detection, streaming speech-to-text, a final speech-to-text pass, a language model, then text-to-speech. It is a single-user app with no accounts.
+## What it does
+
+- **Runs a real interview.** The interviewer works through requirements, API, high-level design and deep dives, asking one question at a time. Choose a Neutral, Strict or Encouraging style.
+- **Replies in about 2.5 seconds** in the recorded demo, from the end of your answer to the start of its voice.
+- **Lets you interrupt.** Start talking and it stops to listen.
+- **Scores you on six areas**, with quotes from the session and three drills for next time.
+- **Coaches you afterwards.** Ask about your transcript, notes and diagram.
+- **Evaluates Toastmasters speeches too**, listening until you finish before it responds.
+
+## How it works
+
+```mermaid
+flowchart LR
+    Mic([Your voice]) --> VAD[Silero VAD<br/>detects speech]
+    VAD --> Live[Nemotron 0.6B<br/>live captions]
+    VAD --> Final[Qwen3-ASR 1.7B<br/>final transcript]
+    Final --> LLM[Qwen3.6 35B<br/>interviewer]
+    LLM --> TTS[Kokoro 82M<br/>speech]
+    TTS --> Out([Buddy's voice])
+    VAD -. interrupts .-> TTS
+```
+
+The main design choices, each measured on an M5 Pro with 48 GB before it was accepted:
+
+| Choice | Why | Record |
+| :--- | :--- | :--- |
+| Two speech-to-text models | A small streaming model keeps captions live; a larger one writes the final transcript the interviewer reads | [DR-002](docs/decisions/DR-002-stt-streaming-and-timing.md) |
+| Qwen3.6 35B (4-bit) as the interviewer | About 86 tokens a second, and ready again about 53 ms after an interruption with a 16k-token conversation | [DR-001](docs/decisions/DR-001-llm.md) |
+| Speech and language models share one GPU worker | They can take turns without gaps in the voice: making each clause delays the interviewer's text by about 136 ms (median) but gives about 3 seconds of audio | [DR-003](docs/decisions/DR-003-tts-runtime.md) |
+| 200 ms of sustained speech before an interruption counts | No false interruptions in an 11-minute test through laptop speakers (one room, one volume, Chrome) | [DR-004](docs/decisions/DR-004-echo-guard.md) |
 
 ## Requirements
 
