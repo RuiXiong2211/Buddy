@@ -2,18 +2,18 @@
 
 **Practise system design interviews out loud with an AI interviewer that runs entirely on your Mac.** It listens, asks follow-up questions, lets you interrupt, and scores you at the end. No cloud and no accounts, and once the models are downloaded it works offline.
 
-![Buddy demo: the interviewer asks a question, live captions follow the spoken answer, the interviewer follows up, then the scorecard](docs/media/buddy-demo.gif)
+![Buddy demo: the interviewer asks a question, live captions follow the spoken answer, the candidate interrupts and draws a diagram, then the score](docs/media/buddy-demo.gif)
 
-*Conversation sped up 4x.*
+*Sped up.*
 
-**Watch with sound (90 seconds, real models, waits between turns trimmed):**
+**Watch with sound (95 seconds, real models, scripted candidate voice, some parts cut):**
 
-https://github.com/user-attachments/assets/cdb7eb3f-b2d9-4d42-8222-34f29fbd0285
+https://github.com/user-attachments/assets/cdbf74ad-3e8b-470a-8a39-33342647c878
 
 ## What it does
 
 - **Runs a real interview.** The interviewer works through requirements, API, high-level design and deep dives, asking one question at a time. Choose a Neutral, Strict or Encouraging style.
-- **Replies in about 2.5 seconds** in the recorded demo, from the end of your answer to the start of its voice.
+- **Replies in about 2 seconds** in the recorded demo, from the end of your answer to the start of its voice.
 - **Lets you interrupt.** Start talking and it stops to listen.
 - **Scores you on six areas**, with quotes from the session and three drills for next time.
 - **Coaches you afterwards.** Ask about your transcript, notes and diagram.
