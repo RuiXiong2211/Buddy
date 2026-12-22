@@ -1,6 +1,8 @@
 # Buddy
 
-![Buddy demo: picking a topic, the live interview with captions, and the scored review](docs/media/buddy-demo.gif)
+![Buddy demo: the interviewer asks a question, live captions follow the spoken answer, the interviewer follows up, then the scorecard](docs/media/buddy-demo.gif)
+
+*Conversation sped up 4x.*
 
 Full demo with sound (3 minutes, real models): a system design interview on a URL shortener, then the scorecard, transcript and coach chat.
 
