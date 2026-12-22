@@ -4,9 +4,9 @@
 
 *Conversation sped up 4x.*
 
-Full demo with sound (3 minutes, real models): a system design interview on a URL shortener, then the scorecard, transcript and coach chat.
+Demo with sound (90 seconds, real models, waits between turns trimmed): a system design interview on a URL shortener, then the scorecard.
 
-https://github.com/user-attachments/assets/7c5008d8-9602-47b4-be4d-6dcb9e45e362
+https://github.com/user-attachments/assets/cdb7eb3f-b2d9-4d42-8222-34f29fbd0285
 
 Buddy is a personal tool for practising system design interviews and Toastmasters speeches with a voice agent that runs fully on this Mac: speech in, speech out, local models, no cloud. Each turn goes through a local cascade: voice activity detection, streaming speech-to-text, a final speech-to-text pass, a language model, then text-to-speech. It is a single-user app with no accounts.
 
