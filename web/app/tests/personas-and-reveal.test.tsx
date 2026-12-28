@@ -475,7 +475,9 @@ describe("Persona selector, Live header, and Review label", () => {
       expect(audioInstances).toHaveLength(3);
       view2.unmount();
       expect(audioInstances[2].pause).toHaveBeenCalledTimes(1);
-      expect(revokedUrls).toEqual(["blob:preview-1", "blob:preview-2", "blob:preview-3"]);
+      await waitFor(() =>
+        expect(revokedUrls).toEqual(["blob:preview-1", "blob:preview-2", "blob:preview-3"]),
+      );
     } finally {
       URL.createObjectURL = origCreate;
       URL.revokeObjectURL = origRevoke;

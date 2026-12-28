@@ -199,6 +199,9 @@ test("home page controls", async ({ page, request }) => {
         page.getByRole("button", { name: `Hear ${name} voice` }).click(),
       ]);
       expect(response.status()).toBe(200);
+      const chip = page.locator(`.home-persona-chip[data-persona=${name.toLowerCase()}]`);
+      await expect(chip).toHaveClass(/playing/);
+      await expect(chip).not.toHaveClass(/playing/, { timeout: 10_000 });
     });
   }
 

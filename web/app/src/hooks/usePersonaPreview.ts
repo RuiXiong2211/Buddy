@@ -1,58 +1,58 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { PersonaId, VoiceAgentApi } from "../api";
 import { errorMessage } from "../utils/errors";
-import { useMountedRef } from "./useMountedRef";
+
+const PLAYBACK_FAILED = "Your browser could not play the voice. Check that this tab is allowed to play sound.";
 
 function canPlayBlobs(): boolean {
   return typeof URL.createObjectURL === "function" && typeof Audio !== "undefined";
 }
 
+function playUntilDone(blob: Blob, signal: AbortSignal): Promise<void> {
+  const url = URL.createObjectURL(blob);
+  const audio = new Audio(url);
+  return new Promise<void>((resolve, reject) => {
+    const fail = () => reject(new Error(PLAYBACK_FAILED));
+    signal.addEventListener("abort", () => {
+      audio.pause();
+      resolve();
+    });
+    audio.onended = () => resolve();
+    audio.onerror = fail;
+    audio.play().catch(fail);
+  }).finally(() => {
+    audio.onended = null;
+    audio.onerror = null;
+    URL.revokeObjectURL(url);
+  });
+}
+
 export function usePersonaPreview(api: VoiceAgentApi, onError: (message: string) => void) {
   const [previewing, setPreviewing] = useState<PersonaId | null>(null);
-  const mountedRef = useMountedRef();
-  const stopRef = useRef<(() => void) | null>(null);
+  const currentRef = useRef<AbortController | null>(null);
 
   const stop = useCallback(() => {
-    const current = stopRef.current;
-    stopRef.current = null;
-    current?.();
+    currentRef.current?.abort();
+    currentRef.current = null;
+    setPreviewing(null);
   }, []);
 
   useEffect(() => stop, [stop]);
 
-  async function playBlob(blob: Blob) {
-    const url = URL.createObjectURL(blob);
-    const audio = new Audio(url);
-    let cleaned = false;
-    const cleanup = () => {
-      if (cleaned) return;
-      cleaned = true;
-      audio.onended = null;
-      audio.onerror = null;
-      URL.revokeObjectURL(url);
-      if (stopRef.current === stopCurrent) stopRef.current = null;
-    };
-    const stopCurrent = () => {
-      audio.pause();
-      cleanup();
-    };
-    stopRef.current = stopCurrent;
-    audio.onended = cleanup;
-    audio.onerror = cleanup;
-    await audio.play().catch(cleanup);
-  }
-
   async function preview(id: PersonaId) {
-    if (!api.previewPersona || previewing) return;
+    if (!api.previewPersona) return;
     stop();
+    if (previewing === id) return;
+    const current = new AbortController();
+    currentRef.current = current;
     setPreviewing(id);
     try {
       const blob = await api.previewPersona(id);
-      if (mountedRef.current && canPlayBlobs()) await playBlob(blob);
+      if (!current.signal.aborted && canPlayBlobs()) await playUntilDone(blob, current.signal);
     } catch (error) {
-      if (mountedRef.current) onError(errorMessage(error, "Voice preview unavailable."));
+      if (!current.signal.aborted) onError(errorMessage(error, "Voice preview unavailable."));
     } finally {
-      if (mountedRef.current) setPreviewing(null);
+      if (currentRef.current === current) stop();
     }
   }
 

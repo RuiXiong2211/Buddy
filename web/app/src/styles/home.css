@@ -158,9 +158,22 @@
   color: var(--accent);
 }
 
-.home-persona-hear:disabled {
-  opacity: 0.6;
-  cursor: default;
+.home-persona-chips.previewing .home-persona-chip:not(.playing) {
+  border-color: var(--line);
+  background: var(--surface);
+}
+
+.home-persona-chip.playing {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.home-persona-chip.playing .home-persona-hear,
+.home-persona-chip.playing .home-persona-hear:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-fg);
 }
 
 .home-start-row {

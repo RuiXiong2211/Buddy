@@ -22,16 +22,17 @@ export function PersonaChips({
         Interviewer style
       </span>
       <div
-        className="home-persona-chips"
+        className={`home-persona-chips${previewing ? " previewing" : ""}`}
         role="group"
         aria-labelledby="persona-style-label"
       >
         {PERSONAS.map((item) => {
           const selected = persona === item.id;
+          const playing = previewing === item.id;
           return (
             <div
               key={item.id}
-              className={`persona-card home-persona-chip${selected ? " selected" : ""}`}
+              className={`persona-card home-persona-chip${selected ? " selected" : ""}${playing ? " playing" : ""}`}
               data-persona={item.id}
             >
               <button
@@ -49,14 +50,14 @@ export function PersonaChips({
                 <button
                   type="button"
                   className="home-persona-hear"
-                  disabled={previewing !== null}
-                  aria-label={`${previewing === item.id ? "Playing" : "Hear"} ${item.label} voice`}
+                  aria-label={
+                    playing ? `Playing ${item.label} voice, click to stop` : `Hear ${item.label} voice`
+                  }
+                  title={playing ? "Stop" : undefined}
                   onClick={() => onPreview(item.id)}
                 >
-                  <span aria-hidden="true">{previewing === item.id ? "…" : "▶"}</span>
-                  <span className="home-hear-text">
-                    {previewing === item.id ? "Playing" : "Hear"}
-                  </span>
+                  <span aria-hidden="true">{playing ? "■" : "▶"}</span>
+                  <span className="home-hear-text">{playing ? "Playing" : "Hear"}</span>
                 </button>
               )}
             </div>
